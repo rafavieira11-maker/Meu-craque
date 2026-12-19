@@ -107,3 +107,12 @@ Versão 1.38: decisões de evolução concentradas no início da temporada, com 
 ## Atualização v1.56 — tabela progressiva de investimentos
 
 Os investimentos custam uma porcentagem progressiva do patrimônio, conforme o ganho de OVR: +1 = 30%, +2 = 42,5%, +3 = 55%, +4 = 67,5% e +5 = 80%. A tabela é exibida na janela de investimentos.
+
+
+## v1.58 — custos da carreira
+- Extrato financeiro ao encerrar cada temporada, com receitas salariais, despesas anuais e saldo líquido.
+- Despesas calculadas sobre o salário: 25% em clubes da América do Sul e 20% nos demais continentes.
+- Distribuição do orçamento de despesas: moradia (30%), alimentação (15%), transporte (15%), saúde/preparação física (10%), assessoria/contador (10%), família (10%), segurança (5%) e lazer/viagens (5%).
+- O saldo líquido da temporada é lançado no patrimônio do jogador.
+- Sem clube: não há salário; as despesas mensais usam o último salário como referência, com taxa de 15% nos três primeiros meses e 10% a partir do quarto mês.
+- Os registros financeiros ficam salvos no mesmo progresso do navegador (localStorage).
