@@ -737,7 +737,24 @@ function newSeason(){
 }
 // Biblioteca local de imagens: coloque os arquivos nos caminhos indicados em assets/README.md.
 function assetSlug(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,'-e-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sem-nome'}
-function localAssetCandidates(folder,name){const slug=assetSlug(name);return ['png','webp','jpg','jpeg','svg'].map(ext=>`assets/${folder}/${slug}.${ext}`)}
+const LOCAL_ASSET_ALIASES={
+ 'escudos/clubes':{
+  'América-MG':'america-mineiro',
+  'Atlético-GO':'atletico-goianiense',
+  'Atlético de Madrid':'atletico-madrid',
+  'Sport':'sport-recife'
+ },
+ 'trofeus/selecoes':{
+  'copa-do-mundo-fifa':'copadomundo'
+ }
+};
+function localAssetCandidates(folder,name){
+ const slug=assetSlug(name);
+ const aliasMap=LOCAL_ASSET_ALIASES[folder]||{};
+ const alias=aliasMap[name]||aliasMap[slug];
+ const slugs=[...new Set([slug,alias].filter(Boolean))];
+ return slugs.flatMap(candidate=>['png','webp','jpg','jpeg','svg'].map(ext=>`assets/${folder}/${candidate}.${ext}`));
+}
 function localAssetImg(folder,name,alt,cls=''){const candidates=localAssetCandidates(folder,name);return `<img class="${cls}" src="${candidates[0]}" data-local-candidates="${candidates.join('|')}" alt="${esc(alt||name)}" loading="lazy" onerror="(function(img){const a=(img.dataset.localCandidates||'').split('|');const i=Number(img.dataset.tryIndex||0)+1;img.dataset.tryIndex=i;if(i<a.length)img.src=a[i];else img.style.display='none'})(this)">`}
 function clubBadgeHTML(clubName,extra=''){const club=CLUBS.find(c=>c.name===clubName);if(!club)return '';const img=localAssetImg('escudos/clubes',clubName,`Escudo do ${clubName}`,'club-crest-img');return `<span class="club-crest-wrap ${extra}">${img}<span class="club-crest-fallback">${esc(club.crest||'⚽')}</span></span>`}
 function trophyAssetHTML(folder,name,alt,cls=''){return localAssetImg(folder,name,alt,cls)}
