@@ -1,0 +1,410 @@
+# Biblioteca de imagens do Meu Craque v1.64
+
+O código já está preparado para carregar imagens locais. Não há escudos ou taças originais incluídos nesta versão: você deverá salvar os arquivos manualmente usando exatamente os nomes abaixo.
+
+## Como salvar
+- Use preferencialmente PNG com fundo transparente; WEBP/JPG/JPEG/SVG também são aceitos.
+- Não inclua espaços, acentos ou maiúsculas nos nomes.
+- O app procura primeiro `.png`, depois `.webp`, `.jpg`, `.jpeg` e `.svg`.
+- Se uma imagem não existir, aparece o símbolo/taça substituta sem quebrar a tela.
+
+## Escudos dos clubes
+Pasta: `assets/escudos/clubes/`
+
+Nome do arquivo = nome do clube normalizado: sem acentos, minúsculo, espaços/pontuação convertidos em hífen. Exemplos: `flamengo.png`, `real-madrid.png`, `manchester-city.png`.
+
+Lista de clubes reconhecidos pelo banco desta versão:
+- `abc.png` — ABC
+- `abecat.png` — ABECAT
+- `academia-puerto-cabello.png` — Academia Puerto Cabello
+- `academico-de-viseu.png` — Académico de Viseu
+- `acesso-a-centros-de-treinamento-premium.png` — Acesso a centros de treinamento premium
+- `ado-den-haag.png` — ADO Den Haag
+- `ajax.png` — Ajax
+- `al-ahli.png` — Al-Ahli
+- `al-duhail.png` — Al-Duhail
+- `al-hilal.png` — Al-Hilal
+- `al-ittihad.png` — Al-Ittihad
+- `al-nassr.png` — Al-Nassr
+- `al-sadd.png` — Al-Sadd
+- `alianza-lima.png` — Alianza Lima
+- `altos.png` — Altos
+- `always-ready.png` — Always Ready
+- `amazonas.png` — Amazonas
+- `america-rj.png` — America-RJ
+- `america-de-cali.png` — América de Cali
+- `america-do-mexico.png` — América do México
+- `america-mg.png` — América-MG
+- `america-rn.png` — América-RN
+- `anderlecht.png` — Anderlecht
+- `anapolis.png` — Anápolis
+- `aparecidense.png` — Aparecidense
+- `apoiar-fundacao-de-inclusao.png` — Apoiar fundação de inclusão
+- `araguaina.png` — Araguaína
+- `arsenal.png` — Arsenal
+- `asa.png` — ASA
+- `aston-villa.png` — Aston Villa
+- `atalanta.png` — Atalanta
+- `athletic-club.png` — Athletic Club
+- `athletico-pr.png` — Athletico-PR
+- `atlanta-united.png` — Atlanta United
+- `atletico-de-alagoinhas.png` — Atlético de Alagoinhas
+- `atletico-de-madrid.png` — Atlético de Madrid
+- `atletico-nacional.png` — Atlético Nacional
+- `atletico-ce.png` — Atlético-CE
+- `atletico-go.png` — Atlético-GO
+- `atletico-mg.png` — Atlético-MG
+- `avaliacao-biomecanica-completa.png` — Avaliação biomecânica completa
+- `avai.png` — Avaí
+- `az-alkmaar.png` — AZ Alkmaar
+- `azuriz.png` — Azuriz
+- `bahia.png` — Bahia
+- `bangu.png` — Bangu
+- `barcelona.png` — Barcelona
+- `barcelona-sc.png` — Barcelona SC
+- `barra.png` — Barra
+- `barra-sc.png` — Barra-SC
+- `bayern-de-munique.png` — Bayern de Munique
+- `benfica.png` — Benfica
+- `betim.png` — Betim
+- `besiktas.png` — Beşiktaş
+- `blooming.png` — Blooming
+- `blumenau.png` — Blumenau
+- `boca-juniors.png` — Boca Juniors
+- `bolsas-para-jovens-atletas.png` — Bolsas para jovens atletas
+- `bolivar.png` — Bolívar
+- `bordeaux.png` — Bordeaux
+- `borussia-dortmund.png` — Borussia Dortmund
+- `botafogo.png` — Botafogo
+- `botafogo-pb.png` — Botafogo-PB
+- `botafogo-sp.png` — Botafogo-SP
+- `braga.png` — Braga
+- `brasil-de-pelotas.png` — Brasil de Pelotas
+- `brasileirao-serie.png` — Brasileirão Série 
+- `brasiliense.png` — Brasiliense
+- `brighton.png` — Brighton
+- `bronze.png` — Bronze
+- `brusque.png` — Brusque
+- `campeonato-estadual-serie.png` — Campeonato Estadual Série 
+- `capital-df.png` — Capital-DF
+- `carabobo.png` — Carabobo
+- `caracas-fc.png` — Caracas FC
+- `caxias.png` — Caxias
+- `ceara.png` — Ceará
+- `ceilandia.png` — Ceilândia
+- `celtic.png` — Celtic
+- `central.png` — Central
+- `centro-de-preparacao-fisica.png` — Centro de preparação física
+- `centro-de-recuperacao-muscular.png` — Centro de recuperação muscular
+- `centro-tecnico-particular.png` — Centro técnico particular
+- `cerro-porteno.png` — Cerro Porteño
+- `chapecoense.png` — Chapecoense
+- `chivas-guadalajara.png` — Chivas Guadalajara
+- `chuteiras-tecnologicas.png` — Chuteiras tecnológicas
+- `cianorte.png` — Cianorte
+- `cienciano.png` — Cienciano
+- `club-brugge.png` — Club Brugge
+- `colo-colo.png` — Colo-Colo
+- `confianca.png` — Confiança
+- `consultoria-de-imagem-profissional.png` — Consultoria de imagem profissional
+- `copa-do-brasil.png` — Copa do Brasil
+- `copa-libertadores.png` — Copa Libertadores
+- `copa-nacional.png` — Copa nacional
+- `copa-sudamericana.png` — Copa Sudamericana
+- `coquimbo-unido.png` — Coquimbo Unido
+- `corinthians.png` — Corinthians
+- `coritiba.png` — Coritiba
+- `cozinha-esportiva-em-casa.png` — Cozinha esportiva em casa
+- `crac.png` — CRAC
+- `crb.png` — CRB
+- `criar-projeto-social-esportivo.png` — Criar projeto social esportivo
+- `criciuma.png` — Criciúma
+- `cruz-azul.png` — Cruz Azul
+- `cruzeiro.png` — Cruzeiro
+- `csa.png` — CSA
+- `cse.png` — CSE
+- `cuiaba.png` — Cuiabá
+- `curso-de-analise-tatica.png` — Curso de análise tática
+- `curso-de-lideranca-esportiva.png` — Curso de liderança esportiva
+- `curso-intensivo-de-idiomas.png` — Curso intensivo de idiomas
+- `de-graafschap.png` — De Graafschap
+- `decisao.png` — Decisão
+- `defensor-sporting.png` — Defensor Sporting
+- `democrata-gv.png` — Democrata GV
+- `deportivo-tachira.png` — Deportivo Táchira
+- `desportiva-ferroviaria.png` — Desportiva Ferroviária
+- `doacao-a-instituicao-de-caridade.png` — Doação a instituição de caridade
+- `eintracht-frankfurt.png` — Eintracht Frankfurt
+- `emelec.png` — Emelec
+- `equipamentos-de-protecao-personalizados.png` — Equipamentos de proteção personalizados
+- `equipamentos-funcionais-em-casa.png` — Equipamentos funcionais em casa
+- `especial.png` — Especial
+- `especialista-defensivo.png` — Especialista defensivo
+- `especialista-em-bola-parada.png` — Especialista em bola parada
+- `especialista-em-dribles.png` — Especialista em dribles
+- `estudiantes.png` — Estudiantes
+- `estudio-de-mobilidade-e-pilates.png` — Estúdio de mobilidade e pilates
+- `everton.png` — Everton
+- `everton-de-vina.png` — Everton de Viña
+- `experiencia-de-descanso-com-a-familia.png` — Experiência de descanso com a família
+- `famalicao.png` — Famalicão
+- `fc-cascavel.png` — FC Cascavel
+- `fc-eindhoven.png` — FC Eindhoven
+- `fenerbahce.png` — Fenerbahçe
+- `ferroviaria.png` — Ferroviária
+- `ferroviario.png` — Ferroviário
+- `feyenoord.png` — Feyenoord
+- `figueirense.png` — Figueirense
+- `flamengo.png` — Flamengo
+- `floresta.png` — Floresta
+- `fluminense.png` — Fluminense
+- `fluminense-pi.png` — Fluminense-PI
+- `fortaleza.png` — Fortaleza
+- `fundar-escolinha-de-futebol.png` — Fundar escolinha de futebol
+- `galatasaray.png` — Galatasaray
+- `galvez.png` — Galvez
+- `gama.png` — Gama
+- `gas.png` — GAS
+- `genk.png` — Genk
+- `getafe.png` — Getafe
+- `gimnasia-y-esgrima.png` — Gimnasia y Esgrima
+- `girona.png` — Girona
+- `goiatuba.png` — Goiatuba
+- `goias.png` — Goiás
+- `gremio.png` — Grêmio
+- `guapore.png` — Guaporé
+- `guarani.png` — Guarani
+- `guarany-de-bage.png` — Guarany de Bagé
+- `guarani.png` — Guaraní
+- `hamburgo.png` — Hamburgo
+- `humaita.png` — Humaitá
+- `iape.png` — IAPE
+- `iguatu.png` — Iguatu
+- `imperatriz.png` — Imperatriz
+- `independiente.png` — Independiente
+- `independiente-medellin.png` — Independiente Medellín
+- `independencia.png` — Independência
+- `inhumas.png` — Inhumas
+- `inter-de-lages.png` — Inter de Lages
+- `inter-de-limeira.png` — Inter de Limeira
+- `inter-de-milao.png` — Inter de Milão
+- `inter-miami.png` — Inter Miami
+- `internacional.png` — Internacional
+- `itabaiana.png` — Itabaiana
+- `ituano.png` — Ituano
+- `ivinhema.png` — Ivinhema
+- `jacuipense.png` — Jacuipense
+- `jeonbuk-hyundai.png` — Jeonbuk Hyundai
+- `joinville.png` — Joinville
+- `juazeirense.png` — Juazeirense
+- `junior.png` — Junior
+- `juventude.png` — Juventude
+- `juventus.png` — Juventus
+- `kashima-antlers.png` — Kashima Antlers
+- `kit-esportivo-profissional.png` — Kit esportivo profissional
+- `krasnodar.png` — Krasnodar
+- `laboratorio-de-analise-de-desempenho.png` — Laboratório de análise de desempenho
+- `laboratorio-de-performance.png` — Laboratório de performance
+- `lafc.png` — LAFC
+- `lagarto.png` — Lagarto
+- `laguna.png` — Laguna
+- `lanus.png` — Lanús
+- `lazio.png` — Lazio
+- `ldu-quito.png` — LDU Quito
+- `leeds-united.png` — Leeds United
+- `leicester-city.png` — Leicester City
+- `leverkusen.png` — Leverkusen
+- `libertad.png` — Libertad
+- `lille.png` — Lille
+- `liverpool.png` — Liverpool
+- `liverpool-montevideo.png` — Liverpool Montevideo
+- `londrina.png` — Londrina
+- `luverdense.png` — Luverdense
+- `lyon.png` — Lyon
+- `madureira.png` — Madureira
+- `maguary.png` — Maguary
+- `manauara.png` — Manauara
+- `manaus.png` — Manaus
+- `manchester-city.png` — Manchester City
+- `manchester-united.png` — Manchester United
+- `maracana.png` — Maracanã
+- `maranhao.png` — Maranhão
+- `marcilio-dias.png` — Marcílio Dias
+- `marica.png` — Maricá
+- `maringa.png` — Maringá
+- `marseille.png` — Marseille
+- `maritimo.png` — Marítimo
+- `melbourne-city.png` — Melbourne City
+- `melgar.png` — Melgar
+- `mentor-de-carreira.png` — Mentor de carreira
+- `mentoria-de-passe-e-construcao.png` — Mentoria de passe e construção
+- `milan.png` — Milan
+- `millonarios.png` — Millonarios
+- `mirassol.png` — Mirassol
+- `mixto.png` — Mixto
+- `monaco.png` — Monaco
+- `montar-academia-particular.png` — Montar academia particular
+- `monte-roraima.png` — Monte Roraima
+- `monterrey.png` — Monterrey
+- `moto-club.png` — Moto Club
+- `nacional.png` — Nacional
+- `nacional-am.png` — Nacional-AM
+- `napoli.png` — Napoli
+- `new-york-red-bulls.png` — New York Red Bulls
+- `newcastle-united.png` — Newcastle United
+- `newells-old-boys.png` — Newells Old Boys
+- `noroeste.png` — Noroeste
+- `nova-iguacu.png` — Nova Iguaçu
+- `novorizontino.png` — Novorizontino
+- `nautico.png` — Náutico
+- `olaria.png` — Olaria
+- `olimpia.png` — Olimpia
+- `operario-ms.png` — Operário-MS
+- `operario-mt.png` — Operário-MT
+- `operario-pr.png` — Operário-PR
+- `oratorio.png` — Oratório
+- `orlando-city.png` — Orlando City
+- `ouro.png` — Ouro
+- `pacote-de-fisioterapia-preventiva.png` — Pacote de fisioterapia preventiva
+- `palestino.png` — Palestino
+- `palmeiras.png` — Palmeiras
+- `parma.png` — Parma
+- `parnahyba.png` — Parnahyba
+- `paysandu.png` — Paysandu
+- `penarol.png` — Peñarol
+- `piaui.png` — Piauí
+- `plano-nutricional-de-elite.png` — Plano nutricional de elite
+- `ponte-preta.png` — Ponte Preta
+- `porto.png` — Porto
+- `porto-velho.png` — Porto Velho
+- `porto-ba.png` — Porto-BA
+- `portuguesa-rj.png` — Portuguesa-RJ
+- `portuguesa-sp.png` — Portuguesa-SP
+- `pouso-alegre.png` — Pouso Alegre
+- `prata.png` — Prata
+- `primavera-mt.png` — Primavera-MT
+- `programa-de-sono-e-recuperacao.png` — Programa de sono e recuperação
+- `psg.png` — PSG
+- `psicologo-esportivo-particular.png` — Psicólogo esportivo particular
+- `psv.png` — PSV
+- `racing-club.png` — Racing Club
+- `rangers.png` — Rangers
+- `rb-leipzig.png` — RB Leipzig
+- `real-betis.png` — Real Betis
+- `real-madrid.png` — Real Madrid
+- `real-noroeste.png` — Real Noroeste
+- `real-sociedad.png` — Real Sociedad
+- `red-bull-bragantino.png` — Red Bull Bragantino
+- `reformar-campo-comunitario.png` — Reformar campo comunitário
+- `remo.png` — Remo
+- `retro.png` — Retrô
+- `rio-branco-ac.png` — Rio Branco-AC
+- `rio-branco-es.png` — Rio Branco-ES
+- `river-plate.png` — River Plate
+- `river-pi.png` — River-PI
+- `roma.png` — Roma
+- `rosario-central.png` — Rosario Central
+- `sampaio-correa.png` — Sampaio Corrêa
+- `sampaio-correa-ma.png` — Sampaio Corrêa-MA
+- `sampaio-correa-rj.png` — Sampaio Corrêa-RJ
+- `sampdoria.png` — Sampdoria
+- `san-martin-de-tucuman.png` — San Martín de Tucumán
+- `santa-catarina.png` — Santa Catarina
+- `santa-cruz.png` — Santa Cruz
+- `santa-fe.png` — Santa Fe
+- `santos.png` — Santos
+- `schalke-04.png` — Schalke 04
+- `seattle-sounders.png` — Seattle Sounders
+- `sergipe.png` — Sergipe
+- `serra-branca.png` — Serra Branca
+- `sousa.png` — Sousa
+- `southampton.png` — Southampton
+- `sport.png` — Sport
+- `sporting.png` — Sporting
+- `sporting-cristal.png` — Sporting Cristal
+- `stuttgart.png` — Stuttgart
+- `sydney-fc.png` — Sydney FC
+- `sao-bernardo.png` — São Bernardo
+- `sao-joseense.png` — São Joseense
+- `sao-jose-rs.png` — São José-RS
+- `sao-luiz.png` — São Luiz
+- `sao-paulo.png` — São Paulo
+- `sao-raimundo-rr.png` — São Raimundo-RR
+- `the-strongest.png` — The Strongest
+- `tigres-uanl.png` — Tigres UANL
+- `tirol.png` — Tirol
+- `tocantinopolis.png` — Tocantinópolis
+- `tombense.png` — Tombense
+- `tondela.png` — Tondela
+- `toronto-fc.png` — Toronto FC
+- `treinador-de-leitura-tatica.png` — Treinador de leitura tática
+- `treinador-particular-de-finalizacao.png` — Treinador particular de finalização
+- `treinamento-de-impulsao.png` — Treinamento de impulsão
+- `treinamento-de-velocidade.png` — Treinamento de velocidade
+- `treino-avancado-de-dominio.png` — Treino avançado de domínio
+- `treino-do-pe-nao-dominante.png` — Treino do pé não dominante
+- `trem.png` — Trem
+- `treze.png` — Treze
+- `tuna-luso.png` — Tuna Luso
+- `uberlandia.png` — Uberlândia
+- `ulsan-hd.png` — Ulsan HD
+- `universidad-catolica.png` — Universidad Católica
+- `universidad-catolica-quito.png` — Universidad Católica Quito
+- `universidad-de-chile.png` — Universidad de Chile
+- `universitario.png` — Universitario
+- `uniao-mt.png` — União-MT
+- `urawa-red-diamonds.png` — Urawa Red Diamonds
+- `vancouver-whitecaps.png` — Vancouver Whitecaps
+- `vasco-da-gama.png` — Vasco da Gama
+- `velo-clube.png` — Velo Clube
+- `vila-nova.png` — Vila Nova
+- `villarreal.png` — Villarreal
+- `vissel-kobe.png` — Vissel Kobe
+- `vitoria.png` — Vitória
+- `vitoria-sc.png` — Vitória SC
+- `vitoria-es.png` — Vitória-ES
+- `volta-redonda.png` — Volta Redonda
+- `west-ham.png` — West Ham
+- `xv-de-piracicaba.png` — XV de Piracicaba
+- `yokohama-f-marinos.png` — Yokohama F. Marinos
+- `ypiranga-rs.png` — Ypiranga-RS
+- `zaragoza.png` — Zaragoza
+- `agua-santa.png` — Água Santa
+- `aguia-de-maraba.png` — Águia de Marabá
+
+## Taças de clubes
+Pasta: `assets/trofeus/clubes/`
+
+- `copa-libertadores.png`
+- `campeonato-brasileiro-serie-a.png`
+- `copa-do-brasil.png`
+- `recopa-sul-americana.png`
+- `uefa-champions-league.png`
+
+Para outras competições que aparecerem no histórico, salve a imagem com o nome da competição normalizado pela mesma regra. Exemplo: `premier-league.png`, `copa-sul-americana.png`.
+
+## Taças de seleções
+Pasta: `assets/trofeus/selecoes/`
+
+- `copa-america.png`
+- `eurocopa.png`
+- `copa-ouro-concacaf.png`
+- `copa-do-mundo-fifa.png`
+
+Para outras competições de seleções, use o nome normalizado da competição, por exemplo `africa-cup-of-nations.png` ou `afc-asian-cup.png`.
+
+## Prêmios individuais
+Pasta: `assets/premios/individuais/`
+
+- `bola-de-ouro.png`
+- `premio-puskas.png`
+- `the-best-fifa.png`
+- `trofeu-kopa.png`
+- `trofeu-yashin.png`
+- `trofeu-gerd-muller.png`
+
+## Escudos e direitos de uso
+Escudos e marcas de clubes são sinais distintivos de seus titulares. Use arquivos obtidos de fontes oficiais ou com licença que permita o uso pretendido. Para arquivos com licença Creative Commons, mantenha autor, URL de origem e licença em um arquivo de créditos. O aplicativo não baixa nem redistribui automaticamente esses arquivos.
+
+## Créditos das imagens
+Crie/atualize `assets/CREDITOS-IMAGENS.md` com: nome do arquivo, competição/clube/prêmio, URL de origem, autor e licença.
