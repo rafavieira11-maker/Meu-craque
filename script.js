@@ -1,18 +1,18 @@
 
 const CLUBS=[
-{name:"Flamengo",crest:"🔴⚫",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:92,base:66},
-{name:"Palmeiras",crest:"🟢",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:91,base:67},
-{name:"Botafogo",crest:"⭐",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:84,base:64},
-{name:"Atlético-MG",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:84,base:64},
-{name:"Fluminense",crest:"🍷",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63},
-{name:"Vasco da Gama",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:81,base:62},
-{name:"São Paulo",crest:"🔺",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:85,base:65},
-{name:"Corinthians",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:85,base:64},
-{name:"Grêmio",crest:"🔵",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63},
-{name:"Internacional",crest:"🔴",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63},
-{name:"Santos",crest:"⚪⚫",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:84,base:61},
-{name:"Athletico-PR",crest:"🌪️",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:78,base:61},
-{name:"Cruzeiro",crest:"🔵",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:80,base:61},
+{name:"Flamengo",crest:"🔴⚫",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:92,base:66,state:"RJ",division:"A"},
+{name:"Palmeiras",crest:"🟢",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:91,base:67,state:"SP",division:"A"},
+{name:"Botafogo",crest:"⭐",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:84,base:64,state:"RJ",division:"A"},
+{name:"Atlético-MG",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:84,base:64,state:"MG",division:"A"},
+{name:"Fluminense",crest:"🍷",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63,state:"RJ",division:"A"},
+{name:"Vasco da Gama",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:81,base:62,state:"RJ",division:"A"},
+{name:"São Paulo",crest:"🔺",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:85,base:65,state:"SP",division:"A"},
+{name:"Corinthians",crest:"⚫⚪",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:85,base:64,state:"SP",division:"A"},
+{name:"Grêmio",crest:"🔵",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63,state:"RS",division:"A"},
+{name:"Internacional",crest:"🔴",league:"Brasileirão Série A",country:"Brasil",level:5,prestige:82,base:63,state:"RS",division:"A"},
+{name:"Santos",crest:"⚪⚫",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:84,base:61,state:"SP",division:"A"},
+{name:"Athletico-PR",crest:"🌪️",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:78,base:61,state:"PR",division:"A"},
+{name:"Cruzeiro",crest:"🔵",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:80,base:61,state:"MG",division:"A"},
 {name:"Benfica",crest:"🦅",league:"Liga Portugal",country:"Portugal",level:5,prestige:90,base:68},
 {name:"Porto",crest:"🐉",league:"Liga Portugal",country:"Portugal",level:5,prestige:89,base:68},
 {name:"Sporting",crest:"🦁",league:"Liga Portugal",country:"Portugal",level:5,prestige:88,base:67},
@@ -35,19 +35,19 @@ const CLUBS=[
 
 // Clubes adicionais para ampliar o universo inicial de divisões nacionais.
 CLUBS.push(
-{name:"Coritiba",crest:"🟢",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:78,base:61},
-{name:"Goiás",crest:"🟢",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:76,base:60},
-{name:"Ceará",crest:"⚫",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:77,base:61},
-{name:"Sport",crest:"🔴⚫",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:78,base:61},
-{name:"América-MG",crest:"🟢",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:74,base:59},
-{name:"Vila Nova",crest:"🔴",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:69,base:57},
-{name:"Novorizontino",crest:"🟡",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:66,base:57},
-{name:"Remo",crest:"🔵",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:72,base:57},
-{name:"Náutico",crest:"🔴⚪",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:72,base:57},
-{name:"Ponte Preta",crest:"⚫⚪",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:71,base:57},
-{name:"Figueirense",crest:"⚫⚪",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:70,base:56},
-{name:"CSA",crest:"🔵",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:68,base:55},
-{name:"Ypiranga-RS",crest:"🟢",league:"Brasileirão Série C",country:"Brasil",level:2,prestige:61,base:53},
+{name:"Coritiba",crest:"🟢",league:"Brasileirão Série A",country:"Brasil",level:4,prestige:78,base:61,state:"PR",division:"A"},
+{name:"Goiás",crest:"🟢",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:76,base:60,state:"GO",division:"B"},
+{name:"Ceará",crest:"⚫",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:77,base:61,state:"CE",division:"B"},
+{name:"Sport",crest:"🔴⚫",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:78,base:61,state:"PE",division:"B"},
+{name:"América-MG",crest:"🟢",league:"Brasileirão Série B",country:"Brasil",level:4,prestige:74,base:59,state:"MG",division:"B"},
+{name:"Vila Nova",crest:"🔴",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:69,base:57,state:"GO",division:"B"},
+{name:"Novorizontino",crest:"🟡",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:66,base:57,state:"SP",division:"B"},
+{name:"Remo",crest:"🔵",league:"Brasileirão Série A",country:"Brasil",level:3,prestige:72,base:57,state:"PA",division:"A"},
+{name:"Náutico",crest:"🔴⚪",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:72,base:57,state:"PE",division:"B"},
+{name:"Ponte Preta",crest:"⚫⚪",league:"Brasileirão Série B",country:"Brasil",level:3,prestige:71,base:57,state:"SP",division:"B"},
+{name:"Figueirense",crest:"⚫⚪",league:"Brasileirão Série C",country:"Brasil",level:3,prestige:70,base:56,state:"SC",division:"C"},
+{name:"CSA",crest:"🔵",league:"Brasileirão Série D",country:"Brasil",level:3,prestige:68,base:55},
+{name:"Ypiranga-RS",crest:"🟢",league:"Brasileirão Série C",country:"Brasil",level:2,prestige:61,base:53,state:"RS",division:"C"},
 {name:"Bangu",crest:"🔴⚪",league:"Brasileirão Série D",country:"Brasil",level:2,prestige:61,base:52},
 {name:"Portuguesa-RJ",crest:"🔴🟢",league:"Brasileirão Série D",country:"Brasil",level:2,prestige:60,base:52},
 {name:"Madureira",crest:"🟡🔵",league:"Brasileirão Série D",country:"Brasil",level:2,prestige:58,base:51},
@@ -197,7 +197,42 @@ GLOBAL_CLUB_EXPANSION.forEach(([name,crest,league,country,level,prestige,base])=
 
 // Cadastro brasileiro completo — participantes das Séries A, B, C e D de 2026 (156 clubes).
 // A divisão é metadado de referência; os atributos esportivos do jogo são balanceados à parte.
-const BRAZIL_2026_CLUBS = [{"name":"Athletico-PR","state":"PR","division":"A","level":4,"prestige":80,"base":62},{"name":"Atlético-MG","state":"MG","division":"A","level":5,"prestige":85,"base":65},{"name":"Bahia","state":"BA","division":"A","level":4,"prestige":80,"base":62},{"name":"Botafogo","state":"RJ","division":"A","level":5,"prestige":85,"base":66},{"name":"Chapecoense","state":"SC","division":"A","level":5,"prestige":68,"base":62},{"name":"Corinthians","state":"SP","division":"A","level":5,"prestige":86,"base":65},{"name":"Coritiba","state":"PR","division":"A","level":4,"prestige":74,"base":57},{"name":"Cruzeiro","state":"MG","division":"A","level":5,"prestige":82,"base":63},{"name":"Flamengo","state":"RJ","division":"A","level":5,"prestige":94,"base":70},{"name":"Fluminense","state":"RJ","division":"A","level":5,"prestige":84,"base":64},{"name":"Grêmio","state":"RS","division":"A","level":5,"prestige":83,"base":64},{"name":"Internacional","state":"RS","division":"A","level":5,"prestige":83,"base":64},{"name":"Mirassol","state":"SP","division":"A","level":5,"prestige":68,"base":62},{"name":"Palmeiras","state":"SP","division":"A","level":5,"prestige":94,"base":71},{"name":"Red Bull Bragantino","state":"SP","division":"A","level":5,"prestige":68,"base":62},{"name":"Remo","state":"PA","division":"A","level":5,"prestige":68,"base":62},{"name":"Santos","state":"SP","division":"A","level":4,"prestige":82,"base":61},{"name":"São Paulo","state":"SP","division":"A","level":5,"prestige":87,"base":66},{"name":"Vasco da Gama","state":"RJ","division":"A","level":5,"prestige":68,"base":62},{"name":"Vitória","state":"BA","division":"A","level":5,"prestige":68,"base":62},{"name":"América-MG","state":"MG","division":"B","level":4,"prestige":55,"base":54},{"name":"Athletic Club","state":"MG","division":"B","level":4,"prestige":55,"base":54},{"name":"Atlético-GO","state":"GO","division":"B","level":4,"prestige":55,"base":54},{"name":"Avaí","state":"SC","division":"B","level":4,"prestige":55,"base":54},{"name":"Botafogo-SP","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Ceará","state":"CE","division":"B","level":4,"prestige":74,"base":57},{"name":"CRB","state":"AL","division":"B","level":4,"prestige":55,"base":54},{"name":"Criciúma","state":"SC","division":"B","level":4,"prestige":72,"base":56},{"name":"Cuiabá","state":"MT","division":"B","level":4,"prestige":55,"base":54},{"name":"Fortaleza","state":"CE","division":"B","level":4,"prestige":78,"base":59},{"name":"Goiás","state":"GO","division":"B","level":4,"prestige":73,"base":56},{"name":"Juventude","state":"RS","division":"B","level":4,"prestige":55,"base":54},{"name":"Londrina","state":"PR","division":"B","level":4,"prestige":55,"base":54},{"name":"Náutico","state":"PE","division":"B","level":3,"prestige":64,"base":51},{"name":"Novorizontino","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Operário-PR","state":"PR","division":"B","level":4,"prestige":55,"base":54},{"name":"Ponte Preta","state":"SP","division":"B","level":3,"prestige":62,"base":51},{"name":"São Bernardo","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Sport","state":"PE","division":"B","level":4,"prestige":74,"base":57},{"name":"Vila Nova","state":"GO","division":"B","level":4,"prestige":55,"base":54},{"name":"Amazonas","state":"AM","division":"C","level":3,"prestige":43,"base":46},{"name":"Anápolis","state":"GO","division":"C","level":3,"prestige":43,"base":46},{"name":"Barra-SC","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Botafogo-PB","state":"PB","division":"C","level":3,"prestige":43,"base":46},{"name":"Brusque","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Caxias","state":"RS","division":"C","level":3,"prestige":43,"base":46},{"name":"Confiança","state":"SE","division":"C","level":3,"prestige":43,"base":46},{"name":"Ferroviária","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Figueirense","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Floresta","state":"CE","division":"C","level":3,"prestige":43,"base":46},{"name":"Guarani","state":"SP","division":"C","level":3,"prestige":64,"base":52},{"name":"Inter de Limeira","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Itabaiana","state":"SE","division":"C","level":3,"prestige":43,"base":46},{"name":"Ituano","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Maranhão","state":"MA","division":"C","level":3,"prestige":43,"base":46},{"name":"Maringá","state":"PR","division":"C","level":3,"prestige":43,"base":46},{"name":"Paysandu","state":"PA","division":"C","level":3,"prestige":65,"base":52},{"name":"Santa Cruz","state":"PE","division":"C","level":3,"prestige":65,"base":51},{"name":"Volta Redonda","state":"RJ","division":"C","level":1,"prestige":30,"base":41},{"name":"Ypiranga-RS","state":"RS","division":"C","level":3,"prestige":43,"base":46},{"name":"Nacional-AM","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"Manaus","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"Manauara","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"GAS","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"Monte Roraima","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"São Raimundo-RR","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"Independência","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Galvez","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Humaitá","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Porto Velho","state":"RO","division":"D","level":2,"prestige":32,"base":39},{"name":"Guaporé","state":"RO","division":"D","level":2,"prestige":32,"base":39},{"name":"Araguaína","state":"TO","division":"D","level":2,"prestige":32,"base":39},{"name":"Gama","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Brasiliense","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Luverdense","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Primavera-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Inhumas","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Aparecidense","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Capital-DF","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Ceilândia","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Mixto","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Operário-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"União-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Goiatuba","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Trem","state":"AP","division":"D","level":2,"prestige":32,"base":39},{"name":"Oratório","state":"AP","division":"D","level":2,"prestige":32,"base":39},{"name":"Tuna Luso","state":"PA","division":"D","level":2,"prestige":32,"base":39},{"name":"Águia de Marabá","state":"PA","division":"D","level":2,"prestige":32,"base":39},{"name":"Tocantinópolis","state":"TO","division":"D","level":2,"prestige":32,"base":39},{"name":"Imperatriz","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Sampaio Corrêa-MA","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Moto Club","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"IAPE","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Maracanã","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Iguatu","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Parnahyba","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Ferroviário","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Tirol","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Atlético-CE","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Altos","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Piauí","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Fluminense-PI","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"ABC","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"América-RN","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"Laguna","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"Sousa","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Maguary","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Central","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Retrô","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Decisão","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Serra Branca","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Treze","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Lagarto","state":"SE","division":"D","level":2,"prestige":32,"base":39},{"name":"Sergipe","state":"SE","division":"D","level":2,"prestige":32,"base":39},{"name":"ASA","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"CSA","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"CSE","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"Jacuipense","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Atlético de Alagoinhas","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Juazeirense","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Uberlândia","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Betim","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"CRAC","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"ABECAT","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Operário-MS","state":"MS","division":"D","level":2,"prestige":32,"base":39},{"name":"Ivinhema","state":"MS","division":"D","level":2,"prestige":32,"base":39},{"name":"Porto-BA","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Rio Branco-ES","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Vitória-ES","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Real Noroeste","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Tombense","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Democrata GV","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Madureira","state":"RJ","division":"D","level":1,"prestige":28,"base":39},{"name":"Portuguesa-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"America-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"Portuguesa-SP","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Água Santa","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Pouso Alegre","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Nova Iguaçu","state":"RJ","division":"D","level":1,"prestige":29,"base":40},{"name":"Sampaio Corrêa-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"Maricá","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"XV de Piracicaba","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Noroeste","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Velo Clube","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Cianorte","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"FC Cascavel","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"Santa Catarina","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Joinville","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Guarany de Bagé","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"São Luiz","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Blumenau","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Marcílio Dias","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"São Joseense","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"Azuriz","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"São José-RS","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Brasil de Pelotas","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Inter de Lages","state":"SC","division":"Estadual","level":1,"prestige":25,"base":36},{"name":"Olaria","state":"RJ","division":"Estadual","level":1,"prestige":25,"base":36},{"name":"Madureira","state":"RJ","division":"D","level":1,"prestige":28,"base":39},{"name":"Volta Redonda","state":"RJ","division":"C","level":1,"prestige":30,"base":41},{"name":"Nova Iguaçu","state":"RJ","division":"D","level":1,"prestige":29,"base":40}];
+const BRAZIL_2026_CLUBS = [{"name":"Athletico-PR","state":"PR","division":"A","level":4,"prestige":80,"base":62},{"name":"Atlético-MG","state":"MG","division":"A","level":5,"prestige":85,"base":65},{"name":"Bahia","state":"BA","division":"A","level":4,"prestige":80,"base":62},{"name":"Botafogo","state":"RJ","division":"A","level":5,"prestige":85,"base":66},{"name":"Chapecoense","state":"SC","division":"A","level":5,"prestige":68,"base":62},{"name":"Corinthians","state":"SP","division":"A","level":5,"prestige":86,"base":65},{"name":"Coritiba","state":"PR","division":"A","level":4,"prestige":74,"base":57},{"name":"Cruzeiro","state":"MG","division":"A","level":5,"prestige":82,"base":63},{"name":"Flamengo","state":"RJ","division":"A","level":5,"prestige":94,"base":70},{"name":"Fluminense","state":"RJ","division":"A","level":5,"prestige":84,"base":64},{"name":"Grêmio","state":"RS","division":"A","level":5,"prestige":83,"base":64},{"name":"Internacional","state":"RS","division":"A","level":5,"prestige":83,"base":64},{"name":"Mirassol","state":"SP","division":"A","level":5,"prestige":68,"base":62},{"name":"Palmeiras","state":"SP","division":"A","level":5,"prestige":94,"base":71},{"name":"Red Bull Bragantino","state":"SP","division":"A","level":5,"prestige":68,"base":62},{"name":"Remo","state":"PA","division":"A","level":5,"prestige":68,"base":62},{"name":"Santos","state":"SP","division":"A","level":4,"prestige":82,"base":61},{"name":"São Paulo","state":"SP","division":"A","level":5,"prestige":87,"base":66},{"name":"Vasco da Gama","state":"RJ","division":"A","level":5,"prestige":68,"base":62},{"name":"Vitória","state":"BA","division":"A","level":5,"prestige":68,"base":62},{"name":"América-MG","state":"MG","division":"B","level":4,"prestige":55,"base":54},{"name":"Athletic Club","state":"MG","division":"B","level":4,"prestige":55,"base":54},{"name":"Atlético-GO","state":"GO","division":"B","level":4,"prestige":55,"base":54},{"name":"Avaí","state":"SC","division":"B","level":4,"prestige":55,"base":54},{"name":"Botafogo-SP","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Ceará","state":"CE","division":"B","level":4,"prestige":74,"base":57},{"name":"CRB","state":"AL","division":"B","level":4,"prestige":55,"base":54},{"name":"Criciúma","state":"SC","division":"B","level":4,"prestige":72,"base":56},{"name":"Cuiabá","state":"MT","division":"B","level":4,"prestige":55,"base":54},{"name":"Fortaleza","state":"CE","division":"B","level":4,"prestige":78,"base":59},{"name":"Goiás","state":"GO","division":"B","level":4,"prestige":73,"base":56},{"name":"Juventude","state":"RS","division":"B","level":4,"prestige":55,"base":54},{"name":"Londrina","state":"PR","division":"B","level":4,"prestige":55,"base":54},{"name":"Náutico","state":"PE","division":"B","level":3,"prestige":64,"base":51},{"name":"Novorizontino","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Operário-PR","state":"PR","division":"B","level":4,"prestige":55,"base":54},{"name":"Ponte Preta","state":"SP","division":"B","level":3,"prestige":62,"base":51},{"name":"São Bernardo","state":"SP","division":"B","level":4,"prestige":55,"base":54},{"name":"Sport","state":"PE","division":"B","level":4,"prestige":74,"base":57},{"name":"Vila Nova","state":"GO","division":"B","level":4,"prestige":55,"base":54},{"name":"Amazonas","state":"AM","division":"C","level":3,"prestige":43,"base":46},{"name":"Anápolis","state":"GO","division":"C","level":3,"prestige":43,"base":46},{"name":"Barra-SC","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Botafogo-PB","state":"PB","division":"C","level":3,"prestige":43,"base":46},{"name":"Brusque","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Caxias","state":"RS","division":"C","level":3,"prestige":43,"base":46},{"name":"Confiança","state":"SE","division":"C","level":3,"prestige":43,"base":46},{"name":"Ferroviária","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Figueirense","state":"SC","division":"C","level":3,"prestige":43,"base":46},{"name":"Floresta","state":"CE","division":"C","level":3,"prestige":43,"base":46},{"name":"Guarani","state":"SP","division":"C","level":3,"prestige":64,"base":52},{"name":"Inter de Limeira","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Itabaiana","state":"SE","division":"C","level":3,"prestige":43,"base":46},{"name":"Ituano","state":"SP","division":"C","level":3,"prestige":43,"base":46},{"name":"Maranhão","state":"MA","division":"C","level":3,"prestige":43,"base":46},{"name":"Maringá","state":"PR","division":"C","level":3,"prestige":43,"base":46},{"name":"Paysandu","state":"PA","division":"C","level":3,"prestige":65,"base":52},{"name":"Santa Cruz","state":"PE","division":"C","level":3,"prestige":65,"base":51},{"name":"Volta Redonda","state":"RJ","division":"C","level":1,"prestige":30,"base":41},{"name":"Ypiranga-RS","state":"RS","division":"C","level":3,"prestige":43,"base":46},{"name":"Nacional-AM","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"Manaus","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"Manauara","state":"AM","division":"D","level":2,"prestige":32,"base":39},{"name":"GAS","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"Monte Roraima","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"São Raimundo-RR","state":"RR","division":"D","level":2,"prestige":32,"base":39},{"name":"Independência","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Galvez","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Humaitá","state":"AC","division":"D","level":2,"prestige":32,"base":39},{"name":"Porto Velho","state":"RO","division":"D","level":2,"prestige":32,"base":39},{"name":"Guaporé","state":"RO","division":"D","level":2,"prestige":32,"base":39},{"name":"Araguaína","state":"TO","division":"D","level":2,"prestige":32,"base":39},{"name":"Gama","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Brasiliense","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Luverdense","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Primavera-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Inhumas","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Aparecidense","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Capital-DF","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Ceilândia","state":"DF","division":"D","level":2,"prestige":32,"base":39},{"name":"Mixto","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Operário-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"União-MT","state":"MT","division":"D","level":2,"prestige":32,"base":39},{"name":"Goiatuba","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Trem","state":"AP","division":"D","level":2,"prestige":32,"base":39},{"name":"Oratório","state":"AP","division":"D","level":2,"prestige":32,"base":39},{"name":"Tuna Luso","state":"PA","division":"D","level":2,"prestige":32,"base":39},{"name":"Águia de Marabá","state":"PA","division":"D","level":2,"prestige":32,"base":39},{"name":"Tocantinópolis","state":"TO","division":"D","level":2,"prestige":32,"base":39},{"name":"Imperatriz","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Sampaio Corrêa-MA","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Moto Club","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"IAPE","state":"MA","division":"D","level":2,"prestige":32,"base":39},{"name":"Maracanã","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Iguatu","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Parnahyba","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Ferroviário","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Tirol","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Atlético-CE","state":"CE","division":"D","level":2,"prestige":32,"base":39},{"name":"Altos","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Piauí","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"Fluminense-PI","state":"PI","division":"D","level":2,"prestige":32,"base":39},{"name":"ABC","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"América-RN","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"Laguna","state":"RN","division":"D","level":2,"prestige":32,"base":39},{"name":"Sousa","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Maguary","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Central","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Retrô","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Decisão","state":"PE","division":"D","level":2,"prestige":32,"base":39},{"name":"Serra Branca","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Treze","state":"PB","division":"D","level":2,"prestige":32,"base":39},{"name":"Lagarto","state":"SE","division":"D","level":2,"prestige":32,"base":39},{"name":"Sergipe","state":"SE","division":"D","level":2,"prestige":32,"base":39},{"name":"ASA","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"CSA","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"CSE","state":"AL","division":"D","level":2,"prestige":32,"base":39},{"name":"Jacuipense","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Atlético de Alagoinhas","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Juazeirense","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Uberlândia","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Betim","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"CRAC","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"ABECAT","state":"GO","division":"D","level":2,"prestige":32,"base":39},{"name":"Operário-MS","state":"MS","division":"D","level":2,"prestige":32,"base":39},{"name":"Ivinhema","state":"MS","division":"D","level":2,"prestige":32,"base":39},{"name":"Porto-BA","state":"BA","division":"D","level":2,"prestige":32,"base":39},{"name":"Rio Branco-ES","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Vitória-ES","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Real Noroeste","state":"ES","division":"D","level":2,"prestige":32,"base":39},{"name":"Tombense","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Democrata GV","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Madureira","state":"RJ","division":"D","level":1,"prestige":28,"base":39},{"name":"Portuguesa-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"America-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"Portuguesa-SP","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Água Santa","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Pouso Alegre","state":"MG","division":"D","level":2,"prestige":32,"base":39},{"name":"Nova Iguaçu","state":"RJ","division":"D","level":1,"prestige":29,"base":40},{"name":"Sampaio Corrêa-RJ","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"Maricá","state":"RJ","division":"D","level":2,"prestige":32,"base":39},{"name":"XV de Piracicaba","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Noroeste","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Velo Clube","state":"SP","division":"D","level":2,"prestige":32,"base":39},{"name":"Cianorte","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"FC Cascavel","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"Santa Catarina","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Joinville","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Guarany de Bagé","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"São Luiz","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Blumenau","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"Marcílio Dias","state":"SC","division":"D","level":2,"prestige":32,"base":39},{"name":"São Joseense","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"Azuriz","state":"PR","division":"D","level":2,"prestige":32,"base":39},{"name":"São José-RS","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Brasil de Pelotas","state":"RS","division":"D","level":2,"prestige":32,"base":39},{"name":"Inter de Lages","state":"SC","division":"Estadual","level":1,"prestige":25,"base":36},{"name":"Olaria","state":"RJ","division":"Estadual","level":1,"prestige":25,"base":36},{"name":"Madureira","state":"RJ","division":"D","level":1,"prestige":28,"base":39},{"name":"Volta Redonda","state":"RJ","division":"C","level":1,"prestige":30,"base":41},{"name":"Nova Iguaçu","state":"RJ","division":"D","level":1,"prestige":29,"base":40},
+{name:"Bahia",crest:"⚽",league:"Brasileirão Série A",country:"Brasil",state:"BA",division:"A",level:5,prestige:78,base:62},
+{name:"Chapecoense",crest:"⚽",league:"Brasileirão Série A",country:"Brasil",state:"SC",division:"A",level:5,prestige:78,base:62},
+{name:"Mirassol",crest:"⚽",league:"Brasileirão Série A",country:"Brasil",state:"SP",division:"A",level:5,prestige:78,base:62},
+{name:"Red Bull Bragantino",crest:"⚽",league:"Brasileirão Série A",country:"Brasil",state:"SP",division:"A",level:5,prestige:78,base:62},
+{name:"Vitória",crest:"⚽",league:"Brasileirão Série A",country:"Brasil",state:"BA",division:"A",level:5,prestige:78,base:62},
+{name:"Athletic Club",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"MG",division:"B",level:4,prestige:65,base:57},
+{name:"Atlético-GO",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"GO",division:"B",level:4,prestige:65,base:57},
+{name:"Avaí",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"SC",division:"B",level:4,prestige:65,base:57},
+{name:"Botafogo-SP",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"SP",division:"B",level:4,prestige:65,base:57},
+{name:"CRB",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"AL",division:"B",level:4,prestige:65,base:57},
+{name:"Criciúma",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"SC",division:"B",level:4,prestige:65,base:57},
+{name:"Cuiabá",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"MT",division:"B",level:4,prestige:65,base:57},
+{name:"Fortaleza",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"CE",division:"B",level:4,prestige:65,base:57},
+{name:"Juventude",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"RS",division:"B",level:4,prestige:65,base:57},
+{name:"Londrina",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"PR",division:"B",level:4,prestige:65,base:57},
+{name:"Operário-PR",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"PR",division:"B",level:4,prestige:65,base:57},
+{name:"São Bernardo",crest:"⚽",league:"Brasileirão Série B",country:"Brasil",state:"SP",division:"B",level:4,prestige:65,base:57},
+{name:"Amazonas",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"AM",division:"C",level:3,prestige:52,base:51},
+{name:"Anápolis",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"GO",division:"C",level:3,prestige:52,base:51},
+{name:"Barra",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SC",division:"C",level:3,prestige:52,base:51},
+{name:"Botafogo-PB",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"PB",division:"C",level:3,prestige:52,base:51},
+{name:"Brusque",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SC",division:"C",level:3,prestige:52,base:51},
+{name:"Caxias",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"RS",division:"C",level:3,prestige:52,base:51},
+{name:"Confiança",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SE",division:"C",level:3,prestige:52,base:51},
+{name:"Ferroviária",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SP",division:"C",level:3,prestige:52,base:51},
+{name:"Floresta",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"CE",division:"C",level:3,prestige:52,base:51},
+{name:"Guarani",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SP",division:"C",level:3,prestige:52,base:51},
+{name:"Inter de Limeira",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SP",division:"C",level:3,prestige:52,base:51},
+{name:"Itabaiana",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SE",division:"C",level:3,prestige:52,base:51},
+{name:"Ituano",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"SP",division:"C",level:3,prestige:52,base:51},
+{name:"Maranhão",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"MA",division:"C",level:3,prestige:52,base:51},
+{name:"Maringá",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"PR",division:"C",level:3,prestige:52,base:51},
+{name:"Paysandu",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"PA",division:"C",level:3,prestige:52,base:51},
+{name:"Santa Cruz",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"PE",division:"C",level:3,prestige:52,base:51},
+{name:"Volta Redonda",crest:"⚽",league:"Brasileirão Série C",country:"Brasil",state:"RJ",division:"C",level:3,prestige:52,base:51}];
 const normalizeClubName = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  .toLowerCase().replace(/[^a-z0-9]/g,'');
 const CLUB_NAME_ALIASES = {
@@ -335,11 +370,41 @@ function applyOverallDelta(delta){
  p.ovr=target;
  return applied;
 }
+function clubMarketTier(club){
+ const strength=Math.max(Number(club?.base)||40,Number(club?.prestige)||35);
+ const level=Math.max(1,Number(club?.level)||1);
+ return Math.max(.28,Math.min(2.8,Math.pow(Math.max(25,strength)/55,2.15)*(level>=5?1.16:level===4?1.04:level===3?.88:.72)));
+}
+function playerMarketValue(player,club,contractYears){
+ const p=player||game?.player||{},c=club||CLUBS[game?.clubIndex]||{};
+ const ovr=Math.max(35,Math.min(99,Number(p.ovr)||55));
+ const age=Math.max(16,Number(p.age)||24);
+ const peak=Math.max(ovr,Number(p.peak)||ovr);
+ const potential=Math.max(0,Math.min(1,(peak-ovr)/18));
+ const ageFactor=age<20?1.34:age<23?1.48:age<27?1.38:age<30?1.12:age<32?.82:age<34?.58:age<36?.34:.18;
+ const quality=Math.pow(Math.max(0.2,(ovr-35)/45),3.05);
+ const clubFactor=.72+clubMarketTier(c)*.34;
+ const formFactor=Math.max(.72,Math.min(1.35,1+((game?.performanceRanking||50)-50)/180));
+ const contractFactor=Math.max(.62,Math.min(1.28,1+(Math.max(0,Number(contractYears)||0)-2)*.09));
+ const potentialFactor=1+potential*.42;
+ const value=quality*ageFactor*clubFactor*formFactor*contractFactor*potentialFactor*42000000;
+ return Math.max(15000,Math.round(value/5000)*5000);
+}
+function marketSalary(player,club,score){
+ const p=player||game?.player||{},c=club||CLUBS[game?.clubIndex]||{};
+ const ovr=Math.max(35,Math.min(99,Number(p.ovr)||Number(score)||55));
+ const age=Math.max(16,Number(p.age)||24);
+ const tier=clubMarketTier(c);
+ const quality=Math.pow(Math.max(.25,(ovr-35)/48),2.45);
+ const ageFactor=age<19?.58:age<22?.78:age<30?1:age<33?.88:age<36?.68:.42;
+ const form=Math.max(.72,Math.min(1.32,1+((game?.performanceRanking||50)-50)/190));
+ const potential=1+Math.max(0,(Number(p.peak)||ovr)-ovr)*.012;
+ const monthly=650*tier+quality*145000*tier*ageFactor*form*potential;
+ return Math.max(900,Math.round(monthly/100)*100);
+}
 function contractTerms(club,score,age=16){
- const level=Math.max(1,club.level||1);
  const playerOVR=game?.player?.ovr||score||60;
  const clubStrength=Math.max(club.base||50,club.prestige||50);
- // Contratos mais longos ficam reservados a jogadores valorizados por clubes fortes.
  let duration=2;
  if(clubStrength>=88&&playerOVR>=85)duration=5;
  else if(clubStrength>=82&&playerOVR>=80)duration=4;
@@ -348,13 +413,11 @@ function contractTerms(club,score,age=16){
  else if(playerOVR>=80&&clubStrength>=60)duration=3;
  if(age>=34)duration=Math.min(duration,2);
  if(age>=38)duration=1;
- const formFactor=game?Math.max(.78,Math.min(1.28,1+((game.performanceRanking||50)-50)/220)):1;
- const reputationFactor=game?Math.max(.82,Math.min(1.3,1+((game.player?.ovr||60)-65)/180)):1;
- const negotiationFactor=.88+Math.random()*.24;
- const salary=Math.round((900+club.base*115)*(0.68+Math.max(0,score-45)*.017)*formFactor*reputationFactor*negotiationFactor);
+ const negotiationFactor=.94+Math.random()*.12;
+ const salary=Math.round(marketSalary(game?.player||{ovr:playerOVR,age,peak:playerOVR+8},club,score)*negotiationFactor);
  const negotiatedDuration=Math.max(1,Math.min(5,duration));
  const startYear=game?.season||2026;
- return {salary,duration:negotiatedDuration,signingBonus:Math.round(salary*(1.1+score/55)*(0.9+Math.random()*.25)),appearanceBonus:Math.round(salary*(.05+Math.random()*.07)),goalBonus:Math.round(salary*(.03+Math.random()*.05)),startYear,endYear:startYear+negotiatedDuration,releaseClause:Math.round((salary*12)*(4+club.prestige/22))};
+ return {salary,duration:negotiatedDuration,signingBonus:Math.round(salary*(1.1+playerOVR/75)*(0.9+Math.random()*.2)),appearanceBonus:Math.round(salary*(.04+playerOVR/1800)),goalBonus:Math.round(salary*(.03+playerOVR/1600)),startYear,endYear:startYear+negotiatedDuration,releaseClause:Math.round(playerMarketValue(game?.player||{ovr:playerOVR,age,peak:playerOVR+8},club,negotiatedDuration+1)*1.35)};
 }function formatCash(n){
  const v=Math.round(Number(n)||0);
  if(v>=1000000000)return 'R$ '+(v/1000000000).toFixed(2).replace('.',',')+' bi';
@@ -417,9 +480,9 @@ function startCareer(i){
  if(clubIndex<0){alert('Não foi possível localizar este clube no cadastro. Atualize a página e tente novamente.');return}
  const c=CLUBS[clubIndex];
  const terms=contractTerms(c,gameSetup.trialScore,16);
- game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:Math.round(c.base*terms.salary*8),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
+ game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:27,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:31,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -470,7 +533,7 @@ function seasonCompetitions(c){
  if(c.country==='Brasil'){
   const tier=brazilTier(c),leagueGames={A:38,B:38,C:27,D:17}[tier]||38;
   comps.push({name:'Brasileirão Série '+tier,games:leagueGames});
-  const stateTier=(['Bangu','Portuguesa-RJ','Madureira','Brasiliense','Ypiranga-RS'].includes(c.name))?'C':'A';
+  const stateTier=(c.division==='C'||['Bangu','Portuguesa-RJ','Madureira','Brasiliense','Ypiranga-RS'].includes(c.name))?'C':'A';
   comps.push({name:'Campeonato Estadual Série '+stateTier,games:stateTier==='A'?14:12});
   const cupChance={A:1,B:1,C:.65,D:.35}[tier]||0;
   if(Math.random()<cupChance)comps.push({name:'Copa do Brasil',games:{A:6,B:5,C:3,D:2}[tier]||2});
@@ -517,7 +580,19 @@ function buildSeasonPlan(){
  const comps=seasonCompetitions(c),plan=[];
  comps.forEach(comp=>{
   for(let n=1;n<=comp.games;n++){
-   const pool=CLUBS.filter(x=>x.name!==c.name && (x.country===c.country || comp.name.includes('Libertadores') || comp.name.includes('Sul-Americana')));
+   let pool=[];
+   if(comp.name.startsWith('Brasileirão Série ')){
+    const tier=brazilTier(c);
+    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil' && brazilTier(x)===tier);
+   }else if(comp.name.includes('Estadual')){
+    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil' && x.state && x.state===c.state);
+   }else if(comp.name==='Copa do Brasil'){
+    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil');
+   }else if(comp.name.includes('Libertadores')||comp.name.includes('Sul-Americana')){
+    pool=CLUBS.filter(x=>x.name!==c.name && ['Argentina','Bolívia','Brasil','Chile','Colômbia','Equador','Paraguai','Peru','Uruguai','Venezuela'].includes(x.country));
+   }else{
+    pool=CLUBS.filter(x=>x.name!==c.name && x.country===c.country && x.league===c.league);
+   }
    const opponent=pool.length?pool[rand(0,pool.length-1)]:CLUBS[(game.clubIndex+1)%CLUBS.length];
    plan.push({competition:comp.name,opponent:opponent.name,round:n});
   }
@@ -760,7 +835,7 @@ function finalizeMatch(m,eventResult){
  game.matches.unshift(m);game.seasonStats.apps++;game.seasonStats.minutes=(game.seasonStats.minutes||0)+(m.minutes||90);game.seasonStats.goals+=m.goals;game.seasonStats.assists+=m.assists;game.seasonStats.rating+=m.rating;p.apps++;p.goals+=m.goals;p.assists+=m.assists;
  const boost=m.rating>=7.8?1:m.rating<5.5?-1:0;
  p.energy=Math.max(25,p.energy-rand(2,5));p.ovr=Math.max(overallFloor(p.age),Math.min(99,calculateOverall(game.attrs,p.pos)));
- p.value=Math.max(50000,Math.round(p.value*(1+(m.rating-6.5)*.012)));
+ p.value=playerMarketValue(p,CLUBS[game.clubIndex],Math.max(0,(game.contract||game.season)-game.season));
  if(Math.random()<.012*(game.injuryRisk||1)+(p.energy<35?.018:0)){p.injuries++;p.energy=Math.max(20,p.energy-12);game.seasonNotice='Uma lesão foi registrada. O desgaste físico pode reduzir suas próximas atuações.'}
  p.energy=Math.min(100,p.energy+2);if(game.effectMatches>0)game.effectMatches--;
  game.history[game.history.length-1]={season:game.season,age:p.age,club:game.club,apps:game.seasonStats.apps,starts:game.seasonStats.starts||0,subApps:game.seasonStats.subApps||0,minutes:game.seasonStats.minutes||0,goals:game.seasonStats.goals,assists:game.seasonStats.assists,ovr:p.ovr};
@@ -1209,7 +1284,7 @@ function finishSeason(auto=false){
  if(avg<5.8&&p.discipline<35&&Math.random()<.35){const decay=['Resistência','Posicionamento','Controle de bola'][rand(0,2)];game.attrs[decay]=Math.max(25,game.attrs[decay]-1)}
  p.ovr=Math.max(overallFloor(p.age),Math.min(99,calculateOverall(game.attrs,p.pos)));
  const seasonPay=(p.salary||0)*12+(game.contractTerms?.appearanceBonus||0)*s.apps+(game.contractTerms?.goalBonus||0)*s.goals;
- p.money=(p.money||0)+seasonPay;p.value=Math.round(p.value*(1+Math.max(-.1,Math.min(.35,(avg-6.2)*.12))));
+ p.money=(p.money||0)+seasonPay;p.value=playerMarketValue(p,CLUBS[game.clubIndex],Math.max(0,(game.contract||game.season)-game.season));
  const hist=game.history[game.history.length-1];
  Object.assign(hist,{season:game.season,age:p.age,club:game.club,apps:s.apps,goals:s.goals,assists:s.assists,ovr:p.ovr,titles:game.seasonHonors.filter(x=>x.type==='title').map(x=>x.name),awards:game.seasonHonors.filter(x=>x.type==='award').map(x=>x.name)});
  $('seasonNotice').textContent=`Temporada encerrada. Nota média: ${s.apps?avg.toFixed(1):'sem avaliação'}. ${national.called?'Você foi convocado para a seleção '+p.country+'.':'Não houve convocação para a seleção nesta temporada.'}`;
@@ -1280,6 +1355,52 @@ function startNextSeason(){
  game.player.salary=game.loan?(game.loan.loanSalary||game.player.salary):game.player.salary;
  game.history.push({season:game.season,age:game.player.age,club:game.club,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  game.offers=[];newSeason();saveCareer();render();tab('season');openSeasonChoiceModal();
+}
+
+function shareCareerImage(){
+ if(!game?.player){alert('Nenhuma carreira disponível para compartilhar.');return}
+ const p=game.player,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=1200;canvas.height=1600;
+ const W=canvas.width,H=canvas.height;
+ const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#071426');grad.addColorStop(.55,'#102b43');grad.addColorStop(1,'#07101d');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(69,190,150,.16)';ctx.beginPath();ctx.arc(1080,120,330,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#55d6a5';ctx.font='700 28px Arial';ctx.fillText('MEU CRAQUE · LENDAS',72,86);
+ ctx.fillStyle='#ffffff';ctx.font='900 66px Arial';ctx.fillText((p.first+' '+p.last).toUpperCase().slice(0,25),72,190);
+ ctx.fillStyle='#b8c8d8';ctx.font='28px Arial';ctx.fillText(`${p.pos||'Jogador'}  ·  ${p.age} anos  ·  Overall ${p.ovr}`,76,245);
+ ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(72,290);ctx.lineTo(1128,290);ctx.stroke();
+ const stats=[
+  ['JOGOS',p.apps||0],['GOLS',p.goals||0],['ASSISTÊNCIAS',p.assists||0],['TÍTULOS',(game.trophies||[]).length],
+  ['CONVOCAÇÕES',game.nationalStats?.callups||0],['JOGOS PELA SELEÇÃO',game.nationalStats?.apps||0],
+  ['GOLS PELA SELEÇÃO',game.nationalStats?.goals||0],['ASSIST. PELA SELEÇÃO',game.nationalStats?.assists||0]
+ ];
+ const x0=72,y0=340,cw=510,ch=150,gap=24;
+ stats.forEach((s,i)=>{
+  const x=x0+(i%2)*(cw+gap),y=y0+Math.floor(i/2)*(ch+20);
+  ctx.fillStyle='rgba(255,255,255,.075)';roundRect(ctx,x,y,cw,ch,22);ctx.fill();
+  ctx.fillStyle='#9db2c6';ctx.font='700 22px Arial';ctx.fillText(s[0],x+26,y+42);
+  ctx.fillStyle='#ffffff';ctx.font='900 58px Arial';ctx.fillText(String(s[1]),x+26,y+112);
+ });
+ const clubTotals={};
+ (game.history||[]).forEach(h=>{const n=h.club||'Clube';if(!clubTotals[n])clubTotals[n]={apps:0,goals:0,assists:0};clubTotals[n].apps+=Number(h.apps)||0;clubTotals[n].goals+=Number(h.goals)||0;clubTotals[n].assists+=Number(h.assists)||0});
+ const clubs=Object.entries(clubTotals).sort((a,b)=>b[1].apps-a[1].apps).slice(0,5);
+ let y=1110;
+ ctx.fillStyle='#55d6a5';ctx.font='700 26px Arial';ctx.fillText('TRAJETÓRIA PELOS CLUBES',72,y);y+=52;
+ ctx.fillStyle='#ffffff';ctx.font='25px Arial';
+ clubs.forEach(([n,v])=>{ctx.fillText(n.slice(0,26),78,y);ctx.fillStyle='#b8c8d8';ctx.fillText(`${v.apps} jogos  ·  ${v.goals} gols  ·  ${v.assists} assist.`,610,y);ctx.fillStyle='#ffffff';y+=48});
+ const trophies=(game.trophies||[]).length;
+ ctx.fillStyle='#d9e5ef';ctx.font='22px Arial';ctx.fillText(`Carreira encerrada em ${game.season||'—'}  ·  ${trophies} conquista(s)  ·  Último clube: ${(game.club||'—').slice(0,28)}`,72,1450);
+ ctx.fillStyle='#8ca3b8';ctx.font='18px Arial';ctx.fillText('Estatísticas geradas pela simulação do Meu Craque',72,1520);
+ function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ canvas.toBlob(async blob=>{
+  if(!blob){alert('Não foi possível gerar a imagem neste navegador.');return}
+  const file=new File([blob],`meu-craque-${(p.first+'-'+p.last).toLowerCase().replace(/[^a-z0-9-]/g,'')}.png`,{type:'image/png'});
+  try{
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Minha carreira no Meu Craque',text:'Minha trajetória no Meu Craque'});return}
+  }catch(e){if(e.name==='AbortError')return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  alert('Imagem gerada e baixada. Agora você pode compartilhar nas redes sociais.');
+ },'image/png');
 }
 function retire(){if(game.player.age<35){alert('A aposentadoria voluntária só fica disponível a partir dos 35 anos.');return}game.retired=true;saveCareer();$('retireTitle').textContent=game.player.first+' '+game.player.last+': uma carreira para a história.';$('retireText').textContent=`Aos ${game.player.age} anos, você encerrou sua trajetória profissional. Sua última equipe foi ${game.club}.`;$('retApps').textContent=game.player.apps;$('retGoals').textContent=game.player.goals;$('retAssists').textContent=game.player.assists;$('retTrophies').textContent=game.trophies.length;$('retTrophyShelf').innerHTML=game.trophies.length?game.trophies.map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Nenhuma taça conquistada.</span>';const clubTotals={};
 (game.history||[]).forEach(h=>{

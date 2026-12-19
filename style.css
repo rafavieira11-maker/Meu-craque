@@ -121,3 +121,6 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
 .national-stats{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
 .national-stats .stat{min-height:76px}
 .national-stats .stat span{line-height:1.25}
+
+.share-career-btn{background:linear-gradient(135deg,#147b68,#27b88c)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px rgba(25,170,130,.22)}
+.share-career-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}

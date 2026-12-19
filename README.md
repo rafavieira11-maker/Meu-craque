@@ -1,19 +1,22 @@
-# Meu Craque — v1.29
+# Meu Craque — v1.31
 
-## Correções do calendário e dos adversários
+## Compartilhamento do fim de carreira
+- Novo botão para gerar um card PNG da carreira encerrada.
+- O card inclui jogos, gols, assistências, títulos, estatísticas da seleção e trajetória pelos principais clubes.
+- Usa compartilhamento nativo de arquivos quando o navegador oferece suporte; caso contrário, baixa o PNG para compartilhamento manual.
 
-- Jogos de liga nacional passam a buscar adversários da mesma divisão do clube.
-- No Brasileirão, a divisão é identificada pela Série A, B, C ou D.
-- Copas nacionais podem cruzar clubes de divisões diferentes do mesmo país.
-- Competições continentais buscam adversários da mesma confederação.
-- Campeonatos estaduais brasileiros priorizam clubes do mesmo estado.
-- Os adversários são embaralhados e percorridos antes de repetir.
-- Se uma competição não tiver adversários cadastrados, o jogo registra aviso no console em vez de criar um confronto inválido.
+## Mercado e contratos
+- Valor de mercado considera overall, idade, potencial, força/reputação do clube, forma e duração restante do contrato.
+- Salários mensais consideram qualidade do jogador, idade, potencial, desempenho e capacidade econômica aproximada do clube.
+- Salários e valores variam entre clubes pequenos, médios e grandes, evitando uma fórmula única baseada apenas no overall.
+- Valores são estimativas internas do simulador em reais, não cotações reais ou dados oficiais de transferências.
 
-## Limitação desta versão
+## Compatibilidade
+- Mantém a estrutura de save em localStorage.
+- Atualize os arquivos no mesmo endereço para preservar a carreira existente.
+- `rulesVersion` atualizado para 31.
 
-Esta versão corrige a lógica de seleção dos adversários usando os clubes que já existem no banco. Ela ainda não representa um cadastro completo e oficialmente conferido de todos os participantes de todas as divisões europeias. A expansão integral dos elencos por temporada precisa ser feita como uma etapa de dados separada, para evitar incluir clubes incorretos ou duplicados.
-
-## Publicação
-
-Envie `index.html`, `script.js` e `style.css` para a raiz do repositório do GitHub Pages. Para preservar o save, publique no mesmo endereço e use o mesmo navegador.
+## Validação
+- JavaScript validado com `node --check`.
+- Compartilhamento por imagem depende do suporte do navegador; em navegadores sem Web Share de arquivos, o PNG é baixado.
+- Não foi realizado teste completo de gameplay em navegador.
