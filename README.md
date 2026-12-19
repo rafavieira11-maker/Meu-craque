@@ -96,3 +96,14 @@ Versão 1.38: decisões de evolução concentradas no início da temporada, com 
 - Incluída a meta tag `mobile-web-app-capable` solicitada pelos navegadores Chromium.
 - Cache do service worker atualizado para v1.49 para evitar servir arquivos antigos após a publicação.
 - O aviso de instalação adiada do Chrome é esperado quando o evento é interceptado para exibir um botão de instalação próprio; a solicitação é feita ao tocar nesse botão.
+
+
+## Atualização v1.55 — preços dos investimentos
+- Investimentos de +1 a +2 OVR custam 50% do patrimônio disponível do atleta.
+- Investimentos de +3 a +5 OVR custam 80% do patrimônio disponível do atleta.
+- O preço é calculado ao abrir a loja e descontado do saldo ao comprar; o histórico registra o valor efetivamente pago e a proporção aplicada.
+
+
+## Atualização v1.56 — tabela progressiva de investimentos
+
+Os investimentos custam uma porcentagem progressiva do patrimônio, conforme o ganho de OVR: +1 = 30%, +2 = 42,5%, +3 = 55%, +4 = 67,5% e +5 = 80%. A tabela é exibida na janela de investimentos.

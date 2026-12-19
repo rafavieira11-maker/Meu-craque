@@ -275,3 +275,10 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
  #career .timeline-row .club{font-size:9px}
  #career .award-count-row{font-size:11px}
 }
+
+/* v1.53 — seleção nacional como última linha da trajetória */
+#career .national-timeline-row{background:rgba(255,255,255,.025);border-bottom:0;border-top:1px solid #454550;margin-top:5px;padding-top:12px}
+#career .national-timeline-row .national-age{background:#26352f;color:#a9e7c9;font-size:14px}
+#career .national-timeline-row .club{font-weight:900;color:#e6e8ed}
+#career .national-timeline-row .national-dash{background:transparent;color:#727987;font-weight:700}
+@media(max-width:700px){#career .national-timeline-row{padding-top:10px}}
