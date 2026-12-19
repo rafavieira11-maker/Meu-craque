@@ -70,3 +70,9 @@ Versão 1.38: decisões de evolução concentradas no início da temporada, com 
 \n## Validação
 - JavaScript validado com `node --check`.
 - A interface ainda precisa de conferência visual e de fluxo no navegador.
+
+
+## Correção v1.45 — bônus de overall por compras
+- Todas as compras concedem bônus diretamente no OVR; não há mais bônus isolados de atributo.
+- O sistema distribui automaticamente o ganho entre os atributos ponderados pela posição, de modo que o aumento fique refletido nos atributos e no cálculo do overall.
+- O OVR não depende de um modificador oculto para representar compras: o ganho fica registrado nos atributos do jogador.
