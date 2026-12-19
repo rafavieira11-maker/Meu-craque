@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Craque v1.15 — Simulador de Carreira</title>
+<title>Meu Craque v1.18 — Simulador de Carreira</title>
 <style>
 :root{--bg:#090b10;--panel:#141821;--panel2:#1b2230;--line:#293243;--muted:#8e9aad;--text:#f4f7fb;--green:#18b77a;--gold:#f0b84b;--red:#f05a68;--blue:#5598ed}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2a37 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
@@ -160,7 +160,7 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
   <div class="card span4"><h2>Clube atual</h2><div class="playerhead"><div><b id="clubName">Clube</b><div class="muted small" id="clubLeague">Competição</div></div></div><div class="clubrow"><span>Prestígio</span><b id="clubPrestige">—</b></div><div class="clubrow"><span>Duração do contrato</span><b id="contractDuration">—</b></div><div class="clubrow"><span>Contrato até</span><b id="contract">—</b></div><div id="contractAlert" class="notice warn" style="display:none;margin:10px 0"></div><div class="clubrow"><span>Salário mensal</span><b id="contractSalary">—</b></div><div class="clubrow"><span>Luvas</span><b id="contractBonus">—</b></div><div class="clubrow"><span>Bônus por jogo</span><b id="contractAppearance">—</b></div><div class="clubrow"><span>Bônus por gol</span><b id="contractGoal">—</b></div><div class="clubrow"><span>Saldo acumulado</span><b id="playerBalance">—</b></div><div class="clubrow"><span>Temporadas no clube</span><b id="clubYears">1</b></div><div class="clubrow"><span>Conquistas</span><b id="trophies">0</b></div><h3 style="margin-top:18px">Objetivos da temporada</h3><div id="objectives" class="muted small">—</div><div class="actions"><button class="secondary" onclick="saveCareer(true)">Salvar agora</button><button class="danger" onclick="newCareer()">Apagar carreira</button></div></div>
  </div>
 </section>
-<section id="retired" class="screen"><div class="hero"><div class="eyebrow">Fim de uma era</div><h1 id="retireTitle">Uma carreira inesquecível.</h1><p id="retireText"></p></div><div class="card"><h2>Resumo definitivo</h2><div class="stats"><div class="stat"><b id="retApps">0</b><span>Jogos</span></div><div class="stat"><b id="retGoals">0</b><span>Gols</span></div><div class="stat"><b id="retAssists">0</b><span>Assistências</span></div><div class="stat"><b id="retTrophies">0</b><span>Títulos</span></div></div><h3 style="margin-top:22px">Galeria de títulos e prêmios</h3><div id="retTrophyShelf" class="trophy-shelf"></div><h3 style="margin-top:22px">Clubes e temporadas</h3><div id="retHistory" style="margin-top:12px"></div><div class="actions"><button onclick="newCareer()">Começar outra carreira</button></div></div></section>
+<section id="retired" class="screen"><div class="hero"><div class="eyebrow">Fim de uma era</div><h1 id="retireTitle">Uma carreira inesquecível.</h1><p id="retireText"></p></div><div class="card"><h2>Resumo definitivo</h2><div class="stats"><div class="stat"><b id="retApps">0</b><span>Jogos</span></div><div class="stat"><b id="retGoals">0</b><span>Gols</span></div><div class="stat"><b id="retAssists">0</b><span>Assistências</span></div><div class="stat"><b id="retTrophies">0</b><span>Títulos</span></div></div><h3 style="margin-top:22px">Galeria de títulos e prêmios</h3><div id="retTrophyShelf" class="trophy-shelf"></div><h3 style="margin-top:22px">Resumo por clube na carreira</h3><div id="retHistory" style="margin-top:12px"></div><div class="actions"><button onclick="newCareer()">Começar outra carreira</button></div></div></section>
 <footer>MEU CRAQUE · Projeto independente, sem afiliação com clubes ou ligas. Estatísticas e resultados são gerados pela simulação.</footer>
 </main>
 <script>
@@ -413,7 +413,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,state:$('state').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:Math.round(c.base*terms.salary*8),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex:CLUBS.indexOf(c),clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex:CLUBS.indexOf(c),startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{apps:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:15,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:18,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -844,7 +844,7 @@ function openTransferModal(){
   }
   if(!eligibleLoans.length&&!eligibleTransfers.length)html+='<div class="modal-note">Não há propostas nesta janela. Você pode permanecer no clube.</div>';
   if(game.contract>game.season)html+=`<div class="modal-note">Seu contrato com ${primary.club} vai até ${primary.endYear}. Uma transferência definitiva ainda não é permitida.</div>`;
-  html+='<div class="actions"><button class="modal-primary" onclick="rejectAllOffersAndStay()">Rejeitar propostas e permanecer no clube</button></div>';
+  html+='<div class="actions"><button class="modal-primary" onclick="rejectAllOffersAndStay()">'+(game.season>=primary.endYear?'Rejeitar propostas e ficar sem clube':'Rejeitar propostas e permanecer no clube')+'</button></div>';
  }
  openGameModal('JANELA DE TRANSFERÊNCIAS · '+game.season,'Decida o próximo passo da carreira',`Contrato principal: ${primary.club} · válido até ${primary.endYear}.`,html);
 }
@@ -1064,32 +1064,61 @@ function finishSeason(auto=false){
     (s.goals*1.2+s.assists*.8)*.18
    )));
    game.performanceRanking=performanceScore;
+   const veteran=p.age>35;
    const internationalEligible=p.ovr>=80;
    const primeAge=p.age>=22&&p.age<=25;
-   const internationalChance=internationalEligible?(primeAge?.90:Math.min(.72,.38+(performanceScore/300))):0;
-   let targets=CLUBS.filter(x=>x.name!==primary.club
-    &&x.base>=p.ovr-24&&x.base<=p.ovr+10
-    &&(x.country===p.country||internationalEligible))
-    .map(x=>{
-      const gap=Math.abs(x.base-p.ovr);
-      const international=x.country!==p.country;
-      const ageBoost=primeAge&&international?18:0;
-      const interest=Math.max(0,100-gap*3)+(international?performanceScore*.12+ageBoost:0)+rand(-8,8);
-      return {...x,interest,international};
-    })
-    .filter(x=>!x.international||Math.random()<internationalChance)
-    .sort((a,b)=>b.interest-a.interest);
-   const targetCount=performanceScore>=72?4:3;
-   targets=targets.slice(0,targetCount);
-   if(internationalEligible&&primeAge&&!targets.some(x=>x.country!==p.country)){
-    const foreign=CLUBS.filter(x=>x.name!==primary.club&&x.country!==p.country&&x.base>=p.ovr-24&&x.base<=p.ovr+10)
-      .sort((a,b)=>Math.abs(a.base-p.ovr)-Math.abs(b.base-p.ovr))[0];
-    if(foreign){if(targets.length>=targetCount)targets.pop();targets.push(foreign);}
+
+   // Após os 35 anos, o mercado prioriza clubes de menor nível e equipes
+   // que fizeram parte da trajetória do jogador. Elite só entra como exceção
+   // quando foi o clube em que ele mais atuou.
+   const careerClubApps={};
+   (game.history||[]).forEach(h=>{
+    if(h.club)careerClubApps[h.club]=(careerClubApps[h.club]||0)+(h.apps||0);
+   });
+   careerClubApps[primary.club]=(careerClubApps[primary.club]||0)+0;
+   const mostPlayedClub=Object.entries(careerClubApps).sort((a,b)=>b[1]-a[1])[0]?.[0]||primary.club;
+   let targets;
+   if(veteran){
+    const formerClubs=Object.keys(careerClubApps);
+    targets=CLUBS.filter(x=>x.name!==primary.club&&(
+      (x.level||1)<=3 || (x.name===mostPlayedClub && careerClubApps[x.name]>0)
+    )).filter(x=>x.base>=Math.max(35,(p.ovr||58)-32)&&x.base<=(p.ovr||58)+5)
+     .map(x=>{
+      const isFormer=formerClubs.includes(x.name);
+      const returnBonus=isFormer?22:0;
+      const interest=55+returnBonus-Math.abs((x.base||50)-(p.ovr||58))*1.5+rand(-10,10);
+      return {...x,interest,international:x.country!==p.country,isFormer};
+     }).sort((a,b)=>b.interest-a.interest);
+   }else{
+    const internationalChance=internationalEligible?(primeAge?.90:Math.min(.72,.38+(performanceScore/300))):0;
+    targets=CLUBS.filter(x=>x.name!==primary.club
+     &&x.base>=p.ovr-24&&x.base<=p.ovr+10
+     &&(x.country===p.country||internationalEligible))
+     .map(x=>{
+       const gap=Math.abs(x.base-p.ovr);
+       const international=x.country!==p.country;
+       const ageBoost=primeAge&&international?18:0;
+       const interest=Math.max(0,100-gap*3)+(international?performanceScore*.12+ageBoost:0)+rand(-8,8);
+       return {...x,interest,international};
+     })
+     .filter(x=>!x.international||Math.random()<internationalChance)
+     .sort((a,b)=>b.interest-a.interest);
+    if(internationalEligible&&primeAge&&!targets.some(x=>x.country!==p.country)){
+     const foreign=CLUBS.filter(x=>x.name!==primary.club&&x.country!==p.country&&x.base>=p.ovr-24&&x.base<=p.ovr+10)
+       .sort((a,b)=>Math.abs(a.base-p.ovr)-Math.abs(b.base-p.ovr))[0];
+     if(foreign)targets.push(foreign);
+    }
    }
-   game.clubInterestRanking=targets.map((x,i)=>({rank:i+1,club:x.name,country:x.country,score:Math.round(Math.max(0,100-Math.abs(x.base-p.ovr)*3+(x.country!==p.country?performanceScore*.18:0)))}));
+   const targetCount=veteran?3:(performanceScore>=72?4:3);
+   targets=targets.slice(0,targetCount);
+   game.clubInterestRanking=targets.map((x,i)=>({rank:i+1,club:x.name,country:x.country,score:Math.round(Math.max(0,x.interest))}));
    targets.forEach(x=>{const t=contractTerms(x,Math.round(avg*10),p.age);game.offers.push({type:'sale',club:x.name,...t,base:x.base,window:'Contrato encerrado',performanceScore})});
-   const renewal=contractTerms(CLUBS[primary.clubIndex]||c,Math.round(avg*10),p.age);
-   game.offers.push({type:'renewal',club:primary.club,...renewal,base:c.base,window:'Renovação com clube atual'});
+
+   const currentClubEligible=!veteran||(c&&((c.level||1)<=3||c.name===mostPlayedClub));
+   if(currentClubEligible){
+    const renewal=contractTerms(CLUBS[primary.clubIndex]||c,Math.round(avg*10),p.age);
+    game.offers.push({type:'renewal',club:primary.club,...renewal,base:c.base,window:'Renovação com clube atual'});
+   }
   }
  }
  if(avg<5.8&&p.discipline<35&&Math.random()<.35){const decay=['Resistência','Posicionamento','Controle de bola'][rand(0,2)];game.attrs[decay]=Math.max(25,game.attrs[decay]-1)}
@@ -1169,14 +1198,29 @@ function startNextSeason(){
  game.history.push({season:game.season,age:game.player.age,club:game.club,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  game.offers=[];newSeason();saveCareer();render();tab('season');openSeasonChoiceModal();
 }
-function retire(){if(game.player.age<35){alert('A aposentadoria voluntária só fica disponível a partir dos 35 anos.');return}game.retired=true;saveCareer();$('retireTitle').textContent=game.player.first+' '+game.player.last+': uma carreira para a história.';$('retireText').textContent=`Aos ${game.player.age} anos, você encerrou sua trajetória profissional. Sua última equipe foi ${game.club}.`;$('retApps').textContent=game.player.apps;$('retGoals').textContent=game.player.goals;$('retAssists').textContent=game.player.assists;$('retTrophies').textContent=game.trophies.length;$('retTrophyShelf').innerHTML=game.trophies.length?game.trophies.map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Nenhuma taça conquistada.</span>';$('retHistory').innerHTML=game.history.map(h=>`<div class="clubrow"><b>${h.season} · ${h.club}</b><span>${h.apps}J · ${h.goals}G · ${h.assists}A</span></div>`).join('');show('retired')}
+function retire(){if(game.player.age<35){alert('A aposentadoria voluntária só fica disponível a partir dos 35 anos.');return}game.retired=true;saveCareer();$('retireTitle').textContent=game.player.first+' '+game.player.last+': uma carreira para a história.';$('retireText').textContent=`Aos ${game.player.age} anos, você encerrou sua trajetória profissional. Sua última equipe foi ${game.club}.`;$('retApps').textContent=game.player.apps;$('retGoals').textContent=game.player.goals;$('retAssists').textContent=game.player.assists;$('retTrophies').textContent=game.trophies.length;$('retTrophyShelf').innerHTML=game.trophies.length?game.trophies.map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Nenhuma taça conquistada.</span>';const clubTotals={};
+(game.history||[]).forEach(h=>{
+ const name=h.club||'Clube desconhecido';
+ if(!clubTotals[name])clubTotals[name]={club:name,apps:0,goals:0,assists:0,minutes:0,seasons:0};
+ const row=clubTotals[name];
+ row.apps+=Number(h.apps)||0;row.goals+=Number(h.goals)||0;row.assists+=Number(h.assists)||0;
+ row.minutes+=Number(h.minutes)||0;row.seasons++;
+});
+(game.trophies||[]).forEach(t=>{
+ const name=t.club||'Clube desconhecido';
+ if(!clubTotals[name])clubTotals[name]={club:name,apps:0,goals:0,assists:0,minutes:0,seasons:0};
+ if(!clubTotals[name].titles)clubTotals[name].titles=[];
+ clubTotals[name].titles.push(t);
+});
+const clubRows=Object.values(clubTotals).sort((a,b)=>b.apps-a.apps||a.club.localeCompare(b.club,'pt-BR'));
+$('retHistory').innerHTML=clubRows.length?clubRows.map(c=>`<div class="card" style="margin:10px 0;padding:14px;border-left:3px solid ${teamColor(c.club)}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="color:${teamColor(c.club)}">${esc(c.club)}</b><span class="muted small">${c.seasons} temporada(s)</span></div><div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px"><div class="stat"><b>${c.apps}</b><span>Jogos</span></div><div class="stat"><b>${c.goals}</b><span>Gols</span></div><div class="stat"><b>${c.assists}</b><span>Assistências</span></div><div class="stat"><b>${(c.titles||[]).length}</b><span>Títulos</span></div></div>${c.titles?.length?`<div class="muted small" style="margin-top:8px">🏆 ${c.titles.map(t=>esc(t.name)).join(' · ')}</div>`:''}</div>`).join(''):'<span class="trophy-empty">Nenhum clube registrado.</span>';show('retired')}
 function tab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['season','attributes','history','market'].forEach(x=>$('tab-'+x).style.display=x===name?'block':'none');if(name==='market'&&game.unemployed){
  $('marketInfo').innerHTML=`<div class="notice warn"><b>Jogador livre · ${formatSimDate()}</b><br>Você não tem contrato ativo. As propostas chegam mensalmente e podem ser recusadas sem obrigação de aceitar.</div>`+
  (game.offers?.length?game.offers.map((o,i)=>`<div class="modal-contract"><h3>${esc(o.club)}</h3><p>${formatCash(o.salary||0)}/mês · até ${o.endYear} · ${o.duration||1} ano(s)</p><button class="btn primary" onclick="acceptOffer(${i})">Aceitar contrato</button><button class="secondary" onclick="rejectFreeAgentOffer()">Recusar e avançar mês</button></div>`).join(''):'<div class="notice">Nenhuma proposta disponível neste mês.</div><button class="btn primary" onclick="advanceUnemployedMonth()">Avançar um mês e buscar propostas</button>');
  $('careerChoices').innerHTML=`<button class="secondary" onclick="advanceUnemployedMonth()">Avançar mês</button>${game.player.age>=35?'<button class="danger" onclick="retire()">Aposentar-se</button>':''}`;
  }else if(name==='market'&&game.seasonFinished){
  $('marketInfo').innerHTML=(game.clubInterestRanking?.length?`<div class="notice">Ranking de interesse dos clubes · desempenho ${game.performanceRanking||0}/100</div>`+game.clubInterestRanking.map(x=>`<div class="clubrow"><b>#${x.rank} · ${esc(x.club)}</b><span>${x.score}/100 · ${esc(x.country)}</span></div>`).join(''):'<div class="notice">Ranking de interesse será calculado quando o contrato estiver disponível para negociação.</div>');
- $('careerChoices').innerHTML=`${game.batchRemaining>0?`<button onclick="stayAtClub()">Permanecer · continuar ciclo (${game.batchRemaining} restante)</button>`:`<button onclick="stayAtClub(1)">Permanecer · avançar 1 temporada</button><button class="secondary" onclick="stayAtClub(2)">Permanecer · avançar 2 temporadas</button>`}${game.player.age>=35?'<button class="danger" onclick="retire()">Aposentar-se</button>':''}`;}}
+ $('careerChoices').innerHTML=`${game.season>=(game.primaryContract?.endYear||game.contract||game.season)?`<button class="secondary" onclick="stayAtClub()">Recusar renovação e ficar sem clube</button>`:`${game.batchRemaining>0?`<button onclick="stayAtClub()">Permanecer · continuar ciclo (${game.batchRemaining} restante)</button>`:`<button onclick="stayAtClub(1)">Permanecer · avançar 1 temporada</button><button class="secondary" onclick="stayAtClub(2)">Permanecer · avançar 2 temporadas</button>`}`}${game.player.age>=35?'<button class="danger" onclick="retire()">Aposentar-se</button>':''}`;}}
 function saveCareer(manual=false){if(!game)return;localStorage.setItem('meuCraqueCareer',JSON.stringify(game));$('saveStatus').textContent='SALVO NO NAVEGADOR · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});if(manual)alert('Carreira salva neste navegador.')}
 function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)return;try{game=JSON.parse(raw);if(game.advanceMode===undefined)game.advanceMode=1;if(!game.simDate)game.simDate=`${game.season||2026}-01-01`;if(game.unemployed===undefined)game.unemployed=false;if(game.seasonFixtureIndex===undefined)game.seasonFixtureIndex=game.seasonStats?.apps||0;if(game.seasonStats){game.seasonStats.starts=game.seasonStats.starts||0;game.seasonStats.subApps=game.seasonStats.subApps||0;game.seasonStats.squad=game.seasonStats.squad||0;game.seasonStats.notSelected=game.seasonStats.notSelected||0;game.seasonStats.minutes=game.seasonStats.minutes||0;}
  if(game.ovrModifier===undefined)game.ovrModifier=0;
