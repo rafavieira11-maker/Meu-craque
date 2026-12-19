@@ -295,3 +295,22 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
 #career .award-mini-art{height:62px;width:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:39px;color:#d9b76d;text-shadow:0 3px 7px #000;background:radial-gradient(circle,#4a3c25,#1a2029 70%);border:1px solid #80683b}
 #career .award-mini-name{min-height:34px}
 @media(max-width:700px){#career .trophy-shelf,#career .award-count-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#career .trophy-mini,#career .award-mini{padding:8px 4px}#career .trophy-mini-name,#career .award-mini-name{font-size:10px}}
+
+/* v1.63 — imagens de taças e prêmios com fonte/licença vinculadas */
+#career .trophy-mini-art img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;display:block;filter:drop-shadow(0 3px 5px #0008)}
+#career .award-mini-art img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;display:block}
+#career .trophy-mini-art .trophy-fallback{width:56px;height:62px;fill:#d9b76d;stroke:#f2d99b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#career .trophy-source{font-size:8px;color:#91b8d2;text-decoration:underline;line-height:1.1}
+#career .award-mini-art{overflow:hidden}
+#career .award-mini-art img{max-height:54px;max-width:54px}
+
+
+/* v1.64 — escudos e imagens locais: substitua os arquivos em assets/ */
+.club-offer-heading{display:flex;align-items:center;gap:9px}
+.club-crest-wrap{width:34px;height:34px;flex:0 0 34px;display:inline-flex;align-items:center;justify-content:center;position:relative;vertical-align:middle}
+.club-crest-img{width:100%;height:100%;object-fit:contain;position:relative;z-index:2}
+.club-crest-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:23px;z-index:1}
+.club-current-crest-slot .club-crest-wrap{width:48px;height:48px;flex-basis:48px}
+.club-current-crest-slot{display:flex;align-items:center;margin-right:10px}
+#career .trophy-mini-art img.trophy-local-img{max-width:100%;max-height:62px;width:auto;height:auto;object-fit:contain;display:block}
+#career .award-mini-art img.award-local-img{max-width:54px;max-height:54px;width:auto;height:auto;object-fit:contain;display:block}

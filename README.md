@@ -116,3 +116,10 @@ Os investimentos custam uma porcentagem progressiva do patrimônio, conforme o g
 - O saldo líquido da temporada é lançado no patrimônio do jogador.
 - Sem clube: não há salário; as despesas mensais usam o último salário como referência, com taxa de 15% nos três primeiros meses e 10% a partir do quarto mês.
 - Os registros financeiros ficam salvos no mesmo progresso do navegador (localStorage).
+
+
+## Imagens de taças e prêmios (v1.63)
+
+As miniaturas fotográficas são carregadas de Wikimedia Commons e exibem link individual para a página de origem/licença no próprio app. Fontes: Libertadores (Alexandre M. B. Berwanger, CC0), Brasileirão (Phill ad, CC BY 4.0), Copa do Brasil (Lucs1994, CC BY-SA 4.0), Recopa Sul-Americana (Alexandre M. B. Berwanger, CC0), Champions League (David Flores, CC BY 2.0), Copa América (Hazaña17, CC BY-SA 3.0 para a fotografia; a taça histórica é domínio público), Euro (Presidência da República/Quirinale, com atribuição), Copa Ouro (SanMarinoNT, CC BY-SA 4.0), Copa do Mundo (Djuradj Vujcic, CC BY 2.0), Bola de Ouro ilustrada (Pierdisilvestre7, CC0) e Prêmio Puskás (Tkotw12, CC BY-SA 4.0).
+
+Competições sem imagem específica verificada mantêm a miniatura neutra; não são rotuladas com uma taça de outra competição.

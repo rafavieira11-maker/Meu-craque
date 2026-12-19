@@ -80,7 +80,7 @@
    <div id="tab-history" hidden><div id="historyList"></div></div>
    <div id="tab-market" style="display:none"><div class="notice warn">As negociações só podem ser concluídas na janela de transferências, aberta após o encerramento da temporada. Seu contrato continua válido até o prazo previsto.</div><div id="marketInfo"></div><div id="careerChoices" class="actions"></div></div>
   </div>
-  <div class="card span4"><h2>Clube atual</h2><div class="playerhead"><div><b id="clubName">Clube</b><div class="muted small" id="clubLeague">Competição</div></div></div><div class="clubrow"><span>Prestígio</span><b id="clubPrestige">—</b></div><div class="clubrow"><span>Duração do contrato</span><b id="contractDuration">—</b></div><div class="clubrow"><span>Contrato até</span><b id="contract">—</b></div><button class="danger retire-contract-btn" onclick="retire()">Aposentar-se</button><div id="contractAlert" class="notice warn" style="display:none;margin:10px 0"></div><div class="finance-overview">
+  <div class="card span4"><h2>Clube atual</h2><div class="playerhead"><div id="clubCrestDisplay" class="club-current-crest-slot"></div><div><b id="clubName">Clube</b><div class="muted small" id="clubLeague">Competição</div></div></div><div class="clubrow"><span>Prestígio</span><b id="clubPrestige">—</b></div><div class="clubrow"><span>Duração do contrato</span><b id="contractDuration">—</b></div><div class="clubrow"><span>Contrato até</span><b id="contract">—</b></div><button class="danger retire-contract-btn" onclick="retire()">Aposentar-se</button><div id="contractAlert" class="notice warn" style="display:none;margin:10px 0"></div><div class="finance-overview">
 <div class="finance-tile"><span class="eyebrow">SALÁRIO MENSAL</span><strong id="contractSalary">—</strong><small>Remuneração fixa</small></div>
 <div class="finance-tile"><span class="eyebrow">LUVAS</span><strong id="contractBonus">—</strong><small>Pagamento contratual</small></div>
 <div class="finance-tile"><span class="eyebrow">BÔNUS POR JOGO</span><strong id="contractAppearance">—</strong><small>Por participação</small></div>
@@ -90,7 +90,7 @@
  </div>
 </section>
 <section id="retired" class="screen"><div class="hero"><div class="eyebrow">Fim de uma era</div><h1 id="retireTitle">Uma carreira inesquecível.</h1><p id="retireText"></p></div><div class="card"><h2>Resumo definitivo</h2><div class="stats"><div class="stat"><b id="retApps">0</b><span>Jogos</span></div><div class="stat"><b id="retGoals">0</b><span>Gols</span></div><div class="stat"><b id="retAssists">0</b><span>Assistências</span></div><div class="stat"><b id="retTrophies">0</b><span>Títulos</span></div></div><h3 style="margin-top:22px">Galeria de títulos e prêmios</h3><div id="retTrophyShelf" class="trophy-shelf"></div><h3 style="margin-top:22px">Resumo por clube na carreira</h3><div id="retHistory" style="margin-top:12px"></div><div class="actions"><button class="share-career-btn" onclick="shareCareerImage()">Compartilhar carreira como imagem</button><button onclick="newCareer()">Começar outra carreira</button></div></div></section>
-<footer>MEU CRAQUE v1.56 · Projeto independente, sem afiliação com clubes ou ligas. Estatísticas e resultados são gerados pela simulação.</footer>
+<footer>MEU CRAQUE v1.64 · Projeto independente, sem afiliação com clubes ou ligas. Estatísticas e resultados são gerados pela simulação.</footer>
 </main>
 
 
