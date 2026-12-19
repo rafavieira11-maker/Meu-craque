@@ -489,7 +489,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:38,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:40,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -845,7 +845,7 @@ function playMatch(){
   game.matchEventHistory=game.matchEventHistory.filter(x=>game.season-(x.season||game.season)<2);
   game.seasonMatchEventCount++;
   game.pendingMatch=pending;game.pendingMatchEvent=ev;
-  const eventOptions=ev.options.slice(0,2);game.pendingMatchEvent.options=eventOptions;const options=eventOptions.map((o,i)=>`<button class="modal-choice" onclick="resolveMatchEvent(${i})"><b>${o.label}</b><small>${o.skill} · sorteio 50/50</small></button>`).join('');
+  const eventOptions=ev.options.slice(0,2);game.pendingMatchEvent.options=eventOptions;const options=eventOptions.map((o,i)=>`<button class="modal-choice" onclick="resolveMatchEvent(${i})"><b>${o.label}</b><small>${o.skill}</small></button>`).join('');
   game.decisionPending=true;
   const simNote=game.autoSimulating?' A simulação da temporada ficará pausada até sua decisão.':'';
   openGameModal('MOMENTO DECISIVO',ev.title,ev.desc+' Adversário: equipe adversária.'+simNote,options);
@@ -853,6 +853,30 @@ function playMatch(){
  }
  finalizeMatch(pending,{message:''});
 }
+
+function matchPositiveOutcomeChance(){
+ const age=Number(game?.player?.age)||16;
+ if(age>=33)return .40;
+ const ovr=Number(game?.player?.ovr)||58;
+ if(ovr<=65)return .50;
+ if(ovr<=74)return .60;
+ if(ovr<=92)return .70;
+ return .80;
+}
+function seasonEvolutionOutcome(){
+ const age=Number(game?.player?.age)||16;
+ if(age<=22){
+  const success=Math.random()<.60;
+  return {success,delta:success?3:(Math.random()<.5?0:-1)};
+ }
+ if(age<=32){
+  const success=Math.random()<.50;
+  return {success,delta:success?2:-rand(1,2)};
+ }
+ const success=Math.random()<.40;
+ return {success,delta:success?1:-3};
+}
+
 function resolveMatchEvent(optionIndex){
  const m=game.pendingMatch,ev=game.pendingMatchEvent,p=game.player;if(!m||!ev||game.matchEventRolling)return;
  const o=ev.options[optionIndex];if(!o)return;
@@ -862,7 +886,7 @@ function resolveMatchEvent(optionIndex){
  const interval=setInterval(()=>{active=active==='green'?'red':'green';$('seasonDrawGreen')?.classList.toggle('active',active==='green');$('seasonDrawRed')?.classList.toggle('active',active==='red')},110);
  setTimeout(()=>{
   clearInterval(interval);
-  const success=Math.random()<.5;
+  const success=Math.random()<matchPositiveOutcomeChance();
   let goal=0,assist=0;
   if(success){
    if(/gol|marcou|golaço|convertido/i.test(o.good))goal=1;
@@ -879,7 +903,7 @@ function resolveMatchEvent(optionIndex){
   const resultHtml=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'JOGADA POSITIVA!':'JOGADA NEGATIVA!'}</h3><p>${esc(resultMessage)}</p><p>Impacto na nota: ${success?'+0,55':'-0,65'}</p><button class="primary" onclick="closeEventResult()">Continuar para o próximo lance</button></div>`;
   game.lastEventResult={success,message:resultMessage,probability:50};
   finalizeMatch(m,{message:resultMessage});
-  openGameModal('DESFECHO DA JOGADA',success?'A jogada deu certo':'A jogada não saiu como esperado','Sorteio: 50% positivo e 50% negativo. Confira o resultado e avance quando quiser.',resultHtml);
+  openGameModal('DESFECHO DA JOGADA',success?'A jogada deu certo':'A jogada não saiu como esperado','Resultado do lance. Confira o resultado e avance quando quiser.',resultHtml);
   if(game.autoSimulating)game.resumeSimulationAfterResult=true;
  },1900);
 }
@@ -954,8 +978,8 @@ function applySeasonChoice(index){
  const interval=setInterval(()=>{active=active==='green'?'red':'green';$('seasonDrawGreen')?.classList.toggle('active',active==='green');$('seasonDrawRed')?.classList.toggle('active',active==='red');tick++},110);
  setTimeout(()=>{
   clearInterval(interval);
-  const success=Math.random()<.5;
-  const delta=success?rand(1,3):-rand(1,3);
+  const outcome=seasonEvolutionOutcome();const success=outcome.success;
+  const delta=outcome.delta;
   const p=game.player,before=p.ovr,applied=applyOverallDelta(delta);
   if(success){p.energy=Math.max(25,p.energy-rand(1,5));p.mentality=Math.min(100,(p.mentality||50)+1);p.morale=Math.min(100,(p.morale||60)+3);game.coachTrust=Math.min(100,(game.coachTrust||50)+2)}
   else{p.morale=Math.max(0,(p.morale||60)-3);p.energy=Math.max(20,p.energy-rand(2,7));game.coachTrust=Math.max(0,(game.coachTrust||50)-2)}
@@ -1079,7 +1103,7 @@ function applyDecision(choice){
  const choiceStatus=choicePositive?'SUCESSO':choiceNegative?'FALHOU':'SEM ALTERAÇÃO';
  const choiceColor=choicePositive?'#36c878':choiceNegative?'#ff5b5b':'#ffffff';
  const choiceHtml=`<div class="modal-contract"><h3 style="color:${choiceColor}">${choiceStatus}</h3><p>${esc(item.name)} · ${esc(outcome.label)}</p><p>Overall: ${before} → ${p.ovr}</p><button class="primary" onclick="closeChoiceResult()">Continuar</button></div>`;
- openGameModal('RESULTADO DA ESCOLHA',choiceStatus,`Sorteio concluído · chance do resultado: ${outcome.p}%.`,choiceHtml);
+ openGameModal('RESULTADO DA ESCOLHA',choiceStatus,`Resultado da escolha concluído.`,choiceHtml);
  saveCareer();render();
 }
 function continueSeasonSimulation(){

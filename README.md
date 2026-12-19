@@ -15,13 +15,29 @@ Versão 1.37: eventos da área Treino agora oferecem duas possibilidades visuais
 Versão 1.38: decisões de evolução concentradas no início da temporada, com duas escolhas de vida (treino, família, empresário, finanças e vida fora dos campos), cada uma resolvida por sorteio 50/50. Resultado positivo concede +1 a +3 OVR; negativo reduz de 1 a 3 OVR. Durante a temporada, eventos fora de campo deixam de disparar decisões de overall. Lances de jogo passam a oferecer apenas duas alternativas e sorteio visual 50/50 verde/vermelho; o resultado afeta nota, desempenho, moral e confiança, não o overall diretamente. Limite de lances interativos ampliado de 5 para 8 por temporada.
 
 
-## Atualizações da v1.40
+## Atualizações da v1.42
 - Limite de até 4 lances interativos por temporada.
 - Banco ampliado de 20 para 50 tipos de lances.
 - Um lance não pode se repetir em temporadas consecutivas; também não se repete dentro da mesma temporada.
 - Mantido o sorteio 50/50 entre resultado positivo e negativo.
 
 
-## Atualizações da v1.40
+## Atualizações da v1.42
 - O resultado do sorteio dos lances fica pausado na tela até o jogador clicar em “Continuar para o próximo lance”.
 - Corrigido o avanço automático da simulação antes da leitura do resultado; a simulação só retoma após a confirmação do jogador.
+
+
+## Atualizações da v1.42
+- Probabilidade positiva por categoria de overall: Bronze 50%, Prata 60%, Ouro 70%, Especial 80%.
+- A partir dos 33 anos, todas as categorias usam 40% de chance positiva e 60% negativa até a aposentadoria.
+- A probabilidade é calculada internamente e não é exibida na interface.
+- A mesma regra se aplica às decisões de evolução no início da temporada e aos lances durante as partidas.
+
+
+## Atualizações da v1.42
+- Evolução no início da temporada passou a usar regras por idade:
+  - 16–22 anos: 60% positivo (+3 OVR); 40% negativo (0 ou -1 OVR).
+  - 23–32 anos: 50% positivo (+2 OVR); 50% negativo (-1 ou -2 OVR).
+  - 33 anos até a aposentadoria: 40% positivo (+1 OVR); 60% negativo (-3 OVR).
+- Lances durante as partidas mantêm as probabilidades anteriores por categoria de overall até 32 anos (Bronze 50%, Prata 60%, Ouro 70%, Especial 80%) e 40% positivo para todas as categorias a partir dos 33 anos.
+- Probabilidades permanecem ocultas na interface.
