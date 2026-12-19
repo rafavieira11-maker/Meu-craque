@@ -489,7 +489,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:35,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:36,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -808,14 +808,14 @@ function playMatch(){
  const recentFiveSeasons=(game.matchEventHistory||[]).filter(x=>(game.season-(x.season||game.season))<5).map(x=>x.title);
  const remainingEvents=events.filter(ev=>!recentFiveSeasons.includes(ev.title)&&!game.usedMatchEvents.includes(ev.title));
  const eventChance=Math.min(.62,.28+(p.mentality||50)/300+(game.performanceRanking||50)/500);
- if(game.seasonMatchEventCount<5&&remainingEvents.length&&Math.random()<Math.min(.78,eventChance+.12)){
+ if(game.seasonMatchEventCount<8&&remainingEvents.length&&Math.random()<Math.min(.78,eventChance+.12)){
   const ev=remainingEvents[rand(0,remainingEvents.length-1)];
   game.usedMatchEvents.push(ev.title);
   game.matchEventHistory.push({season:game.season,title:ev.title});
   game.matchEventHistory=game.matchEventHistory.filter(x=>game.season-(x.season||game.season)<5);
   game.seasonMatchEventCount++;
   game.pendingMatch=pending;game.pendingMatchEvent=ev;
-  const options=ev.options.map((o,i)=>`<button class="modal-choice" onclick="resolveMatchEvent(${i})"><b>${o.label}</b><small>${o.skill} · chance base ${Math.round(o.success*100)}%</small></button>`).join('');
+  const eventOptions=ev.options.slice(0,2);game.pendingMatchEvent.options=eventOptions;const options=eventOptions.map((o,i)=>`<button class="modal-choice" onclick="resolveMatchEvent(${i})"><b>${o.label}</b><small>${o.skill} · sorteio 50/50</small></button>`).join('');
   game.decisionPending=true;
   const simNote=game.autoSimulating?' A simulação da temporada ficará pausada até sua decisão.':'';
   openGameModal('MOMENTO DECISIVO',ev.title,ev.desc+' Adversário: equipe adversária.'+simNote,options);
@@ -824,30 +824,34 @@ function playMatch(){
  finalizeMatch(pending,{message:''});
 }
 function resolveMatchEvent(optionIndex){
- const m=game.pendingMatch,ev=game.pendingMatchEvent,p=game.player;if(!m||!ev)return;
+ const m=game.pendingMatch,ev=game.pendingMatchEvent,p=game.player;if(!m||!ev||game.matchEventRolling)return;
  const o=ev.options[optionIndex];if(!o)return;
- const attr=game.attrs[o.skill]||60;
- const probability=Math.max(.18,Math.min(.94,o.success+(attr-60)*.006+(p.ovr-65)*.003+(p.energy-70)*.002+(game.coachTrust-50)*.001));
- const success=Math.random()<probability;
- let goal=0,assist=0;
- if(success){
-  if(/gol|marcou|golaço|convertido/i.test(o.good))goal=1;
-  if(/assistência/i.test(o.good))assist=1;
-  m.rating=Math.min(10,m.rating+.55);m.goals+=goal;m.assists+=assist;
-  game.coachTrust=Math.min(100,game.coachTrust+2);
- }else{
-  m.rating=Math.max(4.5,m.rating-.65);game.coachTrust=Math.max(0,game.coachTrust-2);
- }
- game.performanceRanking=Math.max(0,Math.min(100,(game.performanceRanking||50)+(success?3:-4)));
- p.morale=Math.max(0,Math.min(100,(p.morale||60)+(success?4:-4)));
- game.pendingMatch=null;game.pendingMatchEvent=null;game.decisionPending=false;
- const resultMessage=`${success?'SUCESSO':'FALHOU'} · ${success?o.good:o.bad}`;
- const resultHtml=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'SUCESSO!':'FALHOU!'}</h3><p>${resultMessage}</p><p>Chance de sucesso: ${Math.round(probability*100)}%</p><button class="primary" onclick="closeEventResult()">Continuar</button></div>`;
- game.lastEventResult={success,message:resultMessage,probability:Math.round(probability*100)};
- game.pendingMatch=null;game.pendingMatchEvent=null;game.decisionPending=true;
- finalizeMatch(m,{message:resultMessage});
- openGameModal('DESFECHO DA JOGADA',success?'Você conseguiu!':'A jogada não saiu como esperado',`Chance de sucesso: ${Math.round(probability*100)}%.`,resultHtml);
- if(game.autoSimulating)game.resumeSimulationAfterResult=true;
+ game.matchEventRolling=true;
+ $('modalContent').innerHTML=`<div class="season-draw"><div id="seasonDrawGreen" class="season-draw-card green"><b>POSITIVO</b><strong>Jogada bem-sucedida</strong></div><div id="seasonDrawRed" class="season-draw-card red"><b>NEGATIVO</b><strong>Jogada malsucedida</strong></div></div><p class="modal-note">${esc(o.label)} · sorteio com 50% de chance para cada resultado.</p>`;
+ let active='green';
+ const interval=setInterval(()=>{active=active==='green'?'red':'green';$('seasonDrawGreen')?.classList.toggle('active',active==='green');$('seasonDrawRed')?.classList.toggle('active',active==='red')},110);
+ setTimeout(()=>{
+  clearInterval(interval);
+  const success=Math.random()<.5;
+  let goal=0,assist=0;
+  if(success){
+   if(/gol|marcou|golaço|convertido/i.test(o.good))goal=1;
+   if(/assistência/i.test(o.good))assist=1;
+   m.rating=Math.min(10,m.rating+.55);m.goals+=goal;m.assists+=assist;
+   game.coachTrust=Math.min(100,(game.coachTrust||50)+2);
+  }else{
+   m.rating=Math.max(4.5,m.rating-.65);game.coachTrust=Math.max(0,(game.coachTrust||50)-2);
+  }
+  game.performanceRanking=Math.max(0,Math.min(100,(game.performanceRanking||50)+(success?3:-4)));
+  p.morale=Math.max(0,Math.min(100,(p.morale||60)+(success?4:-4)));
+  game.pendingMatch=null;game.pendingMatchEvent=null;game.decisionPending=false;game.matchEventRolling=false;
+  const resultMessage=`${success?'SUCESSO':'FALHOU'} · ${success?o.good:o.bad}`;
+  const resultHtml=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'JOGADA POSITIVA!':'JOGADA NEGATIVA!'}</h3><p>${esc(resultMessage)}</p><p>Impacto na nota: ${success?'+0,55':'-0,65'}</p><button class="primary" onclick="closeEventResult()">Continuar</button></div>`;
+  game.lastEventResult={success,message:resultMessage,probability:50};
+  finalizeMatch(m,{message:resultMessage});
+  openGameModal('DESFECHO DA JOGADA',success?'A jogada deu certo':'A jogada não saiu como esperado','Sorteio: 50% positivo e 50% negativo.',resultHtml);
+  if(game.autoSimulating)game.resumeSimulationAfterResult=true;
+ },1900);
 }
 function closeEventResult(){
  $('gameModal').style.display='none';document.body.style.overflow='';
@@ -869,7 +873,7 @@ function finalizeMatch(m,eventResult){
  p.energy=Math.min(100,p.energy+2);if(game.effectMatches>0)game.effectMatches--;
  game.history[game.history.length-1]={season:game.season,age:p.age,club:game.club,apps:game.seasonStats.apps,starts:game.seasonStats.starts||0,subApps:game.seasonStats.subApps||0,minutes:game.seasonStats.minutes||0,goals:game.seasonStats.goals,assists:game.seasonStats.assists,ovr:p.ovr};
  if(eventResult?.message)game.seasonNotice=eventResult.message;
- const offFieldShown=maybeTriggerOffFieldEvent();
+ const offFieldShown=false;
  if(!offFieldShown&&(game.seasonFixtureIndex||0)>=(game.seasonPlan?.total||38))finishSeason(true);
  saveCareer();render();
  if(game.autoSimulating&&!game.seasonFinished&&!game.pendingMatch&&!game.decisionPending)continueSeasonSimulation();
@@ -883,34 +887,26 @@ function closeGameModal(){
  $('gameModal').style.display='none';document.body.style.overflow='';
 }
 const SEASON_CHOICES=[{'name': 'Treino com personal trainer', 'kind': 'good', 'cost': 0}, {'name': 'Treino técnico extra', 'kind': 'good', 'cost': 0}, {'name': 'Treino de finalização', 'kind': 'good', 'cost': 0}, {'name': 'Treino de passe e visão', 'kind': 'good', 'cost': 0}, {'name': 'Treino de drible', 'kind': 'good', 'cost': 0}, {'name': 'Treino de velocidade', 'kind': 'good', 'cost': 0}, {'name': 'Treino de força', 'kind': 'good', 'cost': 0}, {'name': 'Treino de resistência', 'kind': 'good', 'cost': 0}, {'name': 'Treino funcional', 'kind': 'good', 'cost': 0}, {'name': 'Treino específico da posição', 'kind': 'good', 'cost': 0}, {'name': 'Contratar preparador físico', 'kind': 'good', 'cost': 1}, {'name': 'Contratar nutricionista', 'kind': 'good', 'cost': 1}, {'name': 'Acompanhamento fisiológico', 'kind': 'good', 'cost': 1}, {'name': 'Análise individual de desempenho', 'kind': 'good', 'cost': 1}, {'name': 'Treino com ex-jogador profissional', 'kind': 'good', 'cost': 1}, {'name': 'Aula de domínio de bola', 'kind': 'good', 'cost': 1}, {'name': 'Treino de tomada de decisão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de bola parada', 'kind': 'good', 'cost': 1}, {'name': 'Treino de impulsão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de coordenação', 'kind': 'good', 'cost': 1}, {'name': 'Rotina de sono disciplinada', 'kind': 'good', 'cost': 0}, {'name': 'Alimentação esportiva equilibrada', 'kind': 'good', 'cost': 0}, {'name': 'Meditação e concentração', 'kind': 'good', 'cost': 0}, {'name': 'Estudo tático de adversários', 'kind': 'good', 'cost': 0}, {'name': 'Treino de pé não dominante', 'kind': 'good', 'cost': 0}, {'name': 'Treino de posicionamento', 'kind': 'good', 'cost': 0}, {'name': 'Treino de recomposição defensiva', 'kind': 'good', 'cost': 0}, {'name': 'Treino de movimentação ofensiva', 'kind': 'good', 'cost': 0}, {'name': 'Recuperação muscular orientada', 'kind': 'good', 'cost': 1}, {'name': 'Prevenção de lesões', 'kind': 'good', 'cost': 1}, {'name': 'Festa antes de jogo importante', 'kind': 'bad', 'cost': 0}, {'name': 'Noitada frequente', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de bebidas', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar ao treino', 'kind': 'bad', 'cost': 0}, {'name': 'Chegar atrasado repetidamente', 'kind': 'bad', 'cost': 0}, {'name': 'Discussão pública com treinador', 'kind': 'bad', 'cost': 0}, {'name': 'Desentendimento com companheiros', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de redes sociais', 'kind': 'bad', 'cost': 0}, {'name': 'Dormir pouco durante a semana', 'kind': 'bad', 'cost': 0}, {'name': 'Alimentação desregulada', 'kind': 'bad', 'cost': 0}, {'name': 'Treinar sem descanso', 'kind': 'bad', 'cost': 0}, {'name': 'Ignorar orientação médica', 'kind': 'bad', 'cost': 0}, {'name': 'Abandonar preparação física', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de confiança', 'kind': 'bad', 'cost': 0}, {'name': 'Descuido com recuperação', 'kind': 'bad', 'cost': 0}, {'name': 'Gastos impulsivos', 'kind': 'bad', 'cost': 0}, {'name': 'Polêmica na imprensa', 'kind': 'bad', 'cost': 0}, {'name': 'Reclamar publicamente da reserva', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar a compromisso do clube', 'kind': 'bad', 'cost': 0}, {'name': 'Desrespeitar regras internas', 'kind': 'bad', 'cost': 0}, {'name': 'Mudar de empresário', 'kind': 'mixed', 'cost': 1}, {'name': 'Fazer curso de liderança', 'kind': 'good', 'cost': 1}, {'name': 'Participar de ação comunitária', 'kind': 'mixed', 'cost': 0}, {'name': 'Aprender novo idioma', 'kind': 'good', 'cost': 1}, {'name': 'Trabalhar com psicólogo esportivo', 'kind': 'good', 'cost': 1}, {'name': 'Fazer avaliação biomecânica', 'kind': 'good', 'cost': 1}, {'name': 'Aumentar carga de academia', 'kind': 'mixed', 'cost': 0}, {'name': 'Reduzir vida social na temporada', 'kind': 'good', 'cost': 0}, {'name': 'Pedir orientação a um veterano', 'kind': 'good', 'cost': 0}, {'name': 'Mudar rotina de treinos', 'kind': 'mixed', 'cost': 0}];
-function choiceOdds(kind,age){
- const agePenalty=age>=33?8:age>=30?4:0;
- if(kind==='good')return [{p:12,delta:5,label:'+5 OVR'},{p:28,delta:3,label:'+3 OVR'},{p:38,delta:1,label:'+1 OVR'},{p:17,delta:0,label:'Sem alteração'},{p:5+agePenalty,delta:-1,label:'-1 OVR'}];
- if(kind==='bad')return [{p:4,delta:2,label:'+2 OVR'},{p:11,delta:1,label:'+1 OVR'},{p:20,delta:0,label:'Sem alteração'},{p:35,delta:-2,label:'-2 OVR'},{p:22,delta:-3,label:'-3 OVR'},{p:8+agePenalty,delta:-5,label:'-5 OVR'}];
- return [{p:8,delta:3,label:'+3 OVR'},{p:22,delta:2,label:'+2 OVR'},{p:25,delta:0,label:'Sem alteração'},{p:27,delta:-1,label:'-1 OVR'},{p:13,delta:-2,label:'-2 OVR'},{p:5,delta:-3,label:'-3 OVR'}];
+function choiceArea(item){
+ const n=(item?.name||'').toLowerCase();
+ if(/fam|filho|casa|companheir|tempo de qualidade/.test(n))return 'Família';
+ if(/empres|agente|represent|patroc|imagem|carreira/.test(n))return 'Empresário';
+ if(/invest|gasto|dinheiro|financeir|imobili/.test(n))return 'Vida financeira';
+ if(/festa|noitada|bebida|rede social|polêmica|vida social|curso|comunitária|idioma/.test(n))return 'Vida fora dos campos';
+ return 'Treinamento';
 }
 function openSeasonChoiceModal(){
  if(!game||game.seasonFinished||game.seasonChoiceDone)return;
  if(!Array.isArray(game.usedSeasonChoices))game.usedSeasonChoices=[];
- const chooseKind=kind=>SEASON_CHOICES.filter(x=>x.kind===kind&&!game.usedSeasonChoices.includes(x.name));
- let selected=[];
- ['good','mixed','bad'].forEach(kind=>{
-  let pool=chooseKind(kind);
-  if(!pool.length){game.usedSeasonChoices=game.usedSeasonChoices.filter(n=>!SEASON_CHOICES.some(x=>x.name===n&&x.kind===kind));pool=chooseKind(kind)}
-  if(pool.length)selected.push(pool[rand(0,pool.length-1)]);
- });
- if(selected.length<3){
-  const pool=SEASON_CHOICES.filter(x=>!selected.some(y=>y.name===x.name));
-  while(selected.length<3&&pool.length)selected.push(pool.splice(rand(0,pool.length-1),1)[0]);
- }
+ const available=SEASON_CHOICES.filter(x=>!game.usedSeasonChoices.includes(x.name));
+ const pool=available.length>=2?available:SEASON_CHOICES.slice();
+ const first=pool[rand(0,pool.length-1)];
+ const secondPool=pool.filter(x=>x.name!==first.name&&choiceArea(x)!==choiceArea(first));
+ const second=secondPool.length?secondPool[rand(0,secondPool.length-1)]:pool.filter(x=>x.name!==first.name)[rand(0,Math.max(0,pool.filter(x=>x.name!==first.name).length-1))];
+ const selected=[first,second].filter(Boolean);
  game.availableSeasonChoices=selected.map(x=>x.name);
- const html='<div class="modal-choice-grid">'+selected.map((item,i)=>{
-  const odds=choiceOdds(item.kind,game.player.age);
-  const desc=item.kind==='good'?'Caminho positivo · risco menor, mas sem garantia.':item.kind==='bad'?'Caminho arriscado · maior chance de queda.':'Caminho equilibrado · resultado imprevisível.';
-  const probability=odds.map(o=>`<span class="odds-${o.delta>0?'positive':o.delta<0?'negative':'neutral'}">${o.p}% ${o.label}</span>`).join(' · ');
-  return `<button class="modal-choice" onclick="applySeasonChoice(${i})"><b>${item.name}</b><small>${desc}</small><span class="effect">${probability}</span></button>`;
- }).join('')+'</div><div class="modal-note">Três caminhos por temporada: um favorável, um equilibrado e um arriscado. A escolha pode render ou custar até 5 pontos de overall.</div>';
- openGameModal('PLANEJAMENTO DA TEMPORADA','Qual caminho você vai seguir?',`Idade: ${game.player.age} anos · Clube: ${game.club} · Overall: ${game.player.ovr}.`,html);
+ const html='<div class="modal-choice-grid">'+selected.map((item,i)=>`<button class="modal-choice" onclick="applySeasonChoice(${i})"><b>${item.name}</b><small>${choiceArea(item)} · decisão que pode influenciar sua temporada.</small><span class="effect">50% resultado positivo · 50% resultado negativo</span></button>`).join('')+'</div><div class="modal-note">Escolha uma das duas decisões. O sorteio será totalmente aleatório: verde para evolução ou vermelho para queda. As decisões de evolução acontecem somente no início da temporada.</div>';
+ openGameModal('PLANEJAMENTO DA TEMPORADA','Qual decisão vai orientar sua temporada?',`Idade: ${game.player.age} anos · Clube: ${game.club} · Overall: ${game.player.ovr}.`,html);
 }
 function weightedOutcome(odds){
  const n=Math.random()*100;let sum=0;
@@ -918,38 +914,31 @@ function weightedOutcome(odds){
  return odds[odds.length-1];
 }
 function applySeasonChoice(index){
- if(!game||game.seasonChoiceDone)return;
+ if(!game||game.seasonChoiceDone||game.seasonChoiceRolling)return;
  const name=game.availableSeasonChoices?.[index],item=SEASON_CHOICES.find(x=>x.name===name);
  if(!item)return;
- const p=game.player;
- if(item.cost&&item.cost>0){
-  const fee=Math.max(400,Math.round((p.salary||1000)*.12));
-  if((p.money||0)<fee){alert('Saldo insuficiente para essa atividade. Escolha outra opção.');return}
-  p.money-=fee;
- }
- if(!Array.isArray(game.usedSeasonChoices))game.usedSeasonChoices=[];
- if(game.usedSeasonChoices.includes(item.name))return;
- game.usedSeasonChoices.push(item.name);
- const outcome=weightedOutcome(choiceOdds(item.kind,p.age));
- const before=p.ovr;
- const appliedDelta=applyOverallDelta(outcome.delta);
- outcome.delta=appliedDelta;
- if(appliedDelta===0&&outcome.label.includes('-'))outcome.label='Sem alteração (limite mínimo)';
- if(outcome.delta>0){p.energy=Math.max(25,p.energy-rand(2,10));p.mentality=Math.min(100,p.mentality+2)}
- if(outcome.delta<0){p.morale=Math.max(0,(p.morale||65)-5);p.energy=Math.max(20,p.energy-rand(5,14))}
- if(outcome.delta===0&&item.kind==='good')p.energy=Math.min(100,p.energy+3);
- game.performanceBoost=outcome.delta>0?.18:outcome.delta<0?-.18:0;
- game.injuryRisk=item.kind==='bad'?1.35:item.kind==='good'?.9:1;
- game.effectMatches=game.seasonPlan?.total||38;
- const title=`${item.name}: ${outcome.label}. Overall ${before} → ${p.ovr}.`;
- game.lifeChoices.push({season:game.season,age:p.age,choice:item.name,title,overall:p.ovr,delta:outcome.delta,probability:outcome.p});
- game.seasonNotice=title;game.decisionPending=true;game.seasonChoiceDone=true;
- const choicePositive=outcome.delta>0,choiceNegative=outcome.delta<0;
- const choiceStatus=choicePositive?'SUCESSO':choiceNegative?'FALHOU':'SEM ALTERAÇÃO';
- const choiceColor=choicePositive?'#36c878':choiceNegative?'#ff5b5b':'#ffffff';
- const choiceHtml=`<div class="modal-contract"><h3 style="color:${choiceColor}">${choiceStatus}</h3><p>${esc(item.name)} · ${esc(outcome.label)}</p><p>Overall: ${before} → ${p.ovr}</p><button class="primary" onclick="closeChoiceResult()">Continuar</button></div>`;
- openGameModal('RESULTADO DO PLANEJAMENTO',choiceStatus,`Chance do resultado: ${outcome.p}%.`,choiceHtml);
- saveCareer();render();
+ game.seasonChoiceRolling=true;
+ const content=$('modalContent');
+ content.innerHTML=`<div class="season-draw"><div id="seasonDrawGreen" class="season-draw-card green"><b>POSITIVO</b><strong>+1 a +3 OVR</strong></div><div id="seasonDrawRed" class="season-draw-card red"><b>NEGATIVO</b><strong>-1 a -3 OVR</strong></div></div><p class="modal-note">Sorteando o impacto de: <b>${esc(item.name)}</b></p>`;
+ let tick=0,active='green';
+ const interval=setInterval(()=>{active=active==='green'?'red':'green';$('seasonDrawGreen')?.classList.toggle('active',active==='green');$('seasonDrawRed')?.classList.toggle('active',active==='red');tick++},110);
+ setTimeout(()=>{
+  clearInterval(interval);
+  const success=Math.random()<.5;
+  const delta=success?rand(1,3):-rand(1,3);
+  const p=game.player,before=p.ovr,applied=applyOverallDelta(delta);
+  if(success){p.energy=Math.max(25,p.energy-rand(1,5));p.mentality=Math.min(100,(p.mentality||50)+1);p.morale=Math.min(100,(p.morale||60)+3);game.coachTrust=Math.min(100,(game.coachTrust||50)+2)}
+  else{p.morale=Math.max(0,(p.morale||60)-3);p.energy=Math.max(20,p.energy-rand(2,7));game.coachTrust=Math.max(0,(game.coachTrust||50)-2)}
+  game.performanceBoost=success?.08:-.08;game.injuryRisk=1;game.effectMatches=game.seasonPlan?.total||38;
+  game.usedSeasonChoices.push(item.name);
+  const area=choiceArea(item),title=`${item.name}: ${success?'resultado positivo':'resultado negativo'}. Overall ${before} → ${p.ovr}.`;
+  game.lifeChoices=game.lifeChoices||[];game.lifeChoices.push({season:game.season,age:p.age,choice:item.name,area,title,overall:p.ovr,delta:applied,probability:50});
+  game.seasonNotice=title;game.decisionPending=true;game.seasonChoiceDone=true;game.seasonChoiceRolling=false;
+  const color=success?'#36c878':'#ff5b5b';
+  const html=`<div class="modal-contract"><h3 style="color:${color}">${success?'RESULTADO POSITIVO':'RESULTADO NEGATIVO'}</h3><p>${esc(item.name)} · ${area}</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><p>Probabilidade: 50% / 50%</p><button class="primary" onclick="closeChoiceResult()">Continuar temporada</button></div>`;
+  openGameModal('SORTEIO DA TEMPORADA',success?'A decisão trouxe evolução':'A decisão teve consequência negativa',`Resultado do sorteio: ${success?'verde':'vermelho'}.`,html);
+  saveCareer();render();
+ },2100);
 }
 function closeChoiceResult(){
  $('gameModal').style.display='none';document.body.style.overflow='';

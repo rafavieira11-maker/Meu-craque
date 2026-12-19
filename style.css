@@ -157,3 +157,15 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
 .training-draw-card.negative.active{background:linear-gradient(145deg,#682d35,#3b2028);color:#ff9da5}
 .training-draw-button{width:100%;margin-top:8px}
 @media(max-width:520px){.training-draw-options{gap:8px}.training-draw-card{min-height:115px;padding:12px 6px}.training-draw-card strong{font-size:18px}}
+
+/* Sorteios 50/50 das decisões de temporada e lances */
+.season-draw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.season-draw-card{min-height:120px;border-radius:14px;border:2px solid #536273;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#172333;color:#fff;opacity:.62;transition:all .12s ease;padding:14px;text-align:center}
+.season-draw-card b{font-size:15px;letter-spacing:1.3px}
+.season-draw-card strong{font-size:20px}
+.season-draw-card.active{opacity:1;transform:scale(1.045);box-shadow:0 0 22px currentColor}
+.season-draw-card.green{border-color:#27885b}
+.season-draw-card.red{border-color:#a8444b}
+.season-draw-card.green.active{background:linear-gradient(145deg,#14583f,#18392f);color:#79ffc0}
+.season-draw-card.red.active{background:linear-gradient(145deg,#682d35,#3b2028);color:#ff9da5}
+@media(max-width:520px){.season-draw{gap:8px}.season-draw-card{min-height:108px;padding:10px 6px}.season-draw-card strong{font-size:17px}}
