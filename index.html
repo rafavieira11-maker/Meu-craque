@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Craque v1.20 — Simulador de Carreira</title>
+<title>Meu Craque v1.22 — Simulador de Carreira</title>
 <style>
 :root{--bg:#090b10;--panel:#141821;--panel2:#1b2230;--line:#293243;--muted:#8e9aad;--text:#f4f7fb;--green:#18b77a;--gold:#f0b84b;--red:#f05a68;--blue:#5598ed}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2a37 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
@@ -413,7 +413,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,state:$('state').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:Math.round(c.base*terms.salary*8),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex:CLUBS.indexOf(c),clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex:CLUBS.indexOf(c),startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{apps:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:20,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:22,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -818,8 +818,10 @@ function closeChoiceResult(){
  game.decisionPending=false;saveCareer();render();
 }
 function continueSeasonToMarket(){
- if(!game||!game.seasonFinished)return;
- tab('market');
+ if(!game||!game.seasonFinished||!game.seasonReviewPending)return;
+ game.seasonReviewPending=false;
+ game.transferWindowOpen=true;
+ saveCareer();render();tab('market');
  openTransferModal();
 }
 function closeAwardsAndOpenMarket(){
@@ -938,7 +940,12 @@ function simulateSeason(){
  if(game.seasonFinished)return;
  if(!game.seasonChoiceDone){openSeasonChoiceModal();return}
  if(game.autoSimulating)return;
- if(!confirm('Simular a temporada completa? A simulação poderá pausar para você decidir lances importantes, como pênaltis e chances claras.'))return;
+ const confirmHtml=`<div class="modal-note">A temporada será simulada automaticamente. A simulação poderá pausar para você decidir lances importantes, como pênaltis e chances claras.</div><div class="actions"><button class="modal-primary" onclick="confirmFullSeasonSimulation()">Simular temporada</button><button class="secondary" onclick="closeGameModal()">Cancelar</button></div>`;
+ openGameModal('CENTRAL DA CARREIRA','Simular a temporada completa?', 'Você poderá acompanhar os resultados e participar dos momentos decisivos.', confirmHtml);
+}
+function confirmFullSeasonSimulation(){
+ $('gameModal').style.display='none';document.body.style.overflow='';
+ if(!game||game.seasonFinished||game.autoSimulating)return;
  game.autoSimulating=true;game.decisionPending=false;
  continueSeasonSimulation();
 }
@@ -1018,7 +1025,7 @@ function simulateNationalTeam(){
 function finishSeason(auto=false){
  if(game.seasonFinished)return;
  if((game.seasonFixtureIndex||0)<(game.seasonPlan?.total||38)){alert('Ainda faltam partidas no calendário. Simule os jogos restantes antes de encerrar a temporada.');return;}
- game.seasonFinished=true;game.autoSimulating=false;game.transferWindowOpen=true;setSimDate(new Date(Date.UTC(game.season,11,31,12)));
+ game.seasonFinished=true;game.autoSimulating=false;game.transferWindowOpen=false;game.seasonReviewPending=true;setSimDate(new Date(Date.UTC(game.season,11,31,12)));
  let p=game.player,c=CLUBS[game.clubIndex],s=game.seasonStats,avg=s.apps?s.rating/s.apps:0;
  game.seasonHonors=awardSeasonHonors();
  const national=simulateNationalTeam();game.seasonHonors.push(...national.honors);
@@ -1255,11 +1262,21 @@ function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)re
  if(!game.nationalStats)game.nationalStats={apps:0,goals:0,assists:0,titles:0,awards:[],history:[]};
  if(!game.nationalSeasonStats)game.nationalSeasonStats={apps:0,goals:0,assists:0};
  if(!game.seasonHonors)game.seasonHonors=[];
- if(game.transferWindowOpen===undefined)game.transferWindowOpen=!!game.seasonFinished;
+ if(game.seasonFinished&&game.seasonReviewPending===undefined){
+  game.seasonReviewPending=true;
+  game.transferWindowOpen=false;
+ }
+ if(game.transferWindowOpen===undefined)game.transferWindowOpen=false;
  if(game.nationalCallup===undefined)game.nationalCallup=false;
  if(game.player.energy===undefined)game.player.energy=75;if(game.player.mentality===undefined)game.player.mentality=55;
- if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen)openTransferModal();else if(!game.seasonChoiceDone)openSeasonChoiceModal()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
-function newCareer(){if(!confirm('Apagar a carreira atual e começar outra? Esta ação não pode ser desfeita.'))return;localStorage.removeItem('meuCraqueCareer');game=null;location.reload()}
+ if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen&&!game.seasonReviewPending)openTransferModal();else if(!game.seasonFinished&&!game.seasonChoiceDone)openSeasonChoiceModal()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
+function newCareer(){
+ const confirmHtml=`<div class="modal-note">Todo o progresso salvo desta carreira será apagado permanentemente. Esta ação não pode ser desfeita.</div><div class="actions"><button class="danger" onclick="confirmDeleteCareer()">Apagar carreira</button><button class="secondary" onclick="closeGameModal()">Cancelar</button></div>`;
+ openGameModal('NOVA JORNADA','Começar outra carreira?', 'Confirme se deseja apagar sua carreira atual.', confirmHtml);
+}
+function confirmDeleteCareer(){
+ localStorage.removeItem('meuCraqueCareer');game=null;location.reload();
+}
 (function(){if(localStorage.getItem('meuCraqueCareer'))$('continueBtn').style.display='inline-block'})();
 </script>
 
