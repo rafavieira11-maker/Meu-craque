@@ -232,3 +232,46 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
 #career .award-count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #283545;border-radius:9px;background:#101720;font-size:13px}
 #career .award-count-row b{white-space:nowrap;color:#8bd8b5}
 @media(max-width:700px){#career .award-count-list{grid-template-columns:1fr}}
+
+
+/* v1.52 — carreira em linhas horizontais, referência Copero */
+#career>.grid{grid-template-columns:minmax(320px,5fr) minmax(0,7fr);align-items:start;gap:12px}
+#career>.grid>.career-summary-column{grid-column:span 5}
+#career>.grid>.timeline-card{grid-column:span 7}
+#career .career-summary-column,#career .timeline-card{background:#17171c;border:1px solid #292931;border-radius:13px;box-shadow:none;padding:14px}
+#career .career-summary-column .playerhead{background:transparent;border:0;border-radius:0;padding:4px 0 12px;border-bottom:1px solid #303039}
+#career .career-summary-column .career-linear-stats{display:block;margin:0;padding:0}
+#career .career-linear-stats .stat{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:8px 2px;background:transparent;border:0;border-bottom:1px solid #2b2b34;border-radius:0;min-height:0}
+#career .career-linear-stats .stat b{display:block;order:2;font-size:14px;font-weight:850;white-space:nowrap}
+#career .career-linear-stats .stat span{order:1;font-size:11px;letter-spacing:0;text-transform:none;color:#aab0bc}
+#career .career-trophy-strip{padding:12px 0;background:transparent;border:0;border-top:1px solid #303039;border-radius:0}
+#career .trophy-shelf{display:block;margin-top:4px}
+#career .trophy-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;background:transparent;border:0;border-bottom:1px solid #2b2b34;border-radius:0}
+#career .trophy-chip .cup{font-size:14px;order:2}
+#career .trophy-chip b{font-size:12px;color:#e5e6eb}
+#career .trophy-chip small{font-size:10px;color:#969eaa}
+#career .career-awards-section{border-top:1px solid #303039;padding-top:12px;margin-top:8px}
+#career .career-awards-section .kpi{margin-bottom:4px}
+#career .award-count-list{display:block}
+#career .award-count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;background:transparent;border:0;border-bottom:1px solid #2b2b34;border-radius:0;font-size:12px}
+#career .award-count-row b{font-size:12px;color:#8bd8b5}
+#career .timeline-card{max-height:none;overflow:visible}
+#career .timeline-head,#career .timeline-row{grid-template-columns:42px minmax(90px,1fr) 42px 48px 42px 42px;gap:7px}
+#career .timeline-head{padding:8px 2px;border-bottom:1px solid #3a3a43}
+#career .timeline-row{padding:10px 2px;margin:0;border-radius:0;background:transparent;border:0;border-bottom:1px solid #2b2b34;font-size:12px}
+#career .timeline-row.current{background:rgba(19,168,110,.10);border:0;border-bottom:1px solid #247a59}
+#career .timeline-row .age{padding:5px 3px;border-radius:5px;background:#090d12}
+#career .timeline-row .ovr{padding:4px 3px;border-radius:5px}
+@media(max-width:850px){#career>.grid{grid-template-columns:minmax(0,1fr)}#career>.grid>.career-summary-column,#career>.grid>.timeline-card{grid-column:1/-1}}
+@media(max-width:700px){
+ #career>.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ #career>.grid>.career-summary-column,#career>.grid>.timeline-card{width:100%;padding:12px}
+ #career .career-linear-stats .stat{padding:7px 1px}
+ #career .career-linear-stats .stat b{font-size:13px}
+ #career .career-linear-stats .stat span{font-size:10px}
+ #career .timeline-head,#career .timeline-row{grid-template-columns:34px minmax(65px,1fr) 32px 34px 30px 30px;gap:3px;padding-left:0;padding-right:0;font-size:9px}
+ #career .timeline-row .age{padding:5px 1px}
+ #career .timeline-row .ovr{padding:4px 1px}
+ #career .timeline-row .club{font-size:9px}
+ #career .award-count-row{font-size:11px}
+}
