@@ -89,3 +89,10 @@ Versão 1.38: decisões de evolução concentradas no início da temporada, com 
 - Layout responsivo clean e recursos PWA mantidos.
 - Cache do service worker atualizado para v1.48.
 - Requer publicação em HTTPS para instalação PWA.
+
+\n## v1.49 — correção do erro ao iniciar carreira
+- Corrigida a exceção em `render()` que tentava acessar `playBtn`, elemento removido do HTML desde a retirada do modo jogo a jogo.
+- Removida também a atualização do painel `matchList`, que não existe mais desde a retirada de Últimas partidas.
+- Incluída a meta tag `mobile-web-app-capable` solicitada pelos navegadores Chromium.
+- Cache do service worker atualizado para v1.49 para evitar servir arquivos antigos após a publicação.
+- O aviso de instalação adiada do Chrome é esperado quando o evento é interceptado para exibir um botão de instalação próprio; a solicitação é feita ao tocar nesse botão.

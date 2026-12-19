@@ -751,9 +751,8 @@ function render(){
  $('seasonApps').textContent=game.seasonStats.apps;$('seasonGoals').textContent=game.seasonStats.goals;$('seasonAssists').textContent=game.seasonStats.assists;$('seasonRating').textContent=game.seasonStats.apps?(game.seasonStats.rating/game.seasonStats.apps).toFixed(1):'—';
  const seasonTotal=game.seasonPlan?.total||38;
  $('progressText').textContent=(game.seasonFixtureIndex||0)+' / '+seasonTotal+' jogos do calendário · '+game.seasonStats.apps+' participações';$('seasonProgress').style.width=((game.seasonFixtureIndex||0)/seasonTotal*100)+'%';
- $('playBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal;
- $('simulateBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal;
- $('endBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)<seasonTotal;
+ const simulateButton=$('simulateBtn');if(simulateButton)simulateButton.disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal;
+ const endButton=$('endBtn');if(endButton)endButton.disabled=game.seasonFinished||(game.seasonFixtureIndex||0)<seasonTotal;
  $('competitionList').innerHTML=(game.seasonPlan?.competitions||[]).map(cp=>`<div class="clubrow"><span>${cp.name}</span><b>${cp.games} jogos</b></div>`).join('');
  $('seasonNotice').textContent=game.seasonFinished?'Temporada encerrada. Avalie as propostas e avance para o próximo ano.':`Meta: ${game.objective.apps} jogos${game.objective.goals?' e '+game.objective.goals+' gols':''}. Participações: ${game.seasonStats.starts||0} titular · ${game.seasonStats.subApps||0} entrou do banco · ${game.seasonStats.squad||0} ficou no banco · ${game.seasonStats.notSelected||0} não relacionado · ${game.seasonStats.minutes||0} minutos. Calendário: ${seasonTotal} jogos em ${game.seasonPlan.competitions.length} competições. Mantenha boas atuações para atrair clubes.`;
  if(game.decisionPending){
@@ -766,11 +765,9 @@ function render(){
   <button class="decision-option" onclick="applyDecision('party')"><b>🎉 Sair para festas</b><small>Aumenta o moral no curto prazo, mas pode prejudicar energia, disciplina e forma.</small></button>
   <button class="decision-option" onclick="applyDecision('recovery')"><b>🛌 Descanso e recuperação</b><small>Recupera energia e reduz o risco de lesão; evolução mais lenta.</small></button></div>`;
  }else{$('decisionBox').style.display='none';}
- $('playBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal||game.decisionPending;
- $('simulateBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal||game.decisionPending;
+ if(simulateButton)simulateButton.disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal||game.decisionPending;
 
  $('objectives').textContent=`Disputar ${game.objective.apps} partidas${game.objective.goals?' e marcar '+game.objective.goals+' gols':''}.`;
- $('matchList').innerHTML=game.matches.length?game.matches.slice(0,8).map(m=>`<div class="match"><div><b style="color:${teamColor(m.opponent)}">${m.opponent}</b><div class="muted small">${m.competition} · ${m.date} · ${m.role||'Titular'} · ${m.minutes||90} min</div></div><div class="muted small">Sua nota</div><div class="result ${m.rating>=7?'win':m.rating<6?'loss':'draw'}">${m.rating.toFixed(1)}</div><div class="small">${m.goals}G · ${m.assists}A</div></div>`).join(''):'<p class="muted small">Nenhuma partida disputada ainda.</p>';
  $('seasonHonors').innerHTML=game.seasonFinished?(game.seasonHonors?.length?game.seasonHonors.map(h=>`<div class="honor-row"><span class="honor-icon">${h.type.includes('title')?'🏆':'🥇'}</span><div><b class="${h.type.includes('title')?'season-trophy':'season-award'}">${h.name}</b><small>${h.detail||''}</small></div></div>`).join(''):'<p class="muted small">Nenhum título ou prêmio individual nesta temporada. Continue evoluindo.</p>'):'<p class="muted small">As conquistas serão exibidas ao final da temporada.</p>';
 
  $('attributeList').innerHTML=Object.entries(game.attrs).map(([k,v])=>`<div style="margin:13px 0"><div class="kpi"><b class="small">${k}${(game.specialties||[]).includes(k)?' ★':''}</b><b>${v}</b></div><div class="progress"><i style="width:${v}%"></i></div></div>`).join('');
