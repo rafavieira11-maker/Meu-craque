@@ -1,5 +1,7 @@
-# Meu Craque — Simulador de Carreira
+# Meu Craque v1.27
 
-Para publicar no GitHub Pages, envie `index.html` e `README.md` para a raiz do repositório.
+Arquivos separados para GitHub Pages: index.html, script.js e style.css.
 
-O progresso é salvo no armazenamento local do navegador (localStorage). Use o mesmo navegador e endereço para continuar a carreira.
+Atualização: estatísticas permanentes da seleção nacional, com convocações, jogos oficiais (caps), titularidades, entradas como reserva, banco sem entrar, minutos, gols, assistências e títulos. A convocação pode acontecer mesmo sem jogos pelo clube; convocação e entrada em campo são eventos diferentes.
+
+Compatibilidade: saves antigos recebem os novos campos zerados sem apagar estatísticas já existentes. Publique os arquivos na mesma origem/URL para preservar o localStorage.
