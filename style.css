@@ -282,3 +282,16 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
 #career .national-timeline-row .club{font-weight:900;color:#e6e8ed}
 #career .national-timeline-row .national-dash{background:transparent;color:#727987;font-weight:700}
 @media(max-width:700px){#career .national-timeline-row{padding-top:10px}}
+
+/* Galeria compacta de conquistas: taças de clubes/seleções e prêmios individuais */
+#career .trophy-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:12px}
+#career .trophy-mini,#career .award-mini{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:10px 7px 9px;border:1px solid #344454;border-radius:10px;background:linear-gradient(180deg,#182532,#101720);gap:5px}
+#career .trophy-mini-art{height:62px;width:62px;display:flex;align-items:center;justify-content:center}
+#career .trophy-mini-art svg{width:56px;height:62px;fill:#d9b76d;stroke:#f2d99b;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 5px #0008)}
+#career .national-trophy .trophy-mini-art svg{fill:#77c7a0;stroke:#b5f0d2}
+#career .trophy-mini-name,#career .award-mini-name{font-size:11px;line-height:1.25;color:#e8edf3;min-height:28px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+#career .trophy-mini-count,#career .award-mini-count{font-size:16px;font-weight:900;color:#f0d18a}
+#career .award-count-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+#career .award-mini-art{height:62px;width:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:39px;color:#d9b76d;text-shadow:0 3px 7px #000;background:radial-gradient(circle,#4a3c25,#1a2029 70%);border:1px solid #80683b}
+#career .award-mini-name{min-height:34px}
+@media(max-width:700px){#career .trophy-shelf,#career .award-count-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#career .trophy-mini,#career .award-mini{padding:8px 4px}#career .trophy-mini-name,#career .award-mini-name{font-size:10px}}

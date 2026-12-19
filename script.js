@@ -515,7 +515,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:43,purchasedStoreItems:[],storePurchaseHistory:[],storeDoneThisSeason:false,storeOptions:[],ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:44,careerStartSeason:2026,purchasedStoreItems:[],storePurchaseHistory:[],storeDoneThisSeason:false,storeOptions:[],ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -758,10 +758,16 @@ function render(){
  const clubTimeline=(game.history||[]).map((h,i)=>`<div class="timeline-row ${i===(game.history||[]).length-1?'current':''}"><span class="age">${h.age||16+i}</span><span class="club">${esc(h.club)}</span><span class="ovr overall-${overallCardTier(h.ovr).key}">${h.ovr}</span><span class="statnum">${h.apps||0}</span><span class="statnum">${h.goals||0}</span><span class="statnum">${h.assists||0}</span></div>`).join('');
  const nationalTimeline=`<div class="timeline-row national-timeline-row"><span class="age national-age">🇧🇷</span><span class="club">${esc(p.country||'Brasil')}</span><span class="ovr national-dash">—</span><span class="statnum">${ns.apps||0}</span><span class="statnum">${ns.goals||0}</span><span class="statnum">${ns.assists||0}</span></div>`;
  $('careerTimeline').innerHTML=clubTimeline+nationalTimeline;
- const individualAwards=[...(game.careerAwards||[]),...(game.nationalCareer?.awards||[]),...(game.nationalStats?.awards||[])];
+ const nationalHonors=(game.nationalStats?.awards||[]).filter(a=>a&&a.level==='national');
+ const nationalTitleCounts={};nationalHonors.forEach(a=>{const name=a.name||a.title||'Título de seleção';nationalTitleCounts[name]=(nationalTitleCounts[name]||0)+1;});
+ const clubTitleCounts={};(game.trophies||[]).forEach(t=>{const name=t.name||'Título de clube';clubTitleCounts[name]=(clubTitleCounts[name]||0)+1;});
+ const trophyCard=(name,count,kind)=>`<div class="trophy-mini ${kind}"><div class="trophy-mini-art" aria-hidden="true"><svg viewBox="0 0 64 72"><path d="M20 7h24v10c0 13-5 21-12 24-7-3-12-11-12-24V7Z"/><path d="M20 12H8v7c0 10 6 16 17 17M44 12h12v7c0 10-6 16-17 17M32 41v12m-12 7h24M24 53h16v7H24Z"/></svg></div><div class="trophy-mini-name">${esc(name)}</div><b class="trophy-mini-count">${count}x</b></div>`;
+ const trophyCards=[...Object.entries(clubTitleCounts).map(([n,c])=>trophyCard(n,c,'club-trophy')),...Object.entries(nationalTitleCounts).map(([n,c])=>trophyCard(n,c,'national-trophy'))];
+ $('careerTrophyShelf').innerHTML=trophyCards.length?trophyCards.join(''):'<span class="trophy-empty">Ainda sem títulos conquistados. A primeira taça está à espera.</span>';
+ const individualAwards=[...(game.careerAwards||[]),...(game.nationalCareer?.awards||[]),...(game.nationalStats?.awards||[]).filter(a=>a&&a.level!=='national')];
  const awardCounts={},awardSeen=new Set();individualAwards.forEach(a=>{const name=typeof a==='string'?a:(a.name||a.title||'');if(!name)return;const key=(a.year||'')+'|'+name;if(awardSeen.has(key))return;awardSeen.add(key);awardCounts[name]=(awardCounts[name]||0)+1;});
  const awardEntries=Object.entries(awardCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
- $('careerIndividualAwards').innerHTML=awardEntries.length?awardEntries.map(([name,count])=>`<div class="award-count-row"><span>${esc(name)}</span><b>${count} ${count===1?'vez':'vezes'}</b></div>`).join(''):'<p class="muted small">Nenhum prêmio individual conquistado.</p>';$('clubName').textContent=game.unemployed?'Sem clube':game.club;$('clubName').style.color=game.unemployed?'#e7c77c':teamColor(game.club);$('clubLeague').textContent=game.unemployed?'Livre no mercado':c.league;$('clubPrestige').textContent=c.prestige+'/100';const primaryContract=game.primaryContract||{endYear:game.contract};
+ $('careerIndividualAwards').innerHTML=awardEntries.length?awardEntries.map(([name,count])=>`<div class="award-mini"><div class="award-mini-art" aria-hidden="true">★</div><div class="award-mini-name">${esc(name)}</div><b class="award-mini-count">${count}x</b></div>`).join(''):'<p class="muted small">Nenhum prêmio individual conquistado.</p>';$('clubName').textContent=game.unemployed?'Sem clube':game.club;$('clubName').style.color=game.unemployed?'#e7c77c':teamColor(game.club);$('clubLeague').textContent=game.unemployed?'Livre no mercado':c.league;$('clubPrestige').textContent=c.prestige+'/100';const primaryContract=game.primaryContract||{endYear:game.contract};
  const contractEndYear=primaryContract.endYear||game.contract||game.season;
  $('contract').textContent=game.unemployed?'Sem contrato':'31/12/'+contractEndYear;
  const contractAlert=$('contractAlert');
@@ -778,8 +784,7 @@ function render(){
  }
  $('contractDuration').textContent=(ct.duration||Math.max(1,(game.contract||game.season)-game.season))+' anos';$('clubYears').textContent=game.clubYears;
  $('contractSalary').textContent=formatCash(ct.salary||p.salary)+'/mês';$('contractBonus').textContent=formatCash(ct.signingBonus||0);$('contractAppearance').textContent=formatCash(ct.appearanceBonus||0);$('contractGoal').textContent=formatCash(ct.goalBonus||0);$('playerBalance').textContent=formatCash(p.money||0);$('trophies').textContent=game.trophies.length;
- $('trophyCount').textContent=game.trophies.length+' títulos';
- $('careerTrophyShelf').innerHTML=game.trophies.length?game.trophies.slice().reverse().map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Ainda sem títulos conquistados. A primeira taça está à espera.</span>';
+ $('trophyCount').textContent=((game.trophies||[]).length+nationalHonors.length)+' títulos';
  $('seasonApps').textContent=game.seasonStats.apps;$('seasonGoals').textContent=game.seasonStats.goals;$('seasonAssists').textContent=game.seasonStats.assists;$('seasonRating').textContent=game.seasonStats.apps?(game.seasonStats.rating/game.seasonStats.apps).toFixed(1):'—';
  const seasonTotal=game.seasonPlan?.total||38;
  $('progressText').textContent=(game.seasonFixtureIndex||0)+' / '+seasonTotal+' jogos do calendário · '+game.seasonStats.apps+' participações';$('seasonProgress').style.width=((game.seasonFixtureIndex||0)/seasonTotal*100)+'%';
@@ -960,16 +965,17 @@ function matchPositiveOutcomeChance(){
 }
 function seasonEvolutionOutcome(){
  const age=Number(game?.player?.age)||16;
+ let success, gain;
  if(age<=22){
-  const success=Math.random()<.60;
-  return {success,delta:success?3:(Math.random()<.5?0:-1)};
+  success=Math.random()<.60;gain=3;
+ }else if(age<=32){
+  success=Math.random()<.50;gain=2;
+ }else{
+  success=Math.random()<.40;gain=1;
  }
- if(age<=32){
-  const success=Math.random()<.50;
-  return {success,delta:success?2:-rand(1,2)};
- }
- const success=Math.random()<.40;
- return {success,delta:success?1:-3};
+ // Toda escolha malsucedida na abertura da temporada reduz de 1 a 3 pontos de OVR,
+ // independentemente da idade. O limite mínimo continua sendo respeitado por applyOverallDelta.
+ return {success,delta:success?gain:-rand(1,3)};
 }
 
 function resolveMatchEvent(optionIndex){
@@ -1039,26 +1045,31 @@ const CAREER_STORE_ITEMS=[{"id":"academia_particular","name":"Montar academia pa
 const SEASON_CHOICES=[{'name': 'Treino com personal trainer', 'kind': 'good', 'cost': 0}, {'name': 'Treino técnico extra', 'kind': 'good', 'cost': 0}, {'name': 'Treino de finalização', 'kind': 'good', 'cost': 0}, {'name': 'Treino de passe e visão', 'kind': 'good', 'cost': 0}, {'name': 'Treino de drible', 'kind': 'good', 'cost': 0}, {'name': 'Treino de velocidade', 'kind': 'good', 'cost': 0}, {'name': 'Treino de força', 'kind': 'good', 'cost': 0}, {'name': 'Treino de resistência', 'kind': 'good', 'cost': 0}, {'name': 'Treino funcional', 'kind': 'good', 'cost': 0}, {'name': 'Treino específico da posição', 'kind': 'good', 'cost': 0}, {'name': 'Contratar preparador físico', 'kind': 'good', 'cost': 1}, {'name': 'Contratar nutricionista', 'kind': 'good', 'cost': 1}, {'name': 'Acompanhamento fisiológico', 'kind': 'good', 'cost': 1}, {'name': 'Análise individual de desempenho', 'kind': 'good', 'cost': 1}, {'name': 'Treino com ex-jogador profissional', 'kind': 'good', 'cost': 1}, {'name': 'Aula de domínio de bola', 'kind': 'good', 'cost': 1}, {'name': 'Treino de tomada de decisão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de bola parada', 'kind': 'good', 'cost': 1}, {'name': 'Treino de impulsão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de coordenação', 'kind': 'good', 'cost': 1}, {'name': 'Rotina de sono disciplinada', 'kind': 'good', 'cost': 0}, {'name': 'Alimentação esportiva equilibrada', 'kind': 'good', 'cost': 0}, {'name': 'Meditação e concentração', 'kind': 'good', 'cost': 0}, {'name': 'Estudo tático de adversários', 'kind': 'good', 'cost': 0}, {'name': 'Treino de pé não dominante', 'kind': 'good', 'cost': 0}, {'name': 'Treino de posicionamento', 'kind': 'good', 'cost': 0}, {'name': 'Treino de recomposição defensiva', 'kind': 'good', 'cost': 0}, {'name': 'Treino de movimentação ofensiva', 'kind': 'good', 'cost': 0}, {'name': 'Recuperação muscular orientada', 'kind': 'good', 'cost': 1}, {'name': 'Prevenção de lesões', 'kind': 'good', 'cost': 1}, {'name': 'Festa antes de jogo importante', 'kind': 'bad', 'cost': 0}, {'name': 'Noitada frequente', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de bebidas', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar ao treino', 'kind': 'bad', 'cost': 0}, {'name': 'Chegar atrasado repetidamente', 'kind': 'bad', 'cost': 0}, {'name': 'Discussão pública com treinador', 'kind': 'bad', 'cost': 0}, {'name': 'Desentendimento com companheiros', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de redes sociais', 'kind': 'bad', 'cost': 0}, {'name': 'Dormir pouco durante a semana', 'kind': 'bad', 'cost': 0}, {'name': 'Alimentação desregulada', 'kind': 'bad', 'cost': 0}, {'name': 'Treinar sem descanso', 'kind': 'bad', 'cost': 0}, {'name': 'Ignorar orientação médica', 'kind': 'bad', 'cost': 0}, {'name': 'Abandonar preparação física', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de confiança', 'kind': 'bad', 'cost': 0}, {'name': 'Descuido com recuperação', 'kind': 'bad', 'cost': 0}, {'name': 'Gastos impulsivos', 'kind': 'bad', 'cost': 0}, {'name': 'Polêmica na imprensa', 'kind': 'bad', 'cost': 0}, {'name': 'Reclamar publicamente da reserva', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar a compromisso do clube', 'kind': 'bad', 'cost': 0}, {'name': 'Desrespeitar regras internas', 'kind': 'bad', 'cost': 0}, {'name': 'Mudar de empresário', 'kind': 'mixed', 'cost': 1}, {'name': 'Fazer curso de liderança', 'kind': 'good', 'cost': 1}, {'name': 'Participar de ação comunitária', 'kind': 'mixed', 'cost': 0}, {'name': 'Aprender novo idioma', 'kind': 'good', 'cost': 1}, {'name': 'Trabalhar com psicólogo esportivo', 'kind': 'good', 'cost': 1}, {'name': 'Fazer avaliação biomecânica', 'kind': 'good', 'cost': 1}, {'name': 'Aumentar carga de academia', 'kind': 'mixed', 'cost': 0}, {'name': 'Reduzir vida social na temporada', 'kind': 'good', 'cost': 0}, {'name': 'Pedir orientação a um veterano', 'kind': 'good', 'cost': 0}, {'name': 'Mudar rotina de treinos', 'kind': 'mixed', 'cost': 0}];
 
 function careerStorePrice(item){
- const overall=Number(item?.effect?.overall)||0;
- const share=overall>=1&&overall<=5?.30+(overall-1)*.125:1;
+ const overall=Math.min(3,Number(item?.effect?.overall)||0);
+ const share=overall===1?.40:overall===2?.60:overall===3?.80:1;
  const patrimony=Math.max(0,Number(game?.player?.money)||0);
  return {price:Math.round(patrimony*share),share};
 }
 function openCareerStore(){
  if(!game||game.seasonFinished||game.storeDoneThisSeason)return;
+ // Power-ups ficam disponíveis somente nas temporadas 3, 6, 9, 12... da carreira.
+ const careerStart=Number(game.careerStartSeason)||Number(game.history?.[0]?.season)||Number(game.season)||2026;
+ const careerSeason=Math.max(1,Number(game.season)-careerStart+1);
+ if(careerSeason%3!==0){game.storeDoneThisSeason=true;game.storeOptions=[];saveCareer();return;}
  // Overall máximo: investimentos deixam de ser oferecidos e a etapa é concluída automaticamente.
  if((Number(game.player?.ovr)||0)>=99){game.storeDoneThisSeason=true;game.decisionPending=false;game.storeOptions=[];saveCareer();render();return;}
  if(!Array.isArray(game.purchasedStoreItems))game.purchasedStoreItems=[];
  const available=CAREER_STORE_ITEMS.filter(x=>!game.purchasedStoreItems.includes(x.id));
  if(!available.length){game.storeDoneThisSeason=true;game.decisionPending=false;saveCareer();render();return;}
- let picks=(game.storeOptions||[]).map(id=>available.find(x=>x.id===id)).filter(Boolean);
+ let picks=(game.storeOptions||[]).map(id=>available.find(x=>x.id===id)).filter(Boolean).map(x=>({...x,effect:{...x.effect,overall:Math.min(3,Number(x.effect?.overall)||1)}}));
  while(picks.length<2&&picks.length<available.length){
-  const item=available[rand(0,available.length-1)];
+  const source=available[rand(0,available.length-1)];
+  const item={...source,effect:{...source.effect,overall:Math.min(3,Number(source.effect?.overall)||1)}};
   if(!picks.some(x=>x.id===item.id))picks.push(item);
  }
  game.storeOptions=picks.map(x=>x.id);
  game.decisionPending=true;
- const html=`<div class="modal-choice-grid">${picks.map((x,i)=>{const cost=careerStorePrice(x);return `<div class="modal-choice"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="effect">Custo: ${formatCash(cost.price)} · ${Math.round(cost.share*100)}% do patrimônio · +${x.effect.overall} OVR</span><button onclick="buyCareerStoreItem(${i})" ${((game.player.money||0)<cost.price||cost.price<=0)?'disabled':''}>Comprar</button></div>`}).join('')}</div><div class="modal-note"><b>Preços por evolução</b><table style="width:100%;border-collapse:collapse;margin:8px 0;text-align:left"><thead><tr><th style="padding:5px;border-bottom:1px solid #46505e">Ganho de OVR</th><th style="padding:5px;border-bottom:1px solid #46505e">Custo do patrimônio</th></tr></thead><tbody>${[1,2,3,4,5].map(n=>`<tr><td style="padding:5px;border-bottom:1px solid #303946">+${n} OVR</td><td style="padding:5px;border-bottom:1px solid #303946">${Math.round((.30+(n-1)*.125)*100)}%</td></tr>`).join('')}</tbody></table>Patrimônio disponível: <b>${formatCash(game.player.money||0)}</b>. O custo aumenta conforme o ganho de OVR. Você pode comprar apenas um item nesta temporada.</div><button class="secondary" onclick="skipCareerStore()">Não comprar nesta temporada</button>`;
+ const html=`<div class="modal-choice-grid">${picks.map((x,i)=>{const cost=careerStorePrice(x);return `<div class="modal-choice"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="effect">Custo: ${formatCash(cost.price)} · ${Math.round(cost.share*100)}% do patrimônio · +${x.effect.overall} OVR</span><button onclick="buyCareerStoreItem(${i})" ${((game.player.money||0)<cost.price||cost.price<=0)?'disabled':''}>Comprar</button></div>`}).join('')}</div><div class="modal-note"><b>Preços por evolução</b><table style="width:100%;border-collapse:collapse;margin:8px 0;text-align:left"><thead><tr><th style="padding:5px;border-bottom:1px solid #46505e">Ganho de OVR</th><th style="padding:5px;border-bottom:1px solid #46505e">Custo do patrimônio</th></tr></thead><tbody>${[1,2,3].map(n=>`<tr><td style="padding:5px;border-bottom:1px solid #303946">+${n} OVR</td><td style="padding:5px;border-bottom:1px solid #303946">${n===1?40:n===2?60:80}%</td></tr>`).join('')}</tbody></table>Patrimônio disponível: <b>${formatCash(game.player.money||0)}</b>. Cada compra concede de +1 a +3 OVR. Você pode comprar apenas um item nesta temporada. Próxima oportunidade somente daqui a 3 temporadas.</div><button class="secondary" onclick="skipCareerStore()">Não comprar nesta temporada</button>`;
  openGameModal('INVESTIMENTOS NA CARREIRA','Como você vai investir seu dinheiro?',`Temporada ${game.season} · escolha uma das duas oportunidades disponíveis.`,html);
 }
 function buyCareerStoreItem(index){
@@ -1068,16 +1079,16 @@ function buyCareerStoreItem(index){
  if(!item||game.purchasedStoreItems?.includes(id))return;
  const currentOVR=Number(game.player?.ovr)||0;
  if(currentOVR>=99){alert('Overall máximo atingido.');return;}
- const effectiveGain=Math.min(Number(item.effect.overall)||0,99-currentOVR);
+ const effectiveGain=Math.min(3,Number(item.effect.overall)||0,99-currentOVR);
  if(effectiveGain<=0){alert('Este investimento não pode aumentar mais seu overall.');return;}
- const cost=careerStorePrice(item);
+ const cost=careerStorePrice({...item,effect:{...item.effect,overall:effectiveGain}});
  if(cost.price<=0||(game.player.money||0)<cost.price){alert('Patrimônio insuficiente para esta compra.');return;}
  game.player.money-=cost.price;
  game.purchasedStoreItems=game.purchasedStoreItems||[];
  game.purchasedStoreItems.push(id);
  const gained=applyOverallToAttributes(effectiveGain);
  game.storePurchaseHistory=game.storePurchaseHistory||[];
- game.storePurchaseHistory.push({season:game.season,id:item.id,name:item.name,price:cost.price,patrimonyShare:cost.share,effect:item.effect});
+ game.storePurchaseHistory.push({season:game.season,id:item.id,name:item.name,price:cost.price,patrimonyShare:cost.share,effect:{...item.effect,overall:gained}});
  game.storeDoneThisSeason=true;game.decisionPending=false;
  game.seasonNotice=`Investimento realizado: ${item.name}. Overall +${gained}; atributos ajustados automaticamente.`;
  $('gameModal').style.display='none';document.body.style.overflow='';
@@ -1705,65 +1716,51 @@ function startNextSeason(){
 
 function shareCareerImage(){
  if(!game?.player){alert('Nenhuma carreira disponível para compartilhar.');return}
- const p=game.player,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- canvas.width=1200;canvas.height=1900;
- const W=canvas.width,H=canvas.height;
- const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#071426');grad.addColorStop(.55,'#102b43');grad.addColorStop(1,'#07101d');
- ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- ctx.fillStyle='rgba(69,190,150,.16)';ctx.beginPath();ctx.arc(1080,120,330,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#55d6a5';ctx.font='700 28px Arial';ctx.fillText('MEU CRAQUE · LENDAS',72,86);
- ctx.fillStyle='#ffffff';ctx.font='900 66px Arial';ctx.fillText((p.first+' '+p.last).toUpperCase().slice(0,25),72,190);
- ctx.fillStyle='#b8c8d8';ctx.font='28px Arial';const careerPeak=Math.max(Number(p.peakOVR)||0,Number(p.ovr)||0,...(game.history||[]).map(h=>Number(h.ovr)||0));
- ctx.fillText(`${p.pos||'Jogador'}  ·  ${p.age} anos  ·  Overall máximo ${careerPeak}`,76,245);
- ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(72,290);ctx.lineTo(1128,290);ctx.stroke();
- const stats=[
-  ['JOGOS',p.apps||0],['GOLS',p.goals||0],['ASSISTÊNCIAS',p.assists||0],['TÍTULOS',(game.trophies||[]).length],
-  ['CONVOCAÇÕES',game.nationalStats?.callups||0],['JOGOS PELA SELEÇÃO',game.nationalStats?.apps||0],
-  ['GOLS PELA SELEÇÃO',game.nationalStats?.goals||0],['ASSIST. PELA SELEÇÃO',game.nationalStats?.assists||0]
- ];
- const x0=72,y0=340,cw=510,ch=150,gap=24;
- stats.forEach((s,i)=>{
-  const x=x0+(i%2)*(cw+gap),y=y0+Math.floor(i/2)*(ch+20);
-  ctx.fillStyle='rgba(255,255,255,.075)';roundRect(ctx,x,y,cw,ch,22);ctx.fill();
-  ctx.fillStyle='#9db2c6';ctx.font='700 22px Arial';ctx.fillText(s[0],x+26,y+42);
-  ctx.fillStyle='#ffffff';ctx.font='900 58px Arial';ctx.fillText(String(s[1]),x+26,y+112);
- });
+ const p=game.player,history=Array.isArray(game.history)?game.history:[];
+ const peak=Math.max(Number(p.peakOVR)||0,Number(p.ovr)||0,...history.map(h=>Number(h.ovr)||0));
+ const ovrValues=history.map(h=>Number(h.ovr)||0).filter(n=>n>0);
+ if(!ovrValues.length&&Number(p.ovr)>0)ovrValues.push(Number(p.ovr));
+ const avg=ovrValues.length?ovrValues.reduce((a,b)=>a+b,0)/ovrValues.length:0;
+ const money=Number(p.money)||0;
  const clubTotals={};
- (game.history||[]).forEach(h=>{const n=h.club||'Clube';if(!clubTotals[n])clubTotals[n]={apps:0,goals:0,assists:0};clubTotals[n].apps+=Number(h.apps)||0;clubTotals[n].goals+=Number(h.goals)||0;clubTotals[n].assists+=Number(h.assists)||0});
- const clubs=Object.entries(clubTotals).sort((a,b)=>b[1].apps-a[1].apps).slice(0,5);
- let y=1110;
- ctx.fillStyle='#55d6a5';ctx.font='700 26px Arial';ctx.fillText('TRAJETÓRIA PELOS CLUBES',72,y);y+=52;
- ctx.fillStyle='#ffffff';ctx.font='25px Arial';
- clubs.forEach(([n,v])=>{ctx.fillText(n.slice(0,26),78,y);ctx.fillStyle='#b8c8d8';ctx.fillText(`${v.apps} jogos  ·  ${v.goals} gols  ·  ${v.assists} assist.`,610,y);ctx.fillStyle='#ffffff';y+=48});
- const individualAwards=[...(game.careerAwards||[]),...(game.nationalCareer?.awards||[]),...(game.nationalStats?.awards||[])];
- const uniqueAwards=[...new Map(individualAwards.map(a=>[`${a.year||''}|${a.name||a.title||''}`,a])).values()];
- let awardY=Math.max(1410,y+28);
- ctx.fillStyle='#55d6a5';ctx.font='700 26px Arial';ctx.fillText('PRÊMIOS INDIVIDUAIS',72,awardY);awardY+=42;
- if(uniqueAwards.length){
-  ctx.fillStyle='#ffffff';ctx.font='22px Arial';
-  uniqueAwards.slice(0,10).forEach((a,i)=>{
-   const label=`${a.year||'—'}  ·  ${a.name||a.title||'Prêmio individual'}`;
-   ctx.fillText(label.slice(0,72),82,awardY);
-   awardY+=34;
-  });
-  if(uniqueAwards.length>10){ctx.fillStyle='#b8c8d8';ctx.font='18px Arial';ctx.fillText(`E mais ${uniqueAwards.length-10} prêmio(s) individual(is)`,82,awardY);awardY+=30}
- }else{
-  ctx.fillStyle='#b8c8d8';ctx.font='21px Arial';ctx.fillText('Nenhum prêmio individual conquistado.',82,awardY);awardY+=34;
- }
- const trophies=(game.trophies||[]).length;
- const footerY=Math.min(1840,Math.max(awardY+44,1790));
- ctx.fillStyle='#d9e5ef';ctx.font='22px Arial';ctx.fillText(`Carreira encerrada em ${game.season||'—'}  ·  ${trophies} título(s)  ·  Último clube: ${(game.club||'—').slice(0,28)}`,72,footerY);
- ctx.fillStyle='#8ca3b8';ctx.font='18px Arial';ctx.fillText('Estatísticas geradas pela simulação do Meu Craque',72,footerY+54);
+ history.forEach(h=>{const name=h.club||'Clube desconhecido';if(!clubTotals[name])clubTotals[name]={apps:0,goals:0,assists:0,titles:0};clubTotals[name].apps+=Number(h.apps)||0;clubTotals[name].goals+=Number(h.goals)||0;clubTotals[name].assists+=Number(h.assists)||0});
+ (game.trophies||[]).forEach(t=>{const name=t.club||'Clube desconhecido';if(!clubTotals[name])clubTotals[name]={apps:0,goals:0,assists:0,titles:0};clubTotals[name].titles++});
+ const clubs=Object.entries(clubTotals).sort((a,b)=>b[1].apps-a[1].apps);
+ const awards=[...(game.careerAwards||[]),...(game.nationalCareer?.awards||[]),...(game.nationalStats?.awards||[])];
+ const awardCounts={};awards.forEach(a=>{const name=a.name||a.title||'Prêmio individual';awardCounts[name]=(awardCounts[name]||0)+1});
+ const awardRows=Object.entries(awardCounts).sort((a,b)=>b[1]-a[1]);
+ const trophies=game.trophies||[];
+ const national=game.nationalStats||{};
+ const rows=history.map(h=>({label:`${h.season||'—'} · ${h.age||'—'} anos · ${h.club||'Clube'}`,detail:`OVR ${h.ovr||'—'}  |  ${h.apps||0} jogos  |  ${h.goals||0} gols  |  ${h.assists||0} assist.`}));
+ if((national.callups||national.apps||0)>0)rows.push({label:'SELEÇÃO BRASILEIRA',detail:`${national.callups||0} convocações  |  ${national.apps||0} jogos  |  ${national.goals||0} gols  |  ${national.assists||0} assist.`});
+ const sections= [
+  {title:'ESTATÍSTICAS POR CLUBE',items:clubs.map(([name,v])=>({label:name,detail:`${v.apps} jogos  |  ${v.goals} gols  |  ${v.assists} assist.  |  ${v.titles} títulos`}))},
+  {title:'TRAJETÓRIA PROFISSIONAL',items:rows},
+  {title:'TÍTULOS CONQUISTADOS',items:trophies.map(t=>({label:t.name||'Título',detail:`${t.year||'—'}  ·  ${t.club||'Clube não informado'}`}))},
+  {title:'PRÊMIOS INDIVIDUAIS',items:awardRows.map(([name,count])=>({label:name,detail:`${count} vez(es)`}))}
+ ];
+ const rowCount=sections.reduce((n,s)=>n+Math.max(1,s.items.length),0);
+ const H=Math.max(1900,680+rowCount*48+sections.length*75),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=1400;canvas.height=H;
+ const W=canvas.width;const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#071426');grad.addColorStop(.55,'#102b43');grad.addColorStop(1,'#07101d');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(69,190,150,.16)';ctx.beginPath();ctx.arc(1280,120,360,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#55d6a5';ctx.font='700 28px Arial';ctx.fillText('MEU CRAQUE · LENDAS',76,82);
+ ctx.fillStyle='#fff';ctx.font='900 64px Arial';ctx.fillText((p.first+' '+p.last).toUpperCase().slice(0,30),76,174);
+ ctx.fillStyle='#b8c8d8';ctx.font='28px Arial';ctx.fillText(`${p.pos||'Jogador'}  ·  ${p.age} anos  ·  Carreira encerrada em ${game.season||'—'}`,80,226);
+ ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(76,270);ctx.lineTo(1324,270);ctx.stroke();
+ const metrics=[['MAIOR OVR',String(peak)],['OVR MÉDIO',avg.toFixed(1)],['PATRIMÔNIO FINAL',formatCash(money)],['JOGOS',String(p.apps||0)],['GOLS',String(p.goals||0)],['ASSISTÊNCIAS',String(p.assists||0)],['TÍTULOS',String(trophies.length)],['CONVOCAÇÕES',String(national.callups||0)]];
+ const x0=76,y0=310,cw=600,ch=116,gap=24;
+ metrics.forEach((m,i)=>{const x=x0+(i%2)*(cw+gap),y=y0+Math.floor(i/2)*(ch+16);ctx.fillStyle='rgba(255,255,255,.075)';roundRect(ctx,x,y,cw,ch,18);ctx.fill();ctx.fillStyle='#9db2c6';ctx.font='700 20px Arial';ctx.fillText(m[0],x+24,y+36);ctx.fillStyle=(m[0]==='PATRIMÔNIO FINAL')?'#55d6a5':'#fff';ctx.font=m[0]==='PATRIMÔNIO FINAL'?'900 38px Arial':'900 48px Arial';ctx.fillText(m[1],x+24,y+88)});
+ let y=y0+4*(ch+16)+26;
+ sections.forEach(section=>{
+  ctx.fillStyle='#55d6a5';ctx.font='700 25px Arial';ctx.fillText(section.title,76,y);y+=38;
+  if(!section.items.length){ctx.fillStyle='#b8c8d8';ctx.font='21px Arial';ctx.fillText('Nenhum registro.',86,y);y+=42;return}
+  section.items.forEach(item=>{ctx.fillStyle='#fff';ctx.font='600 21px Arial';ctx.fillText(String(item.label).slice(0,58),86,y);ctx.fillStyle='#b8c8d8';ctx.font='19px Arial';ctx.fillText(String(item.detail||'').slice(0,105),690,y);y+=43});
+  y+=22;
+ });
+ ctx.fillStyle='#8ca3b8';ctx.font='18px Arial';ctx.fillText('Estatísticas geradas pela simulação do Meu Craque',76,H-42);
  function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
- canvas.toBlob(async blob=>{
-  if(!blob){alert('Não foi possível gerar a imagem neste navegador.');return}
-  const file=new File([blob],`meu-craque-${(p.first+'-'+p.last).toLowerCase().replace(/[^a-z0-9-]/g,'')}.png`,{type:'image/png'});
-  try{
-   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Minha carreira no Meu Craque',text:'Minha trajetória no Meu Craque'});return}
-  }catch(e){if(e.name==='AbortError')return}
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  alert('Imagem gerada e baixada. Agora você pode compartilhar nas redes sociais.');
- },'image/png');
+ canvas.toBlob(async blob=>{if(!blob){alert('Não foi possível gerar a imagem neste navegador.');return}const file=new File([blob],`meu-craque-${(p.first+'-'+p.last).toLowerCase().replace(/[^a-z0-9-]/g,'')}.png`,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Minha carreira no Meu Craque',text:'Minha trajetória no Meu Craque'});return}}catch(e){if(e.name==='AbortError')return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);alert('Imagem gerada e baixada. Agora você pode compartilhar nas redes sociais.')},'image/png');
 }
 function retire(){if(game.player.age<35){alert('A aposentadoria voluntária só fica disponível a partir dos 35 anos.');return}game.retired=true;saveCareer();$('retireTitle').textContent=game.player.first+' '+game.player.last+': uma carreira para a história.';$('retireText').textContent=`Aos ${game.player.age} anos, você encerrou sua trajetória profissional. Sua última equipe foi ${game.club}.`;$('retApps').textContent=game.player.apps;$('retGoals').textContent=game.player.goals;$('retAssists').textContent=game.player.assists;$('retTrophies').textContent=game.trophies.length;$('retTrophyShelf').innerHTML=game.trophies.length?game.trophies.map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Nenhuma taça conquistada.</span>';const clubTotals={};
 (game.history||[]).forEach(h=>{
@@ -1833,7 +1830,7 @@ function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)re
  if(game.transferWindowOpen===undefined)game.transferWindowOpen=false;
  if(game.nationalCallup===undefined)game.nationalCallup=false;
  delete game.player.state;if(game.player.energy===undefined)game.player.energy=75;if(game.player.mentality===undefined)game.player.mentality=55;
- if(!Array.isArray(game.purchasedStoreItems))game.purchasedStoreItems=[];if(!Array.isArray(game.storePurchaseHistory))game.storePurchaseHistory=[];if(game.storeDoneThisSeason===undefined)game.storeDoneThisSeason=false;if(!Array.isArray(game.storeOptions))game.storeOptions=[];if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen&&!game.seasonReviewPending)openTransferModal();else if(!game.seasonFinished&&!game.seasonChoiceDone)openSeasonChoiceModal();else if(!game.seasonFinished&&!game.storeDoneThisSeason)openCareerStore()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
+ if(!game.careerStartSeason)game.careerStartSeason=Number(game.history?.[0]?.season)||Number(game.season)||2026;if(!Array.isArray(game.purchasedStoreItems))game.purchasedStoreItems=[];if(!Array.isArray(game.storePurchaseHistory))game.storePurchaseHistory=[];if(game.storeDoneThisSeason===undefined)game.storeDoneThisSeason=false;if(!Array.isArray(game.storeOptions))game.storeOptions=[];if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen&&!game.seasonReviewPending)openTransferModal();else if(!game.seasonFinished&&!game.seasonChoiceDone)openSeasonChoiceModal();else if(!game.seasonFinished&&!game.storeDoneThisSeason)openCareerStore()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
 function newCareer(){
  const confirmHtml=`<div class="modal-note">Todo o progresso salvo desta carreira será apagado permanentemente. Esta ação não pode ser desfeita.</div><div class="actions"><button class="danger" onclick="confirmDeleteCareer()">Apagar carreira</button><button class="secondary" onclick="closeGameModal()">Cancelar</button></div>`;
  openGameModal('NOVA JORNADA','Começar outra carreira?', 'Confirme se deseja apagar sua carreira atual.', confirmHtml);
