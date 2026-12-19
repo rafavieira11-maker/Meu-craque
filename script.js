@@ -489,7 +489,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:40,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:43,purchasedStoreItems:[],storePurchaseHistory:[],storeDoneThisSeason:false,storeOptions:[],ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -534,18 +534,26 @@ const COUNTRY_LEAGUE_FALLBACK={
  'Austrália':'A-League','Catar':'Qatar Stars League'
 };
 
+
+function getBrazilianLibertadoresClubs(){
+ const brazilA=CLUBS.filter(x=>x.country==='Brasil'&&brazilTier(x)==='A');
+ return brazilA.sort((a,b)=>(b.prestige||0)-(a.prestige||0)||(b.base||0)-(a.base||0)).slice(0,8);
+}
+
 function seasonCompetitions(c){
  if(!c||!c.country){throw new Error('Clube inválido ao montar as competições da temporada. Verifique o índice do clube selecionado.')}
  const comps=[];
  if(c.country==='Brasil'){
   const tier=brazilTier(c),leagueGames={A:38,B:38,C:27,D:17}[tier]||38;
-  comps.push({name:'Brasileirão Série '+tier,games:leagueGames});
   const stateTier=(c.division==='C'||['Bangu','Portuguesa-RJ','Madureira','Brasiliense','Ypiranga-RS'].includes(c.name))?'C':'A';
+  // No calendário brasileiro, o estadual abre a temporada.
   comps.push({name:'Campeonato Estadual Série '+stateTier,games:stateTier==='A'?14:12});
+  comps.push({name:'Brasileirão Série '+tier,games:leagueGames});
   const cupChance={A:1,B:1,C:.65,D:.35}[tier]||0;
   if(Math.random()<cupChance)comps.push({name:'Copa do Brasil',games:{A:6,B:5,C:3,D:2}[tier]||2});
-  if(tier==='A'&&c.prestige>=89)comps.push({name:'Copa Libertadores',games:12});
-  else if(tier==='A'&&c.prestige>=77)comps.push({name:'Copa Sudamericana',games:8});
+  const libertadores=getBrazilianLibertadoresClubs();
+  if(tier==='A'&&libertadores.some(x=>x.name===c.name))comps.push({name:'Copa Libertadores',games:12});
+  else if(tier==='A')comps.push({name:'Copa Sudamericana',games:8});
   return comps;
  }
  const catalog=COUNTRY_COMPETITION_CATALOG[c.country]||{
@@ -580,32 +588,63 @@ function countryConfederation(country){
  return 'OTHER';
 }
 function buildSeasonPlan(){
-
  const c=CLUBS[game.clubIndex]||CLUBS.find(club=>club.name===game.club);
  if(!c)throw new Error('O clube da carreira não foi encontrado. Inicie uma nova carreira ou restaure um save válido.');
  game.clubIndex=CLUBS.indexOf(c);
- const comps=seasonCompetitions(c),plan=[];
+ const comps=seasonCompetitions(c),plan=[],year=game.season||2026;
+ const brazilian=c.country==='Brasil';
+ const brazilLib=getBrazilianLibertadoresClubs();
+ const topDivisionClub=x=>{
+  if(x.country==='Brasil')return brazilTier(x)==='A';
+  return !/Série [BCD]|Serie B|Segunda|2\\. Bundesliga|Championship|Ligue 2|LaLiga 2|Liga Portugal 2|Eerste Divisie|Primera Nacional/i.test((x.league||'')+' '+(x.division||''));
+ };
+ const eligibleContinental=x=>{
+  if(x.country==='Brasil')return brazilLib.some(q=>q.name===x.name);
+  return topDivisionClub(x);
+ };
+ const dateFor=(compName,n,total)=>{
+  let from=0,to=364;
+  if(brazilian){
+   if(compName.includes('Estadual')){from=9;to=57;}                    // 10 Jan – 28 Feb
+   else if(compName.includes('Copa do Brasil')){from=58;to=328;}      // Mar – Nov
+   else if(compName.includes('Libertadores')||compName.includes('Sul-Americana')){from=76;to=328;} // Mar – Nov
+   else if(compName.startsWith('Brasileirão Série ')){from=73;to=338;} // Mar – early Dec
+  }else{
+   if(/Supertaça|Supercopa|Super Cup/i.test(compName)){from=0;to=35;}
+   else if(/Champions|Europa League|Conference League|Libertadores|Sudamericana/i.test(compName)){from=55;to=325;}
+   else if(/Cup|Taça|Copa|Pokal/i.test(compName)){from=45;to=330;}
+   else{from=25;to=340;}
+  }
+  const day=from+(total<=1?0:Math.round((n-1)*(to-from)/(total-1)));
+  return new Date(Date.UTC(year,0,1+day,12)).toISOString().slice(0,10);
+ };
  comps.forEach(comp=>{
   for(let n=1;n<=comp.games;n++){
    let pool=[];
    if(comp.name.startsWith('Brasileirão Série ')){
     const tier=brazilTier(c);
-    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil' && brazilTier(x)===tier);
+    pool=CLUBS.filter(x=>x.name!==c.name&&x.country==='Brasil'&&brazilTier(x)===tier);
    }else if(comp.name.includes('Estadual')){
-    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil' && x.state && x.state===c.state);
+    pool=CLUBS.filter(x=>x.name!==c.name&&x.country==='Brasil'&&x.state&&x.state===c.state);
    }else if(comp.name==='Copa do Brasil'){
-    pool=CLUBS.filter(x=>x.name!==c.name && x.country==='Brasil');
+    pool=CLUBS.filter(x=>x.name!==c.name&&x.country==='Brasil');
    }else if(comp.name.includes('Libertadores')||comp.name.includes('Sul-Americana')){
-    pool=CLUBS.filter(x=>x.name!==c.name && ['Argentina','Bolívia','Brasil','Chile','Colômbia','Equador','Paraguai','Peru','Uruguai','Venezuela'].includes(x.country));
+    pool=CLUBS.filter(x=>x.name!==c.name&&['Argentina','Bolívia','Brasil','Chile','Colômbia','Equador','Paraguai','Peru','Uruguai','Venezuela'].includes(x.country)&&eligibleContinental(x));
    }else{
-    pool=CLUBS.filter(x=>x.name!==c.name && x.country===c.country && x.league===c.league);
+    pool=CLUBS.filter(x=>x.name!==c.name&&x.country===c.country&&x.league===c.league);
    }
-   const opponent=pool.length?pool[rand(0,pool.length-1)]:CLUBS[(game.clubIndex+1)%CLUBS.length];
-   plan.push({competition:comp.name,opponent:opponent.name,round:n});
+   if(!pool.length)pool=CLUBS.filter(x=>x.name!==c.name&&x.country===c.country);
+   if(!pool.length)pool=CLUBS.filter(x=>x.name!==c.name);
+   const opponent=pool[rand(0,pool.length-1)];
+   plan.push({competition:comp.name,opponent:opponent.name,round:n,date:dateFor(comp.name,n,comp.games)});
   }
  });
- // Mistura a ordem das competições para representar um calendário intercalado.
- for(let i=plan.length-1;i>0;i--){const j=rand(0,i);[plan[i],plan[j]]=[plan[j],plan[i]]}
+ if(brazilian){
+  // Datas ordenadas: estadual sempre abre a temporada; depois, nacionais e continentais se intercalam por janela.
+  plan.sort((a,b)=>a.date.localeCompare(b.date)||a.competition.localeCompare(b.competition));
+ }else{
+  for(let i=plan.length-1;i>0;i--){const j=rand(0,i);[plan[i],plan[j]]=[plan[j],plan[i]]}
+ }
  return {competitions:comps,total:plan.length,fixtures:plan};
 }
 function getSimDate(){
@@ -637,6 +676,7 @@ function newSeason(){
  setSimDate(new Date(Date.UTC(game.season||2026,0,1,12)));
  game.seasonStats={apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0};
  game.seasonFixtureIndex=0;
+ game.storeDoneThisSeason=false;game.storeOptions=[];
  game.seasonMatchEventCount=0;
  game.usedMatchEvents=[];
  game.matches=[];game.seasonFinished=false;game.seasonPlan=buildSeasonPlan();game.decisionPending=true;game.seasonChoiceDone=false;
@@ -763,7 +803,7 @@ function playMatch(){
  const p=game.player,c=CLUBS[game.clubIndex],fixture=game.seasonPlan.fixtures[game.seasonFixtureIndex||0],op=CLUBS.find(x=>x.name===fixture.opponent)||CLUBS.filter(x=>x.name!==game.club)[0];
  const participation=determineMatchRole();
  game.seasonFixtureIndex=(game.seasonFixtureIndex||0)+1;
- setDateForFixture(game.seasonFixtureIndex,game.seasonPlan?.total||38);
+ if(fixture.date)setSimDate(new Date(fixture.date+'T12:00:00Z'));else setDateForFixture(game.seasonFixtureIndex,game.seasonPlan?.total||38);
  if(participation.role==='bench'||participation.role==='unselected'){recordNonAppearance(participation.role);return;}
  game.seasonStats[participation.role==='starter'?'starts':'subApps']=(game.seasonStats[participation.role==='starter'?'starts':'subApps']||0)+1;
  const form=rand(-12,13)/10,teamAdv=(c.base-op.base)/12;
@@ -881,7 +921,7 @@ function resolveMatchEvent(optionIndex){
  const m=game.pendingMatch,ev=game.pendingMatchEvent,p=game.player;if(!m||!ev||game.matchEventRolling)return;
  const o=ev.options[optionIndex];if(!o)return;
  game.matchEventRolling=true;
- $('modalContent').innerHTML=`<div class="season-draw"><div id="seasonDrawGreen" class="season-draw-card green"><b>POSITIVO</b><strong>Jogada bem-sucedida</strong></div><div id="seasonDrawRed" class="season-draw-card red"><b>NEGATIVO</b><strong>Jogada malsucedida</strong></div></div><p class="modal-note">${esc(o.label)} · sorteio com 50% de chance para cada resultado.</p>`;
+ $('modalContent').innerHTML=`<div class="season-draw"><div id="seasonDrawGreen" class="season-draw-card green"><b>POSITIVO</b><strong>Jogada bem-sucedida</strong></div><div id="seasonDrawRed" class="season-draw-card red"><b>NEGATIVO</b><strong>Jogada malsucedida</strong></div></div><p class="modal-note">${esc(o.label)} · resultado do sorteio.</p>`;
  let active='green';
  const interval=setInterval(()=>{active=active==='green'?'red':'green';$('seasonDrawGreen')?.classList.toggle('active',active==='green');$('seasonDrawRed')?.classList.toggle('active',active==='red')},110);
  setTimeout(()=>{
@@ -913,7 +953,7 @@ function closeEventResult(){
  const resume=!!game.resumeSimulationAfterResult;
  game.resumeSimulationAfterResult=false;
  saveCareer();render();
- if(game.offFieldEventPending){game.decisionPending=true;const ev=game.offFieldEventPending;const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Chance base de sucesso: ${o.base}% · impacto possível de -5 a +5 OVR</small></button>`).join('');openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' Escolha como agir.',options);return}
+ if(game.offFieldEventPending){game.decisionPending=true;const ev=game.offFieldEventPending;const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Escolha uma abordagem · impacto possível no overall</small></button>`).join('');openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' Escolha como agir.',options);return}
  if(resume&&game.autoSimulating&&!game.seasonFinished)continueSeasonSimulation();
 }
 function finalizeMatch(m,eventResult){
@@ -940,7 +980,52 @@ function closeGameModal(){
  if(game?.decisionPending||game?.transferWindowOpen)return;
  $('gameModal').style.display='none';document.body.style.overflow='';
 }
+const CAREER_STORE_ITEMS=[{"id":"academia_particular","name":"Montar academia particular","desc":"Equipamentos de musculação e acompanhamento de força","price":180000,"effect":{"overall":3}},{"id":"centro_recuperacao","name":"Centro de recuperação muscular","desc":"Crioterapia, fisioterapia e recuperação avançada","price":220000,"effect":{"attr":"Resistência","value":5}},{"id":"tecnologia_chuteira","name":"Chuteiras tecnológicas","desc":"Equipamento personalizado para explosão e velocidade","price":95000,"effect":{"attr":"Velocidade","value":4}},{"id":"nutricao_elite","name":"Plano nutricional de elite","desc":"Nutricionista e alimentação esportiva por uma temporada","price":80000,"effect":{"attr":"Resistência","value":3}},{"id":"analise_video","name":"Laboratório de análise de desempenho","desc":"Análise individual de movimentos e decisões","price":125000,"effect":{"attr":"Visão de jogo","value":4}},{"id":"treinador_finalizacao","name":"Treinador particular de finalização","desc":"Sessões extras de finalização","price":110000,"effect":{"attr":"Finalização","value":4}},{"id":"treinador_drible","name":"Especialista em dribles","desc":"Treinamento técnico individual","price":110000,"effect":{"attr":"Drible","value":4}},{"id":"treinador_passe","name":"Mentoria de passe e construção","desc":"Aprimoramento de passe e visão","price":105000,"effect":{"attr":"Passe","value":4}},{"id":"treino_forca","name":"Centro de preparação física","desc":"Programa de força e potência","price":150000,"effect":{"attr":"Força","value":5}},{"id":"biomecanica","name":"Avaliação biomecânica completa","desc":"Correção de movimentos e eficiência corporal","price":90000,"effect":{"attr":"Velocidade","value":3}},{"id":"psicologo","name":"Psicólogo esportivo particular","desc":"Trabalho de concentração e controle emocional","price":85000,"effect":{"attr":"Posicionamento","value":3}},{"id":"curso_lideranca","name":"Curso de liderança esportiva","desc":"Desenvolvimento de liderança e leitura de jogo","price":70000,"effect":{"attr":"Visão de jogo","value":3}},{"id":"idioma","name":"Curso intensivo de idiomas","desc":"Comunicação e adaptação em clubes estrangeiros","price":65000,"effect":{"attr":"Passe","value":2}},{"id":"caridade","name":"Doação a instituição de caridade","desc":"Ação social com impacto positivo na confiança","price":50000,"effect":{"overall":1}},{"id":"projeto_social","name":"Criar projeto social esportivo","desc":"Incentivo ao esporte em comunidades","price":95000,"effect":{"overall":1}},{"id":"escolinha","name":"Fundar escolinha de futebol","desc":"Projeto de formação de jovens atletas","price":160000,"effect":{"attr":"Visão de jogo","value":3}},{"id":"quadra","name":"Reformar campo comunitário","desc":"Apoio à infraestrutura esportiva local","price":120000,"effect":{"overall":1}},{"id":"fundacao","name":"Apoiar fundação de inclusão","desc":"Ação social de longo prazo","price":75000,"effect":{"attr":"Mentalidade","value":4}},{"id":"fisioterapia","name":"Pacote de fisioterapia preventiva","desc":"Prevenção e cuidado muscular","price":90000,"effect":{"attr":"Resistência","value":4}},{"id":"pilates","name":"Estúdio de mobilidade e pilates","desc":"Mobilidade, equilíbrio e prevenção","price":70000,"effect":{"attr":"Controle de bola","value":3}},{"id":"velocidade","name":"Treinamento de velocidade","desc":"Programa de aceleração e arranque","price":130000,"effect":{"attr":"Velocidade","value":5}},{"id":"impulsao","name":"Treinamento de impulsão","desc":"Potência e impulsão para disputas aéreas","price":105000,"effect":{"attr":"Força","value":4}},{"id":"visao","name":"Treinador de leitura tática","desc":"Leitura de espaços e antecipação","price":115000,"effect":{"attr":"Posicionamento","value":4}},{"id":"marcacao","name":"Especialista defensivo","desc":"Técnicas de marcação e desarme","price":100000,"effect":{"attr":"Marcação","value":4}},{"id":"dominio","name":"Treino avançado de domínio","desc":"Primeiro toque e controle orientado","price":100000,"effect":{"attr":"Controle de bola","value":4}},{"id":"bola_parada","name":"Especialista em bola parada","desc":"Cobranças e jogadas ensaiadas","price":90000,"effect":{"attr":"Finalização","value":2}},{"id":"equipamento","name":"Kit esportivo profissional","desc":"Materiais de treino personalizados","price":60000,"effect":{"attr":"Controle de bola","value":2}},{"id":"sono","name":"Programa de sono e recuperação","desc":"Consultoria de sono para atletas","price":55000,"effect":{"attr":"Resistência","value":2}},{"id":"coach","name":"Mentor de carreira","desc":"Planejamento de carreira e decisões","price":125000,"effect":{"overall":1}},{"id":"laboratorio","name":"Laboratório de performance","desc":"Monitoramento de carga e evolução","price":175000,"effect":{"overall":2}},{"id":"academia_rede","name":"Acesso a centros de treinamento premium","desc":"Treinos em centros de alto rendimento","price":145000,"effect":{"attr":"Força","value":4}},{"id":"nutricao_cozinha","name":"Cozinha esportiva em casa","desc":"Estrutura alimentar personalizada","price":100000,"effect":{"attr":"Resistência","value":3}},{"id":"protecao","name":"Equipamentos de proteção personalizados","desc":"Prevenção de impactos e lesões","price":80000,"effect":{"attr":"Força","value":2}},{"id":"treino_pe","name":"Treino do pé não dominante","desc":"Aprimoramento técnico bilateral","price":90000,"effect":{"attr":"Passe","value":3}},{"id":"curso_tatica","name":"Curso de análise tática","desc":"Estudo avançado do jogo","price":85000,"effect":{"attr":"Posicionamento","value":3}},{"id":"consultoria","name":"Consultoria de imagem profissional","desc":"Gestão de carreira e postura pública","price":115000,"effect":{"attr":"Mentalidade","value":3}},{"id":"familia","name":"Experiência de descanso com a família","desc":"Recuperação mental e equilíbrio pessoal","price":75000,"effect":{"attr":"Mentalidade","value":3}},{"id":"fundacao_bolsas","name":"Bolsas para jovens atletas","desc":"Financiar oportunidades para jovens talentos","price":140000,"effect":{"overall":2}},{"id":"centro_tecnico","name":"Centro técnico particular","desc":"Treino individual com estrutura completa","price":200000,"effect":{"overall":2}},{"id":"academia_funcional","name":"Equipamentos funcionais em casa","desc":"Treino funcional contínuo","price":90000,"effect":{"attr":"Força","value":3}}];
 const SEASON_CHOICES=[{'name': 'Treino com personal trainer', 'kind': 'good', 'cost': 0}, {'name': 'Treino técnico extra', 'kind': 'good', 'cost': 0}, {'name': 'Treino de finalização', 'kind': 'good', 'cost': 0}, {'name': 'Treino de passe e visão', 'kind': 'good', 'cost': 0}, {'name': 'Treino de drible', 'kind': 'good', 'cost': 0}, {'name': 'Treino de velocidade', 'kind': 'good', 'cost': 0}, {'name': 'Treino de força', 'kind': 'good', 'cost': 0}, {'name': 'Treino de resistência', 'kind': 'good', 'cost': 0}, {'name': 'Treino funcional', 'kind': 'good', 'cost': 0}, {'name': 'Treino específico da posição', 'kind': 'good', 'cost': 0}, {'name': 'Contratar preparador físico', 'kind': 'good', 'cost': 1}, {'name': 'Contratar nutricionista', 'kind': 'good', 'cost': 1}, {'name': 'Acompanhamento fisiológico', 'kind': 'good', 'cost': 1}, {'name': 'Análise individual de desempenho', 'kind': 'good', 'cost': 1}, {'name': 'Treino com ex-jogador profissional', 'kind': 'good', 'cost': 1}, {'name': 'Aula de domínio de bola', 'kind': 'good', 'cost': 1}, {'name': 'Treino de tomada de decisão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de bola parada', 'kind': 'good', 'cost': 1}, {'name': 'Treino de impulsão', 'kind': 'good', 'cost': 1}, {'name': 'Treino de coordenação', 'kind': 'good', 'cost': 1}, {'name': 'Rotina de sono disciplinada', 'kind': 'good', 'cost': 0}, {'name': 'Alimentação esportiva equilibrada', 'kind': 'good', 'cost': 0}, {'name': 'Meditação e concentração', 'kind': 'good', 'cost': 0}, {'name': 'Estudo tático de adversários', 'kind': 'good', 'cost': 0}, {'name': 'Treino de pé não dominante', 'kind': 'good', 'cost': 0}, {'name': 'Treino de posicionamento', 'kind': 'good', 'cost': 0}, {'name': 'Treino de recomposição defensiva', 'kind': 'good', 'cost': 0}, {'name': 'Treino de movimentação ofensiva', 'kind': 'good', 'cost': 0}, {'name': 'Recuperação muscular orientada', 'kind': 'good', 'cost': 1}, {'name': 'Prevenção de lesões', 'kind': 'good', 'cost': 1}, {'name': 'Festa antes de jogo importante', 'kind': 'bad', 'cost': 0}, {'name': 'Noitada frequente', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de bebidas', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar ao treino', 'kind': 'bad', 'cost': 0}, {'name': 'Chegar atrasado repetidamente', 'kind': 'bad', 'cost': 0}, {'name': 'Discussão pública com treinador', 'kind': 'bad', 'cost': 0}, {'name': 'Desentendimento com companheiros', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de redes sociais', 'kind': 'bad', 'cost': 0}, {'name': 'Dormir pouco durante a semana', 'kind': 'bad', 'cost': 0}, {'name': 'Alimentação desregulada', 'kind': 'bad', 'cost': 0}, {'name': 'Treinar sem descanso', 'kind': 'bad', 'cost': 0}, {'name': 'Ignorar orientação médica', 'kind': 'bad', 'cost': 0}, {'name': 'Abandonar preparação física', 'kind': 'bad', 'cost': 0}, {'name': 'Excesso de confiança', 'kind': 'bad', 'cost': 0}, {'name': 'Descuido com recuperação', 'kind': 'bad', 'cost': 0}, {'name': 'Gastos impulsivos', 'kind': 'bad', 'cost': 0}, {'name': 'Polêmica na imprensa', 'kind': 'bad', 'cost': 0}, {'name': 'Reclamar publicamente da reserva', 'kind': 'bad', 'cost': 0}, {'name': 'Faltar a compromisso do clube', 'kind': 'bad', 'cost': 0}, {'name': 'Desrespeitar regras internas', 'kind': 'bad', 'cost': 0}, {'name': 'Mudar de empresário', 'kind': 'mixed', 'cost': 1}, {'name': 'Fazer curso de liderança', 'kind': 'good', 'cost': 1}, {'name': 'Participar de ação comunitária', 'kind': 'mixed', 'cost': 0}, {'name': 'Aprender novo idioma', 'kind': 'good', 'cost': 1}, {'name': 'Trabalhar com psicólogo esportivo', 'kind': 'good', 'cost': 1}, {'name': 'Fazer avaliação biomecânica', 'kind': 'good', 'cost': 1}, {'name': 'Aumentar carga de academia', 'kind': 'mixed', 'cost': 0}, {'name': 'Reduzir vida social na temporada', 'kind': 'good', 'cost': 0}, {'name': 'Pedir orientação a um veterano', 'kind': 'good', 'cost': 0}, {'name': 'Mudar rotina de treinos', 'kind': 'mixed', 'cost': 0}];
+
+function openCareerStore(){
+ if(!game||game.seasonFinished||game.storeDoneThisSeason)return;
+ if(!Array.isArray(game.purchasedStoreItems))game.purchasedStoreItems=[];
+ const available=CAREER_STORE_ITEMS.filter(x=>!game.purchasedStoreItems.includes(x.id));
+ if(!available.length){game.storeDoneThisSeason=true;game.decisionPending=false;saveCareer();render();return;}
+ let picks=(game.storeOptions||[]).map(id=>available.find(x=>x.id===id)).filter(Boolean);
+ while(picks.length<2&&picks.length<available.length){
+  const item=available[rand(0,available.length-1)];
+  if(!picks.some(x=>x.id===item.id))picks.push(item);
+ }
+ game.storeOptions=picks.map(x=>x.id);
+ game.decisionPending=true;
+ const html=`<div class="modal-choice-grid">${picks.map((x,i)=>`<div class="modal-choice"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small><span class="effect">Custo: ${formatCash(x.price)} · ${x.effect.overall?`+${x.effect.overall} OVR`:`+${x.effect.value} ${esc(x.effect.attr)}`}</span><button onclick="buyCareerStoreItem(${i})" ${((game.player.money||0)<x.price)?'disabled':''}>Comprar</button></div>`).join('')}</div><div class="modal-note">Saldo disponível: <b>${formatCash(game.player.money||0)}</b>. Você pode comprar apenas um item nesta temporada. Itens adquiridos não voltam a aparecer durante esta carreira.</div><button class="secondary" onclick="skipCareerStore()">Não comprar nesta temporada</button>`;
+ openGameModal('INVESTIMENTOS NA CARREIRA','Como você vai investir seu dinheiro?',`Temporada ${game.season} · escolha uma das duas oportunidades disponíveis.`,html);
+}
+function buyCareerStoreItem(index){
+ if(!game||game.storeDoneThisSeason)return;
+ const id=game.storeOptions?.[index],item=CAREER_STORE_ITEMS.find(x=>x.id===id);
+ if(!item||game.purchasedStoreItems?.includes(id))return;
+ if((game.player.money||0)<item.price){alert('Saldo insuficiente para esta compra.');return;}
+ game.player.money-=item.price;
+ game.purchasedStoreItems=game.purchasedStoreItems||[];
+ game.purchasedStoreItems.push(id);
+ if(item.effect.overall)applyOverallDelta(item.effect.overall);
+ else if(item.effect.attr){
+  if(item.effect.attr==='Mentalidade')game.player.mentality=Math.min(100,(game.player.mentality||50)+item.effect.value);
+  else game.attrs[item.effect.attr]=Math.min(99,(game.attrs[item.effect.attr]||50)+item.effect.value);
+  game.player.ovr=Math.max(overallFloor(game.player.age),Math.min(99,calculateOverall(game.attrs,game.player.pos)));
+ }
+ game.storePurchaseHistory=game.storePurchaseHistory||[];
+ game.storePurchaseHistory.push({season:game.season,id:item.id,name:item.name,price:item.price,effect:item.effect});
+ game.storeDoneThisSeason=true;game.decisionPending=false;
+ game.seasonNotice=`Investimento realizado: ${item.name}. ${item.effect.overall?`Overall +${item.effect.overall}.`:`${item.effect.attr} +${item.effect.value}.`}`;
+ $('gameModal').style.display='none';document.body.style.overflow='';
+ saveCareer();render();
+}
+function skipCareerStore(){
+ if(!game)return;
+ game.storeDoneThisSeason=true;game.decisionPending=false;
+ $('gameModal').style.display='none';document.body.style.overflow='';
+ saveCareer();render();
+}
+
 function choiceArea(item){
  const n=(item?.name||'').toLowerCase();
  if(/fam|filho|casa|companheir|tempo de qualidade/.test(n))return 'Família';
@@ -959,7 +1044,7 @@ function openSeasonChoiceModal(){
  const second=secondPool.length?secondPool[rand(0,secondPool.length-1)]:pool.filter(x=>x.name!==first.name)[rand(0,Math.max(0,pool.filter(x=>x.name!==first.name).length-1))];
  const selected=[first,second].filter(Boolean);
  game.availableSeasonChoices=selected.map(x=>x.name);
- const html='<div class="modal-choice-grid">'+selected.map((item,i)=>`<button class="modal-choice" onclick="applySeasonChoice(${i})"><b>${item.name}</b><small>${choiceArea(item)} · decisão que pode influenciar sua temporada.</small><span class="effect">50% resultado positivo · 50% resultado negativo</span></button>`).join('')+'</div><div class="modal-note">Escolha uma das duas decisões. O sorteio será totalmente aleatório: verde para evolução ou vermelho para queda. As decisões de evolução acontecem somente no início da temporada.</div>';
+ const html='<div class="modal-choice-grid">'+selected.map((item,i)=>`<button class="modal-choice" onclick="applySeasonChoice(${i})"><b>${item.name}</b><small>${choiceArea(item)} · decisão que pode influenciar sua temporada.</small><span class="effect">Resultado positivo ou negativo</span></button>`).join('')+'</div><div class="modal-note">Escolha uma das duas decisões. O sorteio será totalmente aleatório: verde para evolução ou vermelho para queda. As decisões de evolução acontecem somente no início da temporada.</div>';
  openGameModal('PLANEJAMENTO DA TEMPORADA','Qual decisão vai orientar sua temporada?',`Idade: ${game.player.age} anos · Clube: ${game.club} · Overall: ${game.player.ovr}.`,html);
 }
 function weightedOutcome(odds){
@@ -989,14 +1074,14 @@ function applySeasonChoice(index){
   game.lifeChoices=game.lifeChoices||[];game.lifeChoices.push({season:game.season,age:p.age,choice:item.name,area,title,overall:p.ovr,delta:applied,probability:50});
   game.seasonNotice=title;game.decisionPending=true;game.seasonChoiceDone=true;game.seasonChoiceRolling=false;
   const color=success?'#36c878':'#ff5b5b';
-  const html=`<div class="modal-contract"><h3 style="color:${color}">${success?'RESULTADO POSITIVO':'RESULTADO NEGATIVO'}</h3><p>${esc(item.name)} · ${area}</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><p>Probabilidade: 50% / 50%</p><button class="primary" onclick="closeChoiceResult()">Continuar temporada</button></div>`;
+  const html=`<div class="modal-contract"><h3 style="color:${color}">${success?'RESULTADO POSITIVO':'RESULTADO NEGATIVO'}</h3><p>${esc(item.name)} · ${area}</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><button class="primary" onclick="closeChoiceResult()">Continuar temporada</button></div>`;
   openGameModal('SORTEIO DA TEMPORADA',success?'A decisão trouxe evolução':'A decisão teve consequência negativa',`Resultado do sorteio: ${success?'verde':'vermelho'}.`,html);
   saveCareer();render();
  },2100);
 }
 function closeChoiceResult(){
  $('gameModal').style.display='none';document.body.style.overflow='';
- game.decisionPending=false;saveCareer();render();
+ game.decisionPending=false;saveCareer();render();openCareerStore();
 }
 function continueSeasonToMarket(){
  if(!game||!game.seasonFinished||!game.seasonReviewPending)return;
@@ -1284,7 +1369,7 @@ function maybeTriggerOffFieldEvent(){
   const options=`<div class="training-draw-options"><div id="trainingPositive" class="training-draw-card positive"><b>POSITIVO</b><strong>+3 a +5 OVR</strong><small>Treino bem-sucedido</small></div><div id="trainingNegative" class="training-draw-card negative"><b>NEGATIVO</b><strong>-1 a -3 OVR</strong><small>Treino abaixo do esperado</small></div></div><button class="primary training-draw-button" onclick="startTrainingDraw()">🎲 Sortear resultado</button>`;
   openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' O resultado será definido por sorteio: positivo ou negativo.',options);
  }else{
-  const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Chance base de sucesso: ${o.base}% · impacto possível de -5 a +5 OVR</small></button>`).join('');
+  const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Escolha uma abordagem · impacto possível no overall</small></button>`).join('');
   openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' Escolha como agir. Esta situação aparece no mesmo ponto da temporada, jogando partida a partida ou simulando tudo.',options);
  }
  saveCareer();
@@ -1342,7 +1427,7 @@ function resolveOffFieldEvent(index){
  game.offFieldChoices=game.offFieldChoices||[];game.offFieldChoices.push(record);
  game.offFieldEventPending=null;game.decisionPending=false;
  game.seasonNotice=`${ev.title}: ${option.label} · ${success?'sucesso':'falha'} (${applied>0?'+':''}${applied} OVR).`;
- const result=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'SUCESSO':'NÃO DEU CERTO'}</h3><p>${esc(ev.title)} · ${esc(option.label)}</p><p>Chance de sucesso: ${probability}%</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><button class="primary" onclick="closeOffFieldResult()">Continuar temporada</button></div>`;
+ const result=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'SUCESSO':'NÃO DEU CERTO'}</h3><p>${esc(ev.title)} · ${esc(option.label)}</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><button class="primary" onclick="closeOffFieldResult()">Continuar temporada</button></div>`;
  game.decisionPending=true;game.offFieldResultPending=true;
  openGameModal('RESULTADO DA DECISÃO',success?'Boa escolha!':'A decisão teve consequência negativa',`Resultado da situação de ${ev.area.toLowerCase()}.`,result);
  saveCareer();render();
@@ -1680,7 +1765,7 @@ function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)re
  if(game.transferWindowOpen===undefined)game.transferWindowOpen=false;
  if(game.nationalCallup===undefined)game.nationalCallup=false;
  delete game.player.state;if(game.player.energy===undefined)game.player.energy=75;if(game.player.mentality===undefined)game.player.mentality=55;
- if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen&&!game.seasonReviewPending)openTransferModal();else if(!game.seasonFinished&&!game.seasonChoiceDone)openSeasonChoiceModal()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
+ if(!Array.isArray(game.purchasedStoreItems))game.purchasedStoreItems=[];if(!Array.isArray(game.storePurchaseHistory))game.storePurchaseHistory=[];if(game.storeDoneThisSeason===undefined)game.storeDoneThisSeason=false;if(!Array.isArray(game.storeOptions))game.storeOptions=[];if(game.player.discipline===undefined)game.player.discipline=60;if(game.player.morale===undefined)game.player.morale=65;if(game.player.money===undefined)game.player.money=0;if(game.batchRemaining===undefined)game.batchRemaining=0;if(game.coachTrust===undefined)game.coachTrust=50;if(game.decisionPending===undefined)game.decisionPending=false;if(!game.seasonPlan){game.seasonPlan=buildSeasonPlan()}if(game.retired){retire();return}render();show('career');if(game.seasonFinished&&game.transferWindowOpen&&!game.seasonReviewPending)openTransferModal();else if(!game.seasonFinished&&!game.seasonChoiceDone)openSeasonChoiceModal();else if(!game.seasonFinished&&!game.storeDoneThisSeason)openCareerStore()}catch(e){alert('Não foi possível recuperar o salvamento.');}}
 function newCareer(){
  const confirmHtml=`<div class="modal-note">Todo o progresso salvo desta carreira será apagado permanentemente. Esta ação não pode ser desfeita.</div><div class="actions"><button class="danger" onclick="confirmDeleteCareer()">Apagar carreira</button><button class="secondary" onclick="closeGameModal()">Cancelar</button></div>`;
  openGameModal('NOVA JORNADA','Começar outra carreira?', 'Confirme se deseja apagar sua carreira atual.', confirmHtml);

@@ -15,29 +15,58 @@ Versão 1.37: eventos da área Treino agora oferecem duas possibilidades visuais
 Versão 1.38: decisões de evolução concentradas no início da temporada, com duas escolhas de vida (treino, família, empresário, finanças e vida fora dos campos), cada uma resolvida por sorteio 50/50. Resultado positivo concede +1 a +3 OVR; negativo reduz de 1 a 3 OVR. Durante a temporada, eventos fora de campo deixam de disparar decisões de overall. Lances de jogo passam a oferecer apenas duas alternativas e sorteio visual 50/50 verde/vermelho; o resultado afeta nota, desempenho, moral e confiança, não o overall diretamente. Limite de lances interativos ampliado de 5 para 8 por temporada.
 
 
-## Atualizações da v1.42
+## Atualizações da v1.44
 - Limite de até 4 lances interativos por temporada.
 - Banco ampliado de 20 para 50 tipos de lances.
 - Um lance não pode se repetir em temporadas consecutivas; também não se repete dentro da mesma temporada.
 - Mantido o sorteio 50/50 entre resultado positivo e negativo.
 
 
-## Atualizações da v1.42
+## Atualizações da v1.44
 - O resultado do sorteio dos lances fica pausado na tela até o jogador clicar em “Continuar para o próximo lance”.
 - Corrigido o avanço automático da simulação antes da leitura do resultado; a simulação só retoma após a confirmação do jogador.
 
 
-## Atualizações da v1.42
+## Atualizações da v1.44
 - Probabilidade positiva por categoria de overall: Bronze 50%, Prata 60%, Ouro 70%, Especial 80%.
 - A partir dos 33 anos, todas as categorias usam 40% de chance positiva e 60% negativa até a aposentadoria.
 - A probabilidade é calculada internamente e não é exibida na interface.
 - A mesma regra se aplica às decisões de evolução no início da temporada e aos lances durante as partidas.
 
 
-## Atualizações da v1.42
+## Atualizações da v1.44
 - Evolução no início da temporada passou a usar regras por idade:
   - 16–22 anos: 60% positivo (+3 OVR); 40% negativo (0 ou -1 OVR).
   - 23–32 anos: 50% positivo (+2 OVR); 50% negativo (-1 ou -2 OVR).
   - 33 anos até a aposentadoria: 40% positivo (+1 OVR); 60% negativo (-3 OVR).
 - Lances durante as partidas mantêm as probabilidades anteriores por categoria de overall até 32 anos (Bronze 50%, Prata 60%, Ouro 70%, Especial 80%) e 40% positivo para todas as categorias a partir dos 33 anos.
 - Probabilidades permanecem ocultas na interface.
+
+
+## Atualizações da v1.44
+- Removidas da interface as porcentagens de probabilidade que ainda apareciam nas escolhas de temporada e na animação dos lances.
+- Ocultadas também as porcentagens de eventos legados de decisões fora de campo, caso apareçam em saves antigos.
+- As probabilidades continuam sendo usadas internamente no cálculo.
+
+
+## Atualizações da v1.44
+- Calendário brasileiro inicia pelo Campeonato Estadual; o Brasileirão começa depois, e Copa do Brasil/competições continentais são distribuídas em janelas que se sobrepõem por data.
+- Jogos brasileiros recebem datas próprias no calendário e são ordenados cronologicamente, sem embaralhamento aleatório.
+- Libertadores passa a ser limitada a no máximo oito clubes brasileiros, escolhidos entre os clubes da Série A por prestígio/força cadastrados.
+- Adversários brasileiros da Libertadores também são filtrados para esse grupo; clubes de divisões inferiores, como ASA quando cadastrado na Série D, não entram na competição.
+- Para países estrangeiros, os adversários continentais são filtrados para clubes de primeira divisão conforme a liga cadastrada.
+- Não foi criada Copa Estadual.
+
+\n## Atualizações da v1.45 — Loja e investimentos de carreira
+- Adicionada loja de investimentos no início de cada temporada, após a decisão de planejamento.
+- São apresentadas duas oportunidades aleatórias por temporada; o jogador pode comprar no máximo uma ou optar por não comprar.
+- Cada compra desconta imediatamente o valor do saldo fictício, impede saldo negativo e concede o benefício indicado.
+- Catálogo com 40 investimentos: academia e equipamentos, preparação física, treinadores especializados, tecnologia esportiva, cursos, recuperação, projetos sociais e doações.
+- Os benefícios incluem aumentos permanentes de atributos e bônus diretos de overall.
+- Um item comprado é bloqueado para o restante da carreira; itens não comprados podem voltar em temporadas futuras.
+- O histórico de compras registra temporada, item, preço e benefício.
+- Compatibilidade com saves anteriores: os campos novos são inicializados sem apagar o dinheiro ou o progresso já salvo.
+- O saldo continua recebendo salário anual, bônus por jogos/gols e luvas conforme as regras anteriores.
+\n## Validação
+- JavaScript validado com `node --check`.
+- A interface ainda precisa de conferência visual e de fluxo no navegador.
