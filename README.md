@@ -13,3 +13,15 @@
 Versão 1.36: imagem compartilhável da carreira agora destaca o maior overall registrado (incluindo o pico salvo no jogador e os overalls do histórico) e lista os prêmios individuais conquistados, separados dos títulos coletivos. A imagem foi ampliada para acomodar essas informações.\n
 Versão 1.37: eventos da área Treino agora oferecem duas possibilidades visuais (Positivo e Negativo) e um sorteio animado que alterna o destaque entre elas. Resultado positivo concede +3 a +5 OVR; negativo reduz de 1 a 3 OVR. A probabilidade é de 50% para cada resultado.\n
 Versão 1.38: decisões de evolução concentradas no início da temporada, com duas escolhas de vida (treino, família, empresário, finanças e vida fora dos campos), cada uma resolvida por sorteio 50/50. Resultado positivo concede +1 a +3 OVR; negativo reduz de 1 a 3 OVR. Durante a temporada, eventos fora de campo deixam de disparar decisões de overall. Lances de jogo passam a oferecer apenas duas alternativas e sorteio visual 50/50 verde/vermelho; o resultado afeta nota, desempenho, moral e confiança, não o overall diretamente. Limite de lances interativos ampliado de 5 para 8 por temporada.
+
+
+## Atualizações da v1.40
+- Limite de até 4 lances interativos por temporada.
+- Banco ampliado de 20 para 50 tipos de lances.
+- Um lance não pode se repetir em temporadas consecutivas; também não se repete dentro da mesma temporada.
+- Mantido o sorteio 50/50 entre resultado positivo e negativo.
+
+
+## Atualizações da v1.40
+- O resultado do sorteio dos lances fica pausado na tela até o jogador clicar em “Continuar para o próximo lance”.
+- Corrigido o avanço automático da simulação antes da leitura do resultado; a simulação só retoma após a confirmação do jogador.
