@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Craque — Simulador de Carreira</title>
+<title>Meu Craque v1.12 — Simulador de Carreira</title>
 <style>
 :root{--bg:#090b10;--panel:#141821;--panel2:#1b2230;--line:#293243;--muted:#8e9aad;--text:#f4f7fb;--green:#18b77a;--gold:#f0b84b;--red:#f05a68;--blue:#5598ed}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d2a37 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
@@ -152,7 +152,7 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
   </div>
   <div class="card span7 timeline-card"><div class="kpi"><h2>Trajetória profissional</h2><span class="pill">LINHA DO TEMPO</span></div><div class="timeline-head"><span>IDADE</span><span>CLUBE</span><span>OVR</span><span>JOGOS</span><span>GOLS</span><span>AST</span></div><div id="careerTimeline"></div></div>
   <div class="card span8"><div class="kpi"><h2>Central da carreira</h2><span class="pill green" id="statusPill">EM ATIVIDADE</span></div><div class="tabs"><button class="tab active" data-tab="season" onclick="tab('season')">Temporada</button><button class="tab" data-tab="attributes" onclick="tab('attributes')">Atributos</button><button class="tab" data-tab="history" onclick="tab('history')">Histórico</button><button class="tab" data-tab="market" onclick="tab('market')">Mercado</button></div>
-   <div id="tab-season"><div class="notice" id="seasonNotice">Sua temporada está prestes a começar.</div><div id="decisionBox" class="decision-box" style="display:none"></div><div class="stats"><div class="stat"><b id="seasonApps">0</b><span>Jogos</span></div><div class="stat"><b id="seasonGoals">0</b><span>Gols</span></div><div class="stat"><b id="seasonAssists">0</b><span>Assistências</span></div><div class="stat"><b id="seasonRating">—</b><span>Nota média</span></div></div><div style="display:flex;justify-content:space-between;margin:18px 0 7px"><b class="small">Progresso da temporada</b><span class="small muted" id="progressText">0 / 38 partidas</span></div><div class="progress"><i id="seasonProgress" style="width:0%"></i></div><div class="actions"><button id="simulateBtn" onclick="simulateSeason()">▶ Simular temporada completa</button><button class="secondary" id="playBtn" onclick="playMatch()">Jogar próxima partida</button><button class="secondary" id="endBtn" onclick="finishSeason()">Encerrar temporada</button></div><div style="margin-top:18px"><h3>Competições da temporada</h3><div id="competitionList"></div></div><div style="margin-top:18px"><h3>Últimas partidas</h3><div id="matchList"><p class="muted small">Nenhuma partida disputada ainda.</p></div></div><div style="margin-top:18px"><h3>Conquistas e prêmios da temporada</h3><div id="seasonHonors" class="honors-panel"><p class="muted small">As conquistas serão exibidas ao final da temporada.</p></div></div></div>
+   <div id="tab-season"><div class="notice" id="seasonNotice">Sua temporada está prestes a começar.</div><div id="decisionBox" class="decision-box" style="display:none"></div><div class="stats"><div class="stat"><b id="seasonApps">0</b><span>Jogos</span></div><div class="stat"><b id="seasonGoals">0</b><span>Gols</span></div><div class="stat"><b id="seasonAssists">0</b><span>Assistências</span></div><div class="stat"><b id="seasonRating">—</b><span>Nota média</span></div></div><div style="display:flex;justify-content:space-between;margin:18px 0 7px"><b class="small">Progresso da temporada</b><span class="small muted" id="progressText">0 / jogos do calendário</span></div><div class="progress"><i id="seasonProgress" style="width:0%"></i></div><div class="actions"><button id="simulateBtn" onclick="simulateSeason()">▶ Simular temporada completa</button><button class="secondary" id="playBtn" onclick="playMatch()">Jogar próxima partida</button><button class="secondary" id="endBtn" onclick="finishSeason()">Encerrar temporada</button></div><div style="margin-top:18px"><h3>Competições da temporada</h3><div id="competitionList"></div></div><div style="margin-top:18px"><h3>Últimas partidas</h3><div id="matchList"><p class="muted small">Nenhuma partida disputada ainda.</p></div></div><div style="margin-top:18px"><h3>Conquistas e prêmios da temporada</h3><div id="seasonHonors" class="honors-panel"><p class="muted small">As conquistas serão exibidas ao final da temporada.</p></div></div></div>
    <div id="tab-attributes" style="display:none"><p class="muted small">Dez atributos compõem seu overall. O peso de cada um muda conforme sua posição. Especialidades escolhidas na peneira recebem destaque.</p><div id="attributeList"></div><div id="specialtySummary" class="notice"></div></div>
    <div id="tab-history" style="display:none"><h3>Trajetória profissional</h3><div id="historyList"></div></div>
    <div id="tab-market" style="display:none"><div class="notice warn">As negociações só podem ser concluídas na janela de transferências, aberta após o encerramento da temporada. Seu contrato continua válido até o prazo previsto.</div><div id="marketInfo"></div><div id="careerChoices" class="actions"></div></div>
@@ -237,6 +237,35 @@ CLUBS.push(
 );
 
 
+const INTERNATIONAL_EXPANSION=[
+ ['Al-Hilal','🔵','Roshn Saudi League','Arábia Saudita',5,94,73],
+ ['Al-Nassr','🟡','Roshn Saudi League','Arábia Saudita',5,92,72],
+ ['Al-Ittihad','⚫🟡','Roshn Saudi League','Arábia Saudita',5,88,69],
+ ['Al-Ahli','🟢','Roshn Saudi League','Arábia Saudita',5,87,68],
+ ['Colo-Colo','⚪⚫','Liga de Primera','Chile',4,82,63],
+ ['Universidad de Chile','🔵','Liga de Primera','Chile',4,80,62],
+ ['Universidad Católica','⚪🔵','Liga de Primera','Chile',4,78,61],
+ ['Alianza Lima','🔵⚪','Liga1','Peru',4,78,60],
+ ['Universitario','🟡🔴','Liga1','Peru',4,79,61],
+ ['Atlético Nacional','🟢⚪','Liga BetPlay DIMAYOR','Colômbia',4,82,63],
+ ['Millonarios','🔵⚪','Liga BetPlay DIMAYOR','Colômbia',4,80,62],
+ ['Inter Miami','🩷','Major League Soccer','Estados Unidos',5,88,68],
+ ['LAFC','⚫🟡','Major League Soccer','Estados Unidos',4,84,65],
+ ['Seattle Sounders','🟢🔵','Major League Soccer','Estados Unidos',4,82,64],
+ ['Bolívar','🔵','División Profesional','Bolívia',4,78,60],
+ ['The Strongest','🟡⚫','División Profesional','Bolívia',4,76,59],
+ ['Olimpia','⚪⚫','Copa de Primera','Paraguai',4,82,63],
+ ['Cerro Porteño','🔴🔵','Copa de Primera','Paraguai',4,81,62],
+ ['LDU Quito','⚪🔴','LigaPro Serie A','Equador',4,83,64],
+ ['Barcelona SC','🟡⚫','LigaPro Serie A','Equador',4,82,63],
+ ['Caracas FC','🔴','Liga FUTVE','Venezuela',3,73,57],
+ ['Deportivo Táchira','🟡⚫','Liga FUTVE','Venezuela',4,76,59],
+ ['Peñarol','🟡⚫','Liga AUF Uruguaya','Uruguai',4,85,65],
+ ['Nacional','🔵⚪🔴','Liga AUF Uruguaya','Uruguai',4,84,64]
+];
+INTERNATIONAL_EXPANSION.forEach(([name,crest,league,country,level,prestige,base])=>{
+ if(!CLUBS.some(x=>x.name===name))CLUBS.push({name,crest,league,country,level,prestige,base,state:null});
+});
 const STATE_BY_CLUB={'Flamengo':'RJ','Botafogo':'RJ','Fluminense':'RJ','Bangu':'RJ','Portuguesa-RJ':'RJ','Madureira':'RJ','Palmeiras':'SP','São Paulo':'SP','Corinthians':'SP','Santos':'SP','Novorizontino':'SP','Ponte Preta':'SP','Atlético-MG':'MG','Cruzeiro':'MG','América-MG':'MG','Grêmio':'RS','Internacional':'RS','Ypiranga-RS':'RS','Athletico-PR':'PR','Coritiba':'PR','Figueirense':'SC','Goiás':'GO','Vila Nova':'GO','Ceará':'CE','Sport':'PE','Náutico':'PE','Remo':'PA','CSA':'AL','Brasiliense':'DF'};
 CLUBS.forEach(c=>{if(c.country==='Brasil')c.state=STATE_BY_CLUB[c.name]||null;});
 const EXTRA_STATE_CLUBS=[
@@ -383,8 +412,8 @@ function startCareer(i){
  if(!gameSetup?.attrs){alert('Realize a peneira antes de escolher um clube.');return}
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,state:$('state').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:Math.round(c.base*terms.salary*8),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
- club:c.name,clubIndex:CLUBS.indexOf(c),clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex:CLUBS.indexOf(c),startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,nationalStats:{apps:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:10,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ club:c.name,clubIndex:CLUBS.indexOf(c),clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex:CLUBS.indexOf(c),startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,nationalStats:{apps:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
+ rulesVersion:12,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -399,37 +428,67 @@ function brazilTier(c){
  if(c.country!=='Brasil')return null;
  return c.base>=62?'A':c.base>=58?'B':c.base>=54?'C':'D';
 }
+
+const COUNTRY_COMPETITION_CATALOG={
+ 'Portugal':{league:'Liga Portugal Betclic',games:34,cups:[['Taça de Portugal',5],['Taça da Liga (Allianz Cup)',3],['Supertaça Cândido de Oliveira',1]],continent:'UEFA'},
+ 'Arábia Saudita':{league:'Roshn Saudi League',games:34,cups:[['King’s Cup',5],['Saudi Super Cup',1]],continent:'AFC'},
+ 'Chile':{league:'Liga de Primera',games:30,cups:[['Copa Chile',6],['Supercopa de Chile',1],['Copa de la Liga',4]],continent:'CONMEBOL'},
+ 'Peru':{league:'Liga1',games:34,cups:[['Copa nacional',4]],continent:'CONMEBOL'},
+ 'Colômbia':{league:'Liga BetPlay DIMAYOR',games:40,cups:[['Copa BetPlay DIMAYOR',6],['Superliga BetPlay',1]],continent:'CONMEBOL'},
+ 'Estados Unidos':{league:'Major League Soccer',games:34,cups:[['U.S. Open Cup',5],['Leagues Cup',4],['MLS Cup Playoffs',4],['Supporters’ Shield',0]],continent:'CONCACAF'},
+ 'Bolívia':{league:'División Profesional',games:30,cups:[['Copa de la División Profesional',6]],continent:'CONMEBOL'},
+ 'Paraguai':{league:'Copa de Primera',games:22,cups:[['Copa Paraguay',5],['Supercopa Paraguay',1]],continent:'CONMEBOL'},
+ 'Equador':{league:'LigaPro Serie A',games:30,cups:[['Copa Ecuador',5]],continent:'CONMEBOL'},
+ 'Venezuela':{league:'Liga FUTVE',games:30,cups:[['Copa Venezuela',5]],continent:'CONMEBOL'},
+ 'Uruguai':{league:'Liga AUF Uruguaya',games:37,cups:[['Copa AUF Uruguay',5],['Supercopa Uruguaya',1]],continent:'CONMEBOL'}
+};
+function continentalCompetition(c){
+ const p=c.prestige||0;
+ if(c.country==='Estados Unidos')return p>=84?'CONCACAF Champions Cup':null;
+ if(c.country==='Arábia Saudita')return p>=80?'AFC Champions League Elite':p>=70?'AFC Champions League Two':null;
+ if(['Portugal','Espanha','Inglaterra','Alemanha','França','Itália','Países Baixos','Rússia'].includes(c.country))
+  return p>=91?'UEFA Champions League':p>=82?'UEFA Europa League':p>=75?'UEFA Conference League':null;
+ if(['Brasil','Argentina','Chile','Peru','Colômbia','Bolívia','Paraguai','Equador','Venezuela','Uruguai'].includes(c.country))
+  return p>=88?'Copa Libertadores':p>=76?'Copa Sudamericana':null;
+ return null;
+}
 function seasonCompetitions(c){
  const comps=[];
  if(c.country==='Brasil'){
-  const tier=brazilTier(c);
-  const leagueGames={A:38,B:38,C:27,D:17}[tier]||38;
+  const tier=brazilTier(c),leagueGames={A:38,B:38,C:27,D:17}[tier]||38;
   comps.push({name:'Brasileirão Série '+tier,games:leagueGames});
-  // Estadual: clubs de maior estrutura disputam a divisão A; clubes menores, divisão C.
   const stateTier=(['Bangu','Portuguesa-RJ','Madureira','Brasiliense','Ypiranga-RS'].includes(c.name))?'C':'A';
   comps.push({name:'Campeonato Estadual Série '+stateTier,games:stateTier==='A'?14:12});
   const cupChance={A:1,B:1,C:.65,D:.35}[tier]||0;
-  if(Math.random()<cupChance){
-   const cupGames={A:6,B:5,C:3,D:2}[tier]||2;
-   comps.push({name:'Copa do Brasil',games:cupGames});
-  }
-  if(tier==='A'&&c.prestige>=89)comps.push({name:'Libertadores',games:12});
-  else if(tier==='A'&&c.prestige>=77)comps.push({name:'Sul-Americana',games:8});
- }else{
-  const leagueGamesByName={
-   'Premier League':38,'Championship':46,'La Liga':38,'LaLiga 2':42,
-   'Bundesliga':34,'2. Bundesliga':34,'Ligue 1':34,'Ligue 2':34,
-   'Serie A':38,'Serie B':38,'Liga Portugal':34,'Liga Portugal 2':34,
-   'Eredivisie':34,'Eerste Divisie':38,'Primera División':38,'Primera Nacional':38
-  };
-  const leagueGames=leagueGamesByName[c.league]||38;
-  const isSecond=/Championship|2\\. Bundesliga|Serie B|Ligue 2|LaLiga 2|Liga Portugal 2|Eerste Divisie|Primera Nacional/i.test(c.league);
-  comps.push({name:c.league+' · '+(isSecond?'Divisão B':'Divisão A'),games:leagueGames});
-  comps.push({name:'Copa nacional',games:isSecond?3:5});
-  if(c.prestige>=90)comps.push({name:'Competição continental',games:10});
-  else if(c.prestige>=82)comps.push({name:'Competição continental',games:6});
+  if(Math.random()<cupChance)comps.push({name:'Copa do Brasil',games:{A:6,B:5,C:3,D:2}[tier]||2});
+  if(tier==='A'&&c.prestige>=89)comps.push({name:'Copa Libertadores',games:12});
+  else if(tier==='A'&&c.prestige>=77)comps.push({name:'Copa Sudamericana',games:8});
+  return comps;
  }
+ const catalog=COUNTRY_COMPETITION_CATALOG[c.country];
+ const leagueGamesByName={'Premier League':38,'Championship':46,'La Liga':38,'LaLiga 2':42,'Bundesliga':34,'2. Bundesliga':34,'Ligue 1':34,'Ligue 2':34,'Serie A':38,'Serie B':38,'Liga Portugal':34,'Liga Portugal 2':34,'Eredivisie':34,'Eerste Divisie':38,'Primera División':38,'Primera Nacional':38};
+ const leagueName=catalog?.league||c.league;
+ const leagueGames=catalog?.games||leagueGamesByName[c.league]||38;
+ const isSecond=/Championship|2\. Bundesliga|Serie B|Ligue 2|LaLiga 2|Liga Portugal 2|Eerste Divisie|Primera Nacional/i.test(c.league);
+ comps.push({name:catalog?leagueName:c.league+' · '+(isSecond?'Divisão B':'Divisão A'),games:leagueGames});
+ if(catalog){
+  catalog.cups.forEach(([name,games])=>{
+   if(!games)return;
+   const isSuper=/Supertaça|Supercopa|Super Cup/i.test(name);
+   if(isSuper){if(c.prestige>=85)comps.push({name,games});}
+   else if(Math.random()<(isSecond?.35:.82))comps.push({name,games});
+  });
+ }else comps.push({name:'Copa nacional',games:isSecond?3:5});
+ const continental=continentalCompetition(c);
+ if(continental)comps.push({name:continental,games:continental.includes('Champions')?10:8});
  return comps;
+}
+function countryConfederation(country){
+ if(['Portugal','Espanha','Inglaterra','Alemanha','França','Itália','Países Baixos','Rússia'].includes(country))return 'UEFA';
+ if(['Brasil','Argentina','Chile','Peru','Colômbia','Bolívia','Paraguai','Equador','Venezuela','Uruguai'].includes(country))return 'CONMEBOL';
+ if(country==='Estados Unidos')return 'CONCACAF';
+ if(country==='Arábia Saudita')return 'AFC';
+ return 'OTHER';
 }
 function buildSeasonPlan(){
  const c=CLUBS[game.clubIndex],comps=seasonCompetitions(c),plan=[];
@@ -445,7 +504,8 @@ function buildSeasonPlan(){
  return {competitions:comps,total:plan.length,fixtures:plan};
 }
 function newSeason(){
- game.seasonStats={apps:0,goals:0,assists:0,rating:0};
+ game.seasonStats={apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0};
+ game.seasonFixtureIndex=0;
  game.seasonMatchEventCount=0;
  game.usedMatchEvents=[];
  game.matches=[];game.seasonFinished=false;game.seasonPlan=buildSeasonPlan();game.decisionPending=true;game.seasonChoiceDone=false;game.nationalSeasonStats={apps:0,goals:0,assists:0};game.nationalCallup=false;game.seasonHonors=[];game.transferWindowOpen=false;game.decisionPending=false;game.performanceBoost=0;game.injuryRisk=1;game.effectMatches=0;
@@ -465,12 +525,12 @@ function render(){
  $('careerTrophyShelf').innerHTML=game.trophies.length?game.trophies.slice().reverse().map(t=>`<div class="trophy-chip"><span class="cup">🏆</span><div><b>${esc(t.name)}</b><small>${t.year} · ${esc(t.club)}</small></div></div>`).join(''):'<span class="trophy-empty">Ainda sem títulos conquistados. A primeira taça está à espera.</span>';
  $('seasonApps').textContent=game.seasonStats.apps;$('seasonGoals').textContent=game.seasonStats.goals;$('seasonAssists').textContent=game.seasonStats.assists;$('seasonRating').textContent=game.seasonStats.apps?(game.seasonStats.rating/game.seasonStats.apps).toFixed(1):'—';
  const seasonTotal=game.seasonPlan?.total||38;
- $('progressText').textContent=game.seasonStats.apps+' / '+seasonTotal+' partidas';$('seasonProgress').style.width=(game.seasonStats.apps/seasonTotal*100)+'%';
- $('playBtn').disabled=game.seasonFinished||game.seasonStats.apps>=seasonTotal;
- $('simulateBtn').disabled=game.seasonFinished||game.seasonStats.apps>=seasonTotal;
- $('endBtn').disabled=game.seasonFinished||game.seasonStats.apps<seasonTotal;
+ $('progressText').textContent=(game.seasonFixtureIndex||0)+' / '+seasonTotal+' jogos do calendário · '+game.seasonStats.apps+' participações';$('seasonProgress').style.width=((game.seasonFixtureIndex||0)/seasonTotal*100)+'%';
+ $('playBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal;
+ $('simulateBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal;
+ $('endBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)<seasonTotal;
  $('competitionList').innerHTML=(game.seasonPlan?.competitions||[]).map(cp=>`<div class="clubrow"><span>${cp.name}</span><b>${cp.games} jogos</b></div>`).join('');
- $('seasonNotice').textContent=game.seasonFinished?'Temporada encerrada. Avalie as propostas e avance para o próximo ano.':`Meta: ${game.objective.apps} jogos${game.objective.goals?' e '+game.objective.goals+' gols':''}. Calendário: ${seasonTotal} jogos em ${game.seasonPlan.competitions.length} competições. Mantenha boas atuações para atrair clubes.`;
+ $('seasonNotice').textContent=game.seasonFinished?'Temporada encerrada. Avalie as propostas e avance para o próximo ano.':`Meta: ${game.objective.apps} jogos${game.objective.goals?' e '+game.objective.goals+' gols':''}. Participações: ${game.seasonStats.starts||0} titular · ${game.seasonStats.subApps||0} entrou do banco · ${game.seasonStats.squad||0} ficou no banco · ${game.seasonStats.notSelected||0} não relacionado · ${game.seasonStats.minutes||0} minutos. Calendário: ${seasonTotal} jogos em ${game.seasonPlan.competitions.length} competições. Mantenha boas atuações para atrair clubes.`;
  if(game.decisionPending){
   $('decisionBox').style.display='block';
   $('decisionBox').innerHTML=`<b>Escolha de carreira · decisão ${game.lifeChoices.length+1}</b><p class="small muted">Suas escolhas afetam atributos, overall, forma, confiança, energia e risco físico.</p><div class="decision-options">
@@ -481,24 +541,71 @@ function render(){
   <button class="decision-option" onclick="applyDecision('party')"><b>🎉 Sair para festas</b><small>Aumenta o moral no curto prazo, mas pode prejudicar energia, disciplina e forma.</small></button>
   <button class="decision-option" onclick="applyDecision('recovery')"><b>🛌 Descanso e recuperação</b><small>Recupera energia e reduz o risco de lesão; evolução mais lenta.</small></button></div>`;
  }else{$('decisionBox').style.display='none';}
- $('playBtn').disabled=game.seasonFinished||game.seasonStats.apps>=seasonTotal||game.decisionPending;
- $('simulateBtn').disabled=game.seasonFinished||game.seasonStats.apps>=seasonTotal||game.decisionPending;
+ $('playBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal||game.decisionPending;
+ $('simulateBtn').disabled=game.seasonFinished||(game.seasonFixtureIndex||0)>=seasonTotal||game.decisionPending;
 
  $('objectives').textContent=`Disputar ${game.objective.apps} partidas${game.objective.goals?' e marcar '+game.objective.goals+' gols':''}.`;
- $('matchList').innerHTML=game.matches.length?game.matches.slice(0,8).map(m=>`<div class="match"><div><b style="color:${teamColor(m.opponent)}">${m.opponent}</b><div class="muted small">${m.competition} · ${m.date}</div></div><div class="muted small">Sua nota</div><div class="result ${m.rating>=7?'win':m.rating<6?'loss':'draw'}">${m.rating.toFixed(1)}</div><div class="small">${m.goals}G · ${m.assists}A</div></div>`).join(''):'<p class="muted small">Nenhuma partida disputada ainda.</p>';
+ $('matchList').innerHTML=game.matches.length?game.matches.slice(0,8).map(m=>`<div class="match"><div><b style="color:${teamColor(m.opponent)}">${m.opponent}</b><div class="muted small">${m.competition} · ${m.date} · ${m.role||'Titular'} · ${m.minutes||90} min</div></div><div class="muted small">Sua nota</div><div class="result ${m.rating>=7?'win':m.rating<6?'loss':'draw'}">${m.rating.toFixed(1)}</div><div class="small">${m.goals}G · ${m.assists}A</div></div>`).join(''):'<p class="muted small">Nenhuma partida disputada ainda.</p>';
  $('seasonHonors').innerHTML=game.seasonFinished?(game.seasonHonors?.length?game.seasonHonors.map(h=>`<div class="honor-row"><span class="honor-icon">${h.type.includes('title')?'🏆':'🥇'}</span><div><b class="${h.type.includes('title')?'season-trophy':'season-award'}">${h.name}</b><small>${h.detail||''}</small></div></div>`).join(''):'<p class="muted small">Nenhum título ou prêmio individual nesta temporada. Continue evoluindo.</p>'):'<p class="muted small">As conquistas serão exibidas ao final da temporada.</p>';
 
  $('attributeList').innerHTML=Object.entries(game.attrs).map(([k,v])=>`<div style="margin:13px 0"><div class="kpi"><b class="small">${k}${(game.specialties||[]).includes(k)?' ★':''}</b><b>${v}</b></div><div class="progress"><i style="width:${v}%"></i></div></div>`).join('');
  $('specialtySummary').textContent='Atributos de destaque: '+(game.specialties||[]).join(' · ')+'. Overall calculado conforme a posição: '+calculateOverall(game.attrs,p.pos)+'.'+(game.lifeChoices?.length?' Última decisão: '+game.lifeChoices[game.lifeChoices.length-1].title:'');
 
- $('historyList').innerHTML=game.history.slice().reverse().map(h=>`<div class="clubrow"><div><b>${h.season} · <span style="color:${teamColor(h.club)}">${h.club}</span></b><div class="muted small">${h.apps} jogos · ${h.goals} gols · ${h.assists} assistências${h.titles?.length?' · 🏆 '+h.titles.join(', '):''}${h.awards?.length?' · 🥇 '+h.awards.join(', '):''}</div></div><span class="pill">OVR ${h.ovr}</span></div>`).join('');
+ $('historyList').innerHTML=game.history.slice().reverse().map(h=>`<div class="clubrow"><div><b>${h.season} · <span style="color:${teamColor(h.club)}">${h.club}</span></b><div class="muted small">${h.apps} jogos (${h.starts||h.apps} titular · ${h.subApps||0} entrando) · ${h.minutes||0} min · ${h.goals} gols · ${h.assists} assistências${h.titles?.length?' · 🏆 '+h.titles.join(', '):''}${h.awards?.length?' · 🥇 '+h.awards.join(', '):''}</div></div><span class="pill">OVR ${h.ovr}</span></div>`).join('');
  $('marketInfo').innerHTML=game.offers.length?game.offers.map((o,i)=>`<div class="offer" style="margin:10px 0"><b><span style="color:${teamColor(o.club)}">${o.club}</span> · ${o.type==='renewal'?'Renovação de contrato':o.type==='loan'?'Empréstimo':'Transferência definitiva'}</b><div class="contract-grid"><div class="contract-cell"><b>${formatCash(o.salary)}</b><span>Salário mensal</span></div><div class="contract-cell"><b>${o.duration} anos</b><span>Duração</span></div><div class="contract-cell"><b>${formatCash(o.signingBonus)}</b><span>Luvas</span></div><div class="contract-cell"><b>${formatCash(o.appearanceBonus)}</b><span>Bônus por jogo</span></div><div class="contract-cell"><b>${formatCash(o.goalBonus)}</b><span>Bônus por gol</span></div></div><button class="secondary" onclick="acceptOffer(${i})">Aceitar proposta</button></div>`).join(''):'<p class="muted small">Nenhuma proposta chegou nesta temporada.</p>';
  $('careerChoices').innerHTML=game.seasonFinished?`${game.batchRemaining>0?`<button onclick="stayAtClub()">Permanecer · continuar ciclo (${game.batchRemaining} restante)</button>`:`<button onclick="stayAtClub(1)">Permanecer · avançar 1 temporada</button><button class="secondary" onclick="stayAtClub(2)">Permanecer · avançar 2 temporadas</button>`}<span class="muted small">Preferência inicial: ${game.advanceMode} temporada(s) por ciclo.</span>${game.player.age>=35?'<button class="danger" onclick="retire()">Aposentar-se</button>':''}`:'';
 }
+
+function participationProfile(age){
+ const rows=[
+  [16,.05,.15],[17,.15,.25],[18,.25,.30],[19,.35,.30],[20,.45,.30],
+  [21,.52,.30],[22,.58,.29],[23,.68,.22],[24,.70,.20],[25,.72,.19],
+  [26,.72,.19],[27,.70,.20],[28,.67,.22],[29,.64,.23],[30,.60,.25],
+  [31,.55,.27],[32,.50,.28],[33,.45,.29],[34,.40,.30],[35,.35,.30],
+  [36,.30,.30],[37,.25,.29],[38,.21,.27],[39,.17,.25],[40,.12,.20]
+ ];
+ const row=rows.find(x=>x[0]===Math.min(40,Math.max(16,age)))||rows[0];
+ return {starter:row[1],substitute:row[2],unselected:1-row[1]-row[2]};
+}
+function determineMatchRole(){
+ const p=game.player,c=CLUBS[game.clubIndex],base=participationProfile(p.age);
+ const quality=Math.max(-.18,Math.min(.20,((p.ovr||58)-(c.base||60))*.009));
+ const trust=((game.coachTrust||50)-50)*.002;
+ const form=((game.performanceRanking||50)-50)*.0015;
+ const fatigue=Math.max(-.10,Math.min(0,((p.energy||70)-65)*.002));
+ let starter=Math.max(.02,Math.min(.92,base.starter+quality+trust+form+fatigue));
+ let substitute=Math.max(.02,Math.min(.75,base.substitute-quality*.22));
+ if(p.pos==='GOL'){substitute*=.18;starter=Math.min(.96,starter+base.substitute*.45)}
+ const unselected=Math.max(.01,1-starter-substitute);
+ const total=starter+substitute+unselected;
+ starter/=total;substitute/=total;
+ const roll=Math.random();
+ if(roll<starter)return {role:'starter',label:'Titular',minutes:rand(68,90)};
+ if(roll<starter+substitute){
+  const entryChance=p.age<18?.32:p.age<21?.48:p.age<30?.62:p.age<36?.52:.38;
+  if(Math.random()<entryChance)return {role:'substitute',label:'Entrou como reserva',minutes:rand(8,32)};
+  return {role:'bench',label:'Ficou no banco',minutes:0};
+ }
+ return {role:'unselected',label:'Não relacionado',minutes:0};
+}
+function recordNonAppearance(role){
+ const s=game.seasonStats;
+ if(role==='unselected')s.notSelected=(s.notSelected||0)+1;
+ else s.squad=(s.squad||0)+1;
+ game.lastParticipation=role==='unselected'?'Não relacionado':'Ficou no banco';
+ game.seasonNotice=game.lastParticipation+' nesta partida. Nenhum jogo foi contabilizado.';
+ if((game.seasonFixtureIndex||0)>=(game.seasonPlan?.total||38)){finishSeason(true);return;}
+ saveCareer();render();
+ if(game.autoSimulating&&!game.seasonFinished)continueSeasonSimulation();
+}
 function playMatch(){
  if(!game.seasonChoiceDone){openSeasonChoiceModal();return}
- if(game.seasonStats.apps>=(game.seasonPlan?.total||38)||game.seasonFinished||game.decisionPending||game.pendingMatch)return;
- const p=game.player,c=CLUBS[game.clubIndex],fixture=game.seasonPlan.fixtures[game.seasonStats.apps],op=CLUBS.find(x=>x.name===fixture.opponent)||CLUBS.filter(x=>x.name!==game.club)[0];
+ if((game.seasonFixtureIndex||0)>=(game.seasonPlan?.total||38)||game.seasonFinished||game.decisionPending||game.pendingMatch)return;
+ const p=game.player,c=CLUBS[game.clubIndex],fixture=game.seasonPlan.fixtures[game.seasonFixtureIndex||0],op=CLUBS.find(x=>x.name===fixture.opponent)||CLUBS.filter(x=>x.name!==game.club)[0];
+ const participation=determineMatchRole();
+ game.seasonFixtureIndex=(game.seasonFixtureIndex||0)+1;
+ if(participation.role==='bench'||participation.role==='unselected'){recordNonAppearance(participation.role);return;}
+ game.seasonStats[participation.role==='starter'?'starts':'subApps']=(game.seasonStats[participation.role==='starter'?'starts':'subApps']||0)+1;
  const form=rand(-12,13)/10,teamAdv=(c.base-op.base)/12;
  const baseRating=Math.max(4.5,Math.min(10,5.8+(p.ovr-50)*.035+form+teamAdv*.35+(p.energy-70)*.012+(p.mentality-55)*.008+rand(-8,8)/10+(game.effectMatches>0?game.performanceBoost:0)+(game.coachTrust-50)*.003));
  const isGoal=['ATA','PE','PD','MEI'].includes(p.pos),isMid=['MC','VOL'].includes(p.pos);
@@ -507,7 +614,7 @@ function playMatch(){
  if(['ZAG','LE','LD'].includes(p.pos)&&Math.random()<.035)goals=1;if(p.pos==='GOL'&&Math.random()<.002)goals=1;
  let opponentGoals=rand(0,Math.max(1,Math.round(3-(c.base-op.base)/20)));
  if(baseRating>7.7)opponentGoals=Math.max(0,opponentGoals-1);
- const pending={opponent:op.name,competition:fixture.competition,date:`Jogo ${game.seasonStats.apps+1}`,rating:baseRating,goals,assists,opponentGoals};
+ const pending={opponent:op.name,competition:fixture.competition,date:`Jogo ${game.seasonFixtureIndex}`,rating:baseRating,goals,assists,opponentGoals,role:participation.label,minutes:participation.minutes};
  const events=[
   {title:'Pênalti marcado!',desc:'Você tem a chance de decidir.',options:[{label:'Bater colocado',skill:'Finalização',success:.72,good:'Pênalti convertido!',bad:'O goleiro defendeu.'},{label:'Bater forte',skill:'Força',success:.64,good:'Cobrança potente: gol!',bad:'A bola foi para fora.'},{label:'Tocar para um companheiro',skill:'Passe',success:.56,good:'Jogada ensaiada: gol!',bad:'O passe foi interceptado.'}]},
   {title:'Chance clara de gol!',desc:'Você recebeu livre na área.',options:[{label:'Finalizar',skill:'Finalização',success:.68,good:'Finalização certeira: gol!',bad:'Você desperdiçou a chance.'},{label:'Driblar o goleiro',skill:'Drible',success:.57,good:'Driblou e marcou!',bad:'O goleiro tomou a bola.'},{label:'Passar para o companheiro',skill:'Passe',success:.73,good:'Passe perfeito: assistência!',bad:'O passe saiu errado.'}]},
@@ -527,7 +634,7 @@ function playMatch(){
   const options=ev.options.map((o,i)=>`<button class="modal-choice" onclick="resolveMatchEvent(${i})"><b>${o.label}</b><small>${o.skill} · chance base ${Math.round(o.success*100)}%</small></button>`).join('');
   game.decisionPending=true;
   const simNote=game.autoSimulating?' A simulação da temporada ficará pausada até sua decisão.':'';
-  openGameModal('LANCE DECISIVO · JOGO '+(game.seasonStats.apps+1),ev.title,ev.desc+' Adversário: equipe adversária.'+simNote,options);
+  openGameModal('LANCE DECISIVO · JOGO '+(game.seasonFixtureIndex),ev.title,ev.desc+' Adversário: equipe adversária.'+simNote,options);
   return;
  }
  finalizeMatch(pending,{message:''});
@@ -569,15 +676,15 @@ function closeEventResult(){
 function finalizeMatch(m,eventResult){
  const p=game.player;
  m.score=`${m.goals+rand(0,1)}–${m.opponentGoals}`;
- game.matches.unshift(m);game.seasonStats.apps++;game.seasonStats.goals+=m.goals;game.seasonStats.assists+=m.assists;game.seasonStats.rating+=m.rating;p.apps++;p.goals+=m.goals;p.assists+=m.assists;
+ game.matches.unshift(m);game.seasonStats.apps++;game.seasonStats.minutes=(game.seasonStats.minutes||0)+(m.minutes||90);game.seasonStats.goals+=m.goals;game.seasonStats.assists+=m.assists;game.seasonStats.rating+=m.rating;p.apps++;p.goals+=m.goals;p.assists+=m.assists;
  const boost=m.rating>=7.8?1:m.rating<5.5?-1:0;
  p.energy=Math.max(25,p.energy-rand(2,5));p.ovr=Math.max(overallFloor(p.age),Math.min(99,calculateOverall(game.attrs,p.pos)));
  p.value=Math.max(50000,Math.round(p.value*(1+(m.rating-6.5)*.012)));
  if(Math.random()<.012*(game.injuryRisk||1)+(p.energy<35?.018:0)){p.injuries++;p.energy=Math.max(20,p.energy-12);game.seasonNotice='Uma lesão foi registrada. O desgaste físico pode reduzir suas próximas atuações.'}
  p.energy=Math.min(100,p.energy+2);if(game.effectMatches>0)game.effectMatches--;
- game.history[game.history.length-1]={season:game.season,age:p.age,club:game.club,apps:game.seasonStats.apps,goals:game.seasonStats.goals,assists:game.seasonStats.assists,ovr:p.ovr};
+ game.history[game.history.length-1]={season:game.season,age:p.age,club:game.club,apps:game.seasonStats.apps,starts:game.seasonStats.starts||0,subApps:game.seasonStats.subApps||0,minutes:game.seasonStats.minutes||0,goals:game.seasonStats.goals,assists:game.seasonStats.assists,ovr:p.ovr};
  if(eventResult?.message)game.seasonNotice=eventResult.message;
- if(game.seasonStats.apps>=(game.seasonPlan?.total||38))finishSeason(true);
+ if((game.seasonFixtureIndex||0)>=(game.seasonPlan?.total||38))finishSeason(true);
  saveCareer();render();
  if(game.autoSimulating&&!game.seasonFinished&&!game.pendingMatch&&!game.decisionPending)continueSeasonSimulation();
 }
@@ -771,7 +878,7 @@ function applyDecision(choice){
 }
 function continueSeasonSimulation(){
  if(!game||!game.autoSimulating||game.seasonFinished||game.pendingMatch||game.decisionPending)return;
- if(game.seasonStats.apps>=(game.seasonPlan?.total||38)){
+ if((game.seasonFixtureIndex||0)>=(game.seasonPlan?.total||38)){
   game.autoSimulating=false;game.decisionPending=false;saveCareer();render();tab('market');return;
  }
  setTimeout(()=>{
@@ -863,7 +970,7 @@ function simulateNationalTeam(){
 }
 function finishSeason(auto=false){
  if(game.seasonFinished)return;
- if(game.seasonStats.apps<(game.seasonPlan?.total||38)){alert('Ainda faltam partidas no calendário. Simule os jogos restantes antes de encerrar a temporada.');return;}
+ if((game.seasonFixtureIndex||0)<(game.seasonPlan?.total||38)){alert('Ainda faltam partidas no calendário. Simule os jogos restantes antes de encerrar a temporada.');return;}
  game.seasonFinished=true;game.autoSimulating=false;game.transferWindowOpen=true;
  let p=game.player,c=CLUBS[game.clubIndex],s=game.seasonStats,avg=s.apps?s.rating/s.apps:0;
  game.seasonHonors=awardSeasonHonors();
@@ -992,7 +1099,7 @@ function tab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.togg
  $('marketInfo').innerHTML=(game.clubInterestRanking?.length?`<div class="notice">Ranking de interesse dos clubes · desempenho ${game.performanceRanking||0}/100</div>`+game.clubInterestRanking.map(x=>`<div class="clubrow"><b>#${x.rank} · ${esc(x.club)}</b><span>${x.score}/100 · ${esc(x.country)}</span></div>`).join(''):'<div class="notice">Ranking de interesse será calculado quando o contrato estiver disponível para negociação.</div>');
  $('careerChoices').innerHTML=`${game.batchRemaining>0?`<button onclick="stayAtClub()">Permanecer · continuar ciclo (${game.batchRemaining} restante)</button>`:`<button onclick="stayAtClub(1)">Permanecer · avançar 1 temporada</button><button class="secondary" onclick="stayAtClub(2)">Permanecer · avançar 2 temporadas</button>`}${game.player.age>=35?'<button class="danger" onclick="retire()">Aposentar-se</button>':''}`;}}
 function saveCareer(manual=false){if(!game)return;localStorage.setItem('meuCraqueCareer',JSON.stringify(game));$('saveStatus').textContent='SALVO NO NAVEGADOR · '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});if(manual)alert('Carreira salva neste navegador.')}
-function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)return;try{game=JSON.parse(raw);if(game.advanceMode===undefined)game.advanceMode=1;
+function loadCareer(){let raw=localStorage.getItem('meuCraqueCareer');if(!raw)return;try{game=JSON.parse(raw);if(game.advanceMode===undefined)game.advanceMode=1;if(game.seasonFixtureIndex===undefined)game.seasonFixtureIndex=game.seasonStats?.apps||0;if(game.seasonStats){game.seasonStats.starts=game.seasonStats.starts||0;game.seasonStats.subApps=game.seasonStats.subApps||0;game.seasonStats.squad=game.seasonStats.squad||0;game.seasonStats.notSelected=game.seasonStats.notSelected||0;game.seasonStats.minutes=game.seasonStats.minutes||0;}
  if(game.ovrModifier===undefined)game.ovrModifier=0;
  if((game.rulesVersion||0)<4){
   game.ovrModifier=Math.max(game.ovrModifier||0,58-calculateRawOverall(game.attrs||{},game.player?.pos||'ATA'));
