@@ -124,3 +124,22 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
 
 .share-career-btn{background:linear-gradient(135deg,#147b68,#27b88c)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px rgba(25,170,130,.22)}
 .share-career-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+.offfield-choice-note{border-left:3px solid var(--accent,#42c99a);padding:10px 14px;margin:10px 0;background:rgba(66,201,154,.08);border-radius:8px}
+
+.retire-contract-btn{width:100%;margin:12px 0 8px;justify-content:center}
+
+/* Classes de carta do overall, inspiradas nas faixas do EA FC */
+.rating.overall-bronze{background:linear-gradient(145deg,#9b6845,#593a2b);color:#fff0df}
+.rating.overall-silver{background:linear-gradient(145deg,#e1e5e9,#858e99);color:#202a35}
+.rating.overall-gold{background:linear-gradient(145deg,#ffe69a,#b98224);color:#392608}
+.rating.overall-special{background:linear-gradient(145deg,#f3a8ff,#8752d6 55%,#35246e);color:#fff}
+.rating .ovr-tier{display:block;font-size:10px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;margin-top:3px}
+.ovr.overall-bronze{background:#87583d;color:#fff0df}
+.ovr.overall-silver{background:#c3cbd3;color:#26313d}
+.ovr.overall-gold{background:#d5a536;color:#382809}
+.ovr.overall-special{background:linear-gradient(120deg,#bd72d8,#7650bf);color:#fff}
+.overall-pill-bronze{background:#87583d!important;color:#fff!important}
+.overall-pill-silver{background:#c3cbd3!important;color:#26313d!important}
+.overall-pill-gold{background:#d5a536!important;color:#382809!important}
+.overall-pill-special{background:#8750bd!important;color:#fff!important}

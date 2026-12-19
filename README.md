@@ -1,22 +1,13 @@
-# Meu Craque — v1.31
+# Meu Craque — v1.34
 
-## Compartilhamento do fim de carreira
-- Novo botão para gerar um card PNG da carreira encerrada.
-- O card inclui jogos, gols, assistências, títulos, estatísticas da seleção e trajetória pelos principais clubes.
-- Usa compartilhamento nativo de arquivos quando o navegador oferece suporte; caso contrário, baixa o PNG para compartilhamento manual.
-
-## Mercado e contratos
-- Valor de mercado considera overall, idade, potencial, força/reputação do clube, forma e duração restante do contrato.
-- Salários mensais consideram qualidade do jogador, idade, potencial, desempenho e capacidade econômica aproximada do clube.
-- Salários e valores variam entre clubes pequenos, médios e grandes, evitando uma fórmula única baseada apenas no overall.
-- Valores são estimativas internas do simulador em reais, não cotações reais ou dados oficiais de transferências.
-
-## Compatibilidade
-- Mantém a estrutura de save em localStorage.
-- Atualize os arquivos no mesmo endereço para preservar a carreira existente.
-- `rulesVersion` atualizado para 31.
+## Botão de aposentadoria
+- Adicionado botão **Aposentar-se** logo abaixo da informação de validade do contrato, no painel Clube atual.
+- O botão utiliza a função de aposentadoria já existente.
+- A regra atual foi preservada: aposentadoria voluntária disponível a partir dos 35 anos; antes disso, o jogo informa o requisito.
+- Mantém os dados e a estrutura do save em localStorage.
 
 ## Validação
 - JavaScript validado com `node --check`.
-- Compartilhamento por imagem depende do suporte do navegador; em navegadores sem Web Share de arquivos, o PNG é baixado.
-- Não foi realizado teste completo de gameplay em navegador.
+- Alteração visual ainda precisa ser conferida no navegador.
+\n\nVersão 1.34: ajusta a geração de propostas para preservar pelo menos uma opção de clube do país de nacionalidade do jogador, quando houver clube compatível com seu overall. As demais vagas continuam abertas a clubes estrangeiros.\n\nVersão 1.35: classificação visual do overall por faixas: Bronze 56–65, Prata 66–74, Ouro 75–92 e Especial 93–99. A classificação aparece no cartão principal e em registros da carreira. Overalls abaixo de 56 permanecem sem uma faixa EA FC definida.\n
+Versão 1.36: imagem compartilhável da carreira agora destaca o maior overall registrado (incluindo o pico salvo no jogador e os overalls do histórico) e lista os prêmios individuais conquistados, separados dos títulos coletivos. A imagem foi ampliada para acomodar essas informações.\n
