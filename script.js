@@ -738,29 +738,16 @@ function newSeason(){
 // Biblioteca local de imagens: coloque os arquivos nos caminhos indicados em assets/README.md.
 function assetSlug(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/&/g,'-e-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sem-nome'}
 const LOCAL_ASSET_ALIASES={
- 'escudos/clubes':{
-  'América-MG':'america-mineiro',
-  'Atlético-GO':'atletico-goianiense',
-  'Atlético de Madrid':'atletico-madrid',
-  'Sport':'sport-recife'
- },
- 'trofeus/selecoes':{
-  'copa-do-mundo-fifa':'copadomundo'
- }
+ 'escudos/clubes':{'América-MG':'america-mineiro','Atlético-GO':'atletico-goianiense','Atlético de Madrid':'atletico-madrid','Sport':'sport-recife'},
+ 'trofeus/selecoes':{'copa-do-mundo-fifa':'copadomundo'}
 };
-function localAssetCandidates(folder,name){
- const slug=assetSlug(name);
- const aliasMap=LOCAL_ASSET_ALIASES[folder]||{};
- const alias=aliasMap[name]||aliasMap[slug];
- const slugs=[...new Set([slug,alias].filter(Boolean))];
- return slugs.flatMap(candidate=>['png','webp','jpg','jpeg','svg'].map(ext=>`assets/${folder}/${candidate}.${ext}`));
-}
+function localAssetCandidates(folder,name){const slug=assetSlug(name);const aliases=LOCAL_ASSET_ALIASES[folder]||{};const alias=aliases[name]||aliases[slug];const slugs=[...new Set([slug,alias].filter(Boolean))];return slugs.flatMap(v=>['png','webp','jpg','jpeg','svg'].map(ext=>`assets/${folder}/${v}.${ext}`))}
 function localAssetImg(folder,name,alt,cls=''){const candidates=localAssetCandidates(folder,name);return `<img class="${cls}" src="${candidates[0]}" data-local-candidates="${candidates.join('|')}" alt="${esc(alt||name)}" loading="lazy" onerror="(function(img){const a=(img.dataset.localCandidates||'').split('|');const i=Number(img.dataset.tryIndex||0)+1;img.dataset.tryIndex=i;if(i<a.length)img.src=a[i];else img.style.display='none'})(this)">`}
 function clubBadgeHTML(clubName,extra=''){const club=CLUBS.find(c=>c.name===clubName);if(!club)return '';const img=localAssetImg('escudos/clubes',clubName,`Escudo do ${clubName}`,'club-crest-img');return `<span class="club-crest-wrap ${extra}">${img}<span class="club-crest-fallback">${esc(club.crest||'⚽')}</span></span>`}
 function trophyAssetHTML(folder,name,alt,cls=''){return localAssetImg(folder,name,alt,cls)}
 
 function render(){
- let p=game.player,c=CLUBS[game.clubIndex];p.peakOVR=Math.max(Number(p.peakOVR)||0,Number(p.ovr)||0,...(game.history||[]).map(h=>Number(h.ovr)||0));let ct=game.contractTerms||{salary:p.salary,signingBonus:0,appearanceBonus:0,goalBonus:0};$('avatar').textContent=(p.first[0]+p.last[0]).toUpperCase();$('playerName').textContent=p.first+' '+p.last;$('playerMeta').textContent=`${p.age} anos · ${p.country} · ${p.pos} · camisa ${p.number} · pé ${p.foot}`;const ovrTier=overallCardTier(p.ovr);$('overall').className='rating overall-'+ovrTier.key;$('overall').innerHTML=p.ovr+'<small>OVERALL</small><span class="ovr-tier">'+ovrTier.name+'</span>';$('value').textContent=formatCash(p.value);$('salary').textContent=formatCash(p.salary);$('apps').textContent=p.apps;$('goals').textContent=p.goals;$('assists').textContent=p.assists;
+ let p=game.player,c=CLUBS[game.clubIndex];p.peakOVR=Math.max(Number(p.peakOVR)||0,Number(p.ovr)||0,...(game.history||[]).map(h=>Number(h.ovr)||0));let ct=game.contractTerms||{salary:p.salary,signingBonus:0,appearanceBonus:0,goalBonus:0};$('avatar').innerHTML=(!game.unemployed&&game.club?clubBadgeHTML(game.club,'player-avatar-crest'):'')||`<span>${(p.first[0]+p.last[0]).toUpperCase()}</span>`;$('playerName').textContent=p.first+' '+p.last;$('playerMeta').textContent=`${p.age} anos · ${p.country} · ${p.pos} · camisa ${p.number} · pé ${p.foot}`;const ovrTier=overallCardTier(p.ovr);$('overall').className='rating overall-'+ovrTier.key;$('overall').innerHTML=p.ovr+'<small>OVERALL</small><span class="ovr-tier">'+ovrTier.name+'</span>';$('value').textContent=formatCash(p.value);$('salary').textContent=formatCash(p.salary);$('apps').textContent=p.apps;$('goals').textContent=p.goals;$('assists').textContent=p.assists;
  $('seasonLabel').textContent='TEMPORADA '+game.season;$('simDate').textContent='📅 '+formatSimDate();$('seasonContinueWrap').style.display=game.seasonFinished?'block':'none';
  const kit=countryKit(p.country);
  $('playerJersey').innerHTML=jerseySVG(p);$('jerseyName').textContent=(p.first+' '+p.last).toUpperCase();$('jerseyCountry').textContent=kit.label+' · CAMISA '+p.number;
@@ -779,7 +766,7 @@ function render(){
  $('nationalCallupStatus').textContent=game.nationalCallup
   ?`Convocado na temporada ${game.season}: ${nss.apps||0} jogos, ${nss.minutes||0} minutos, ${nss.goals||0} gols e ${nss.assists||0} assistências.`
   :'Ainda sem convocação nesta temporada. Os totais da carreira permanecem visíveis.';
- const clubTimeline=(game.history||[]).map((h,i)=>`<div class="timeline-row ${i===(game.history||[]).length-1?'current':''}"><span class="age">${h.age||16+i}</span><span class="club">${esc(h.club)}</span><span class="ovr overall-${overallCardTier(h.ovr).key}">${h.ovr}</span><span class="statnum">${h.apps||0}</span><span class="statnum">${h.goals||0}</span><span class="statnum">${h.assists||0}</span></div>`).join('');
+ const clubTimeline=(game.history||[]).map((h,i)=>{const avg=h.averageRating??h.avgRating??h.ratingAverage??h.avg??null;return `<div class="timeline-row ${i===(game.history||[]).length-1?'current':''}"><span class="age">${h.age||16+i}</span><span class="club timeline-club">${clubBadgeHTML(h.club,'timeline-crest')}<span>${esc(h.club)}</span></span><span class="ovr overall-${overallCardTier(h.ovr).key}">${h.ovr}</span><span class="statnum">${h.apps||0}</span><span class="statnum">${h.goals||0}</span><span class="statnum">${h.assists||0}</span><span class="statnum">${avg!==null&&Number.isFinite(Number(avg))?Number(avg).toFixed(1).replace('.',','):'—'}</span></div>`}).join('');
  const nationalTimeline=`<div class="timeline-row national-timeline-row"><span class="age national-age">🇧🇷</span><span class="club">${esc(p.country||'Brasil')}</span><span class="ovr national-dash">—</span><span class="statnum">${ns.apps||0}</span><span class="statnum">${ns.goals||0}</span><span class="statnum">${ns.assists||0}</span></div>`;
  $('careerTimeline').innerHTML=clubTimeline+nationalTimeline;
  const nationalHonors=(game.nationalStats?.awards||[]).filter(a=>a&&a.level==='national');
@@ -1232,7 +1219,7 @@ function openTransferModal(){
    html+='<h3>Propostas de empréstimo · 1 temporada</h3>'+eligibleLoans.map((o,i)=>`<div class="modal-contract"><h3 style="color:${teamColor(o.club)}">${o.club}</h3><p>Empréstimo por uma temporada · salário mensal ${formatCash(o.salary)} · clube principal: ${primary.club} até ${primary.endYear}.</p><div class="actions"><button onclick="acceptOffer(${game.offers.indexOf(o)})">Aceitar empréstimo</button><button class="secondary" onclick="rejectLoanOffer(${game.offers.indexOf(o)})">Rejeitar</button></div></div>`).join('');
   }
   if(eligibleTransfers.length){
-   html+='<h3>Transferências definitivas · contrato encerrado</h3>'+eligibleTransfers.map(o=>`<div class="modal-contract"><h3 style="color:${teamColor(o.club)}">${o.club}</h3><p>Contrato: ${o.duration} temporadas · salário ${formatCash(o.salary)}/mês · luvas ${formatCash(o.signingBonus)}.</p><div class="actions"><button onclick="acceptOffer(${game.offers.indexOf(o)})">Assinar transferência</button></div></div>`).join('');
+   html+='<h3>Transferências definitivas · contrato encerrado</h3>'+eligibleTransfers.map(o=>`<div class="modal-contract"><h3 class="club-offer-heading" style="color:${teamColor(o.club)}">${clubBadgeHTML(o.club)}<span>${o.club}</span></h3><p>Contrato: ${o.duration} temporadas · salário ${formatCash(o.salary)}/mês · luvas ${formatCash(o.signingBonus)}.</p><div class="actions"><button onclick="acceptOffer(${game.offers.indexOf(o)})">Assinar transferência</button></div></div>`).join('');
   }
   if(!eligibleLoans.length&&!eligibleTransfers.length)html+='<div class="modal-note">Não há propostas nesta janela. Você pode permanecer no clube.</div>';
   if(game.contract>game.season)html+=`<div class="modal-note">Seu contrato com ${primary.club} vai até ${primary.endYear}. Uma transferência definitiva ainda não é permitida.</div>`;
@@ -1690,7 +1677,7 @@ function finishSeason(auto=false){
  game.financialHistory=game.financialHistory||[];game.financialHistory.push(financeRecord);
  p.money=(p.money||0)+seasonPay-seasonExpenses;p.value=playerMarketValue(p,CLUBS[game.clubIndex],Math.max(0,(game.contract||game.season)-game.season));
  const hist=game.history[game.history.length-1];
- Object.assign(hist,{season:game.season,age:p.age,club:game.club,apps:s.apps,goals:s.goals,assists:s.assists,ovr:p.ovr,titles:game.seasonHonors.filter(x=>x.type==='title').map(x=>x.name),awards:game.seasonHonors.filter(x=>x.type==='award').map(x=>x.name)});
+ Object.assign(hist,{season:game.season,age:p.age,club:game.club,apps:s.apps,goals:s.goals,assists:s.assists,averageRating:s.apps?Number(avg.toFixed(1)):null,ovr:p.ovr,titles:game.seasonHonors.filter(x=>x.type==='title').map(x=>x.name),awards:game.seasonHonors.filter(x=>x.type==='award').map(x=>x.name)});
  $('seasonNotice').textContent=`Temporada encerrada. Nota média: ${s.apps?avg.toFixed(1):'sem avaliação'}. ${national.called?'Você foi convocado para a seleção '+p.country+'.':'Não houve convocação para a seleção nesta temporada.'}`;
  saveCareer();render();tab('season');
  if(!game.financeShownSeasons)game.financeShownSeasons=[];if(!game.financeShownSeasons.includes(String(game.season))){game.financeShownSeasons.push(String(game.season));saveCareer();showFinanceStatement(financeRecord);}
@@ -1779,7 +1766,7 @@ function shareCareerImage(){
  const awardRows=Object.entries(awardCounts).sort((a,b)=>b[1]-a[1]);
  const trophies=game.trophies||[];
  const national=game.nationalStats||{};
- const rows=history.map(h=>({label:`${h.season||'—'} · ${h.age||'—'} anos · ${h.club||'Clube'}`,detail:`OVR ${h.ovr||'—'}  |  ${h.apps||0} jogos  |  ${h.goals||0} gols  |  ${h.assists||0} assist.`}));
+ const rows=history.map(h=>({label:`${h.age||'—'} anos  |  ${h.club||'Clube'}`,detail:`OVR ${h.ovr||'—'}  |  ${h.apps||0} jogos  |  ${h.goals||0} gols  |  ${h.assists||0} assist.  |  Média ${Number.isFinite(Number(h.averageRating||h.avgRating||h.ratingAverage))?Number(h.averageRating||h.avgRating||h.ratingAverage).toFixed(2).replace('.',','):'—'}`,club:h.club||''}));
  if((national.callups||national.apps||0)>0)rows.push({label:'SELEÇÃO BRASILEIRA',detail:`${national.callups||0} convocações  |  ${national.apps||0} jogos  |  ${national.goals||0} gols  |  ${national.assists||0} assist.`});
  const sections= [
   {title:'ESTATÍSTICAS POR CLUBE',items:clubs.map(([name,v])=>({label:name,detail:`${v.apps} jogos  |  ${v.goals} gols  |  ${v.assists} assist.  |  ${v.titles} títulos`}))},
