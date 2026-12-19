@@ -181,12 +181,10 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
 .install-app-btn[hidden]{display:none}
 #career>.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:11px;align-items:start}
 #career>.grid>.card{padding:14px;border-radius:14px;background:#141c26;border-color:#283545}
-#career>.grid>.card:nth-child(1){grid-column:span 4}
-#career>.grid>.timeline-card{grid-column:span 8}
-#career>.grid>.card:nth-child(3){grid-column:span 8}
-#career>.grid>.card:nth-child(4){grid-column:span 4}
+#career>.grid>.card{grid-column:span 12}
 #career .tabs{display:none!important}
-#career [id^="tab-"]{display:block!important;visibility:visible!important;margin:0 0 10px;padding:12px;border:1px solid #283545;border-radius:12px;background:#101720}
+#career #tab-season,#career #tab-market{display:block!important;visibility:visible!important;margin:0 0 10px;padding:12px;border:1px solid #283545;border-radius:12px;background:#101720}
+#career #tab-attributes,#career #tab-history{display:none!important}
 #career [id^="tab-"]:last-child{margin-bottom:0}
 #career [id^="tab-"]>h3{font-size:13px;color:#dce7f2;margin-bottom:10px}
 #career .playerhead{gap:10px}
@@ -198,14 +196,14 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
 #career .stat b{font-size:17px}
 #career .stat span{font-size:9px}
 #career .finance-overview{gap:7px}
-#career .timeline-card{max-height:410px;overflow:auto}
-#career #historyList{max-height:240px;overflow:auto}
+#career .timeline-card{max-height:none;overflow:visible}
+#career .career-trophy-strip{margin-top:14px}
+#career .national-heading{margin-top:18px}
+#career #historyList{display:none}
 #career #marketInfo{max-height:280px;overflow:auto}
-#career #attributeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#career #attributeList{display:none}
 @media(max-width:1050px){
- #career>.grid>.card:nth-child(1){grid-column:span 5}
- #career>.grid>.timeline-card{grid-column:span 7}
- #career>.grid>.card:nth-child(3),#career>.grid>.card:nth-child(4){grid-column:span 12}
+ #career>.grid>.card{grid-column:span 12}
 }
 @media(max-width:700px){
  header{height:auto;min-height:56px;padding:8px 10px;gap:7px}
@@ -228,3 +226,9 @@ main{max-width:1500px;margin:16px auto;padding:0 clamp(9px,2vw,24px) 34px}
  #career .finance-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hero{padding:19px}
 }
+
+/* Resumo linear da carreira */
+#career .award-count-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#career .award-count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #283545;border-radius:9px;background:#101720;font-size:13px}
+#career .award-count-row b{white-space:nowrap;color:#8bd8b5}
+@media(max-width:700px){#career .award-count-list{grid-template-columns:1fr}}
