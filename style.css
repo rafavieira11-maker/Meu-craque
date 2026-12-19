@@ -143,3 +143,17 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
 .overall-pill-silver{background:#c3cbd3!important;color:#26313d!important}
 .overall-pill-gold{background:#d5a536!important;color:#382809!important}
 .overall-pill-special{background:#8750bd!important;color:#fff!important}
+
+/* Sorteio visual do resultado do treino */
+.training-draw-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.training-draw-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:130px;padding:16px 10px;border:2px solid #455468;border-radius:14px;background:#172333;color:#edf4fb;opacity:.68;transition:transform .12s ease,opacity .12s ease,box-shadow .12s ease,border-color .12s ease}
+.training-draw-card b{font-size:15px;letter-spacing:1.4px}
+.training-draw-card strong{font-size:22px}
+.training-draw-card small{font-size:12px;text-align:center;color:#bdc9d6}
+.training-draw-card.positive{border-color:#25885e}
+.training-draw-card.negative{border-color:#a44848}
+.training-draw-card.active{opacity:1;transform:scale(1.045);box-shadow:0 0 20px currentColor}
+.training-draw-card.positive.active{background:linear-gradient(145deg,#14583f,#18392f);color:#72ffc0}
+.training-draw-card.negative.active{background:linear-gradient(145deg,#682d35,#3b2028);color:#ff9da5}
+.training-draw-button{width:100%;margin-top:8px}
+@media(max-width:520px){.training-draw-options{gap:8px}.training-draw-card{min-height:115px;padding:12px 6px}.training-draw-card strong{font-size:18px}}

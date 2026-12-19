@@ -489,7 +489,7 @@ function startCareer(i){
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:playerMarketValue({ovr:gameSetup.ovr,age:16,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25)))},c,terms.duration),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
  club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
- rulesVersion:34,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
+ rulesVersion:35,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
  $('trialPanel').style.display='none';newSeason();saveCareer();render();show('career');openSeasonChoiceModal();
@@ -1237,10 +1237,49 @@ function maybeTriggerOffFieldEvent(){
  game.offFieldEventHistory=game.offFieldEventHistory.filter(x=>game.season-(x.season||game.season)<5);
  game.offFieldEventPending={...ev,slot};
  game.decisionPending=true;
- const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Chance base de sucesso: ${o.base}% · impacto possível de -5 a +5 OVR</small></button>`).join('');
- openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' Escolha como agir. Esta situação aparece no mesmo ponto da temporada, jogando partida a partida ou simulando tudo.',options);
+ if(ev.area==='Treino'){
+  const options=`<div class="training-draw-options"><div id="trainingPositive" class="training-draw-card positive"><b>POSITIVO</b><strong>+3 a +5 OVR</strong><small>Treino bem-sucedido</small></div><div id="trainingNegative" class="training-draw-card negative"><b>NEGATIVO</b><strong>-1 a -3 OVR</strong><small>Treino abaixo do esperado</small></div></div><button class="primary training-draw-button" onclick="startTrainingDraw()">🎲 Sortear resultado</button>`;
+  openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' O resultado será definido por sorteio: positivo ou negativo.',options);
+ }else{
+  const options=OFF_FIELD_OPTIONS.map((o,i)=>`<button class="modal-choice" onclick="resolveOffFieldEvent(${i})"><b>${o.label}</b><small>Chance base de sucesso: ${o.base}% · impacto possível de -5 a +5 OVR</small></button>`).join('');
+  openGameModal(ev.area.toUpperCase(),ev.title,ev.desc+' Escolha como agir. Esta situação aparece no mesmo ponto da temporada, jogando partida a partida ou simulando tudo.',options);
+ }
  saveCareer();
  return true;
+}
+function startTrainingDraw(){
+ const ev=game?.offFieldEventPending,p=game?.player;
+ if(!ev||!p||ev.area!=='Treino'||game.trainingDrawRunning)return;
+ game.trainingDrawRunning=true;
+ const positive=$('trainingPositive'),negative=$('trainingNegative'),button=document.querySelector('.training-draw-button');
+ if(button){button.disabled=true;button.textContent='Sorteando...'}
+ let tick=0,active='positive';
+ const interval=setInterval(()=>{
+  active=active==='positive'?'negative':'positive';
+  if(positive)positive.classList.toggle('active',active==='positive');
+  if(negative)negative.classList.toggle('active',active==='negative');
+  tick++;
+ },115);
+ setTimeout(()=>{
+  clearInterval(interval);
+  const success=Math.random()<.5;
+  const delta=success?rand(3,5):-rand(1,3);
+  if(positive)positive.classList.toggle('active',success);
+  if(negative)negative.classList.toggle('active',!success);
+  const before=p.ovr,applied=applyOverallDelta(delta);
+  p.morale=Math.max(0,Math.min(100,(p.morale||60)+(success?5:-5)));
+  p.energy=Math.max(20,(p.energy||70)-rand(2,6));
+  if(success)game.coachTrust=Math.min(100,(game.coachTrust||50)+2);
+  else game.coachTrust=Math.max(0,(game.coachTrust||50)-2);
+  const record={season:game.season,age:p.age,title:ev.title,area:ev.area,choice:success?'Resultado positivo':'Resultado negativo',success,probability:50,delta:applied,before,after:p.ovr};
+  game.offFieldChoices=game.offFieldChoices||[];game.offFieldChoices.push(record);
+  game.offFieldEventPending=null;game.decisionPending=true;game.trainingDrawRunning=false;
+  game.seasonNotice=`${ev.title}: ${success?'resultado positivo':'resultado negativo'} (${applied>0?'+':''}${applied} OVR).`;
+  const result=`<div class="modal-contract"><h3 style="color:${success?'#36c878':'#ff5b5b'}">${success?'POSITIVO!':'NEGATIVO!'}</h3><p>${esc(ev.title)}</p><p>${success?'O treino rendeu acima do esperado.':'O treino não saiu como esperado.'}</p><p>Overall: ${before} → ${p.ovr} (${applied>0?'+':''}${applied})</p><button class="primary" onclick="closeOffFieldResult()">Continuar temporada</button></div>`;
+  game.offFieldResultPending=true;
+  openGameModal('SORTEIO DO TREINO',success?'Treino bem-sucedido!':'Treino com resultado negativo',`Resultado sorteado: ${success?'positivo':'negativo'}.`,result);
+  saveCareer();render();
+ },2300);
 }
 function resolveOffFieldEvent(index){
  const ev=game?.offFieldEventPending,p=game?.player;if(!ev||!p)return;
