@@ -409,11 +409,16 @@ function runTrial(){
  $('offers').style.display='block';$('offers').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function startCareer(i){
- const c=offers[i],first=$('first').value.trim(),last=$('last').value.trim(),pos=$('position').value;
+ const selectedOffer=offers[i],first=$('first').value.trim(),last=$('last').value.trim(),pos=$('position').value;
  if(!gameSetup?.attrs){alert('Realize a peneira antes de escolher um clube.');return}
+ if(!selectedOffer){alert('Esta proposta não está mais disponível. Realize a peneira novamente.');return}
+ // As ofertas são cópias usadas para ordenar/exibir os clubes. Recupera o registro original.
+ const clubIndex=CLUBS.findIndex(club=>club.name===selectedOffer.name);
+ if(clubIndex<0){alert('Não foi possível localizar este clube no cadastro. Atualize a página e tente novamente.');return}
+ const c=CLUBS[clubIndex];
  const terms=contractTerms(c,gameSetup.trialScore,16);
  game={player:{first,last,country:$('country').value,pos,number:+$('number').value||10,foot:$('foot').value,age:16,ovr:gameSetup.ovr,peak:Math.min(99,Math.max(70,gameSetup.ovr+rand(12,25))),value:Math.round(c.base*terms.salary*8),salary:terms.salary,apps:0,goals:0,assists:0,injuries:0,mentality:gameSetup.mentality,discipline:60,energy:80,morale:65,money:terms.signingBonus},
- club:c.name,clubIndex:CLUBS.indexOf(c),clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex:CLUBS.indexOf(c),startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
+ club:c.name,clubIndex,clubYears:1,contract:terms.endYear,contractTerms:terms,primaryContract:{club:c.name,clubIndex,startYear:2026,endYear:terms.endYear,terms:{...terms}},season:2026,simDate:"2026-01-01",unemployed:false,nationalStats:{callups:0,apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0,titles:0,awards:[],history:[]},nationalSeasonStats:{apps:0,starts:0,subs:0,bench:0,minutes:0,goals:0,assists:0},nationalCallup:false,seasonStats:{apps:0,starts:0,subApps:0,squad:0,notSelected:0,minutes:0,goals:0,assists:0,rating:0},matches:[],history:[],trophies:[],careerAwards:[],offers:[],retired:false,
  rulesVersion:27,ovrModifier:0,advanceMode:+$('pace').value||1,batchRemaining:0,loan:null,decisionPending:true,seasonChoiceDone:false,transferWindowOpen:false,performanceBoost:0,injuryRisk:1,effectMatches:0,coachTrust:50,specialties:gameSetup.specialties,trialScore:gameSetup.trialScore,lifeChoices:[],usedSeasonChoices:[],choiceCycle:1,performanceRanking:50,careerEventLog:[],pendingMatch:null,pendingMatchEvent:null};
  game.attrs=gameSetup.attrs;game.ovrModifier=Math.max(0,58-calculateRawOverall(game.attrs,pos));game.player.ovr=Math.max(58,calculateOverall(game.attrs,pos));
  game.history.push({season:2026,age:16,club:c.name,apps:0,goals:0,assists:0,ovr:game.player.ovr});
@@ -460,6 +465,7 @@ const COUNTRY_LEAGUE_FALLBACK={
 };
 
 function seasonCompetitions(c){
+ if(!c||!c.country){throw new Error('Clube inválido ao montar as competições da temporada. Verifique o índice do clube selecionado.')}
  const comps=[];
  if(c.country==='Brasil'){
   const tier=brazilTier(c),leagueGames={A:38,B:38,C:27,D:17}[tier]||38;
@@ -505,7 +511,10 @@ function countryConfederation(country){
 }
 function buildSeasonPlan(){
 
- const c=CLUBS[game.clubIndex],comps=seasonCompetitions(c),plan=[];
+ const c=CLUBS[game.clubIndex]||CLUBS.find(club=>club.name===game.club);
+ if(!c)throw new Error('O clube da carreira não foi encontrado. Inicie uma nova carreira ou restaure um save válido.');
+ game.clubIndex=CLUBS.indexOf(c);
+ const comps=seasonCompetitions(c),plan=[];
  comps.forEach(comp=>{
   for(let n=1;n<=comp.games;n++){
    const pool=CLUBS.filter(x=>x.name!==c.name && (x.country===c.country || comp.name.includes('Libertadores') || comp.name.includes('Sul-Americana')));
