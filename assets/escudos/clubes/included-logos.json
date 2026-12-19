@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "athletico-paranaense",
+    "name": "Athletico Paranaense",
+    "filename": "athletico-paranaense-logo-footylogos.png",
+    "sha256": "7e1811aa5ff23c746ce681f8460d668991668749caf214826bb4c75d0ee436ae"
+  },
+  {
+    "slug": "atletico-mineiro",
+    "name": "Atlético Mineiro",
+    "filename": "atletico-mineiro-logo-footylogos.png",
+    "sha256": "c9a3d08adb2f937fedbe1e8b9d2c113769e0f2ae9f600a25d12574e4e32b7705"
+  },
+  {
+    "slug": "bahia",
+    "name": "Bahia",
+    "filename": "bahia-logo-footylogos.png",
+    "sha256": "a0ad95776203031957b7d9020611efeb21c5bdea54d0cf66aebfed976dd1a3e8"
+  },
+  {
+    "slug": "botafogo",
+    "name": "Botafogo",
+    "filename": "botafogo-logo-footylogos.png",
+    "sha256": "f9839057d55c4f0428fa3c243b842caae81da7c8d8d371e82d58d5a27e5b8e50"
+  },
+  {
+    "slug": "chapecoense",
+    "name": "Chapecoense",
+    "filename": "chapecoense-logo-footylogos.png",
+    "sha256": "256f651b814052750ac9fd3b42c48a2c06791c4288df3d1e9c1b556f17d5eaef"
+  },
+  {
+    "slug": "club-de-remo",
+    "name": "Clube de Remo",
+    "filename": "club-de-remo-logo-footylogos.png",
+    "sha256": "e019fdc28a4ef7f5bc6ef02b799256f5e73f43de9d727698e6b6b3fc292fcbd6"
+  },
+  {
+    "slug": "corinthians",
+    "name": "Corinthians",
+    "filename": "corinthians-logo-footylogos.png",
+    "sha256": "55ebf47a3810ba0fbacdbf5ab6084164726c8b9c22291ed6f7d252e95e8ba040"
+  },
+  {
+    "slug": "coritiba",
+    "name": "Coritiba",
+    "filename": "coritiba-logo-footylogos.png",
+    "sha256": "eb6bc192dfff428a1f41bd26f25285486be51b0ceb20a779ca2d470ae5bdd80c"
+  },
+  {
+    "slug": "cruzeiro",
+    "name": "Cruzeiro",
+    "filename": "cruzeiro-logo-footylogos.png",
+    "sha256": "52c75786a9f3689e8e4335078cd81cf9c5439a6ddcb44ae802aa544f158c3521"
+  },
+  {
+    "slug": "flamengo",
+    "name": "Flamengo (CRF)",
+    "filename": "flamengo-logo-footylogos.png",
+    "sha256": "c7aac3eea4dc7cb3344f03f76e4b66bfb55c81be6bdc08e416924152a2178187"
+  },
+  {
+    "slug": "fluminense",
+    "name": "Fluminense",
+    "filename": "fluminense-logo-footylogos.png",
+    "sha256": "90928eb01ce7c65bce4a09b91892c87b08c26ea81dfa57652bf8b13eb895bb69"
+  },
+  {
+    "slug": "gremio",
+    "name": "Grêmio",
+    "filename": "gremio-logo-footylogos.png",
+    "sha256": "7af1796e39a27f54cd5077a5515036836eb76bd8bac274fc1419ab46906f4056"
+  },
+  {
+    "slug": "mirassol-fc",
+    "name": "Mirassol FC",
+    "filename": "mirassol-fc-logo-footylogos.png",
+    "sha256": "6fe84ad510fac3672cea22da519ecdfb05f4a7ad5947da4c26932eda70fe6e07"
+  },
+  {
+    "slug": "palmeiras",
+    "name": "Palmeiras",
+    "filename": "palmeiras-logo-footylogos.png",
+    "sha256": "8de1d80c6637a37649ee31b1194e60a2a95d89735f62275e80a106576461735d"
+  },
+  {
+    "slug": "rb-bragantino",
+    "name": "RB Bragantino",
+    "filename": "rb-bragantino-logo-footylogos.png",
+    "sha256": "b9e3fa282de328bf4176459d2a0b5cbaaf47be674ad5a1cad68bb8f0984de7ac"
+  },
+  {
+    "slug": "sc-internacional",
+    "name": "SC Internacional",
+    "filename": "sc-internacional-logo-footylogos.png",
+    "sha256": "18114ed33b5842e91f20ba9493a33161e0bd01cebef9c5ee16c8a930a9f98c8c"
+  },
+  {
+    "slug": "santos-fc",
+    "name": "Santos FC",
+    "filename": "santos-fc-logo-footylogos.png",
+    "sha256": "1e55100f6716e4b1431ae3db44278159b257798ae96a5c7259267012765a8229"
+  },
+  {
+    "slug": "sao-paulo",
+    "name": "São Paulo (SPFC)",
+    "filename": "sao-paulo-logo-footylogos.png",
+    "sha256": "e59a2f97976c54f2930652a708836e8bfe8cdff3be33988c993314970902120b"
+  },
+  {
+    "slug": "vasco-da-gama",
+    "name": "Vasco da Gama",
+    "filename": "vasco-da-gama-logo-footylogos.png",
+    "sha256": "c14d99081411b384db991a4c7514c4c886d2405ac4b25439c5a220df743f9f9f"
+  },
+  {
+    "slug": "vitoria",
+    "name": "Vitória",
+    "filename": "vitoria-logo-footylogos.png",
+    "sha256": "45ad7ca193379754552ebb60a3eda265b0f36364d2722e9d60c0a6ede383a506"
+  }
+]
