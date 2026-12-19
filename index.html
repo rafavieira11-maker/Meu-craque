@@ -2,15 +2,20 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu Craque v1.27 — Carreira internacional</title>
+<title>Meu Craque — Simulador de carreira</title>
 
 
   <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23111923%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 text-anchor=%27middle%27%3E⚽%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#111923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Craque">
 </head>
 <body>
-<header><div class="brand">⚽ MEU<span>CRAQUE</span></div><div class="topright" id="saveStatus">SIMULADOR DE CARREIRA · VERSÃO 1.0</div></header>
+<header><div class="brand">⚽ MEU<span>CRAQUE</span></div><div class="header-actions"><div class="topright" id="saveStatus">SIMULADOR DE CARREIRA</div><button id="installAppBtn" class="install-app-btn" type="button" hidden>＋ Instalar app</button></div></header>
 <main>
 <section id="setup" class="screen active">
  <div class="hero"><div class="eyebrow">Sua história começa aqui</div><h1>Construa uma carreira lendária.</h1><p>Crie seu atleta, escolha um clube, conquiste espaço e escreva sua trajetória do primeiro contrato até a aposentadoria.</p></div>
@@ -78,11 +83,11 @@
    <div id="nationalCallupStatus" class="muted small" style="margin-top:8px">Aguardando convocação.</div>
   </div>
   <div class="card span7 timeline-card"><div class="kpi"><h2>Trajetória profissional</h2><span class="pill">LINHA DO TEMPO</span></div><div class="timeline-head"><span>IDADE</span><span>CLUBE</span><span>OVR</span><span>JOGOS</span><span>GOLS</span><span>AST</span></div><div id="careerTimeline"></div></div>
-  <div class="card span8"><div class="kpi"><h2>Central da carreira</h2><span class="pill green" id="statusPill">EM ATIVIDADE</span></div><div class="tabs"><button class="tab active" data-tab="season" onclick="tab('season')">Temporada</button><button class="tab" data-tab="attributes" onclick="tab('attributes')">Atributos</button><button class="tab" data-tab="history" onclick="tab('history')">Histórico</button><button class="tab" data-tab="market" onclick="tab('market')">Mercado</button></div>
-   <div id="tab-season"><div class="notice" id="seasonNotice">Sua temporada está prestes a começar.</div><div id="seasonContinueWrap" style="display:none;margin:12px 0"><button class="primary" style="width:100%" onclick="continueSeasonToMarket()">Continuar para propostas</button></div><div id="decisionBox" class="decision-box" style="display:none"></div><div class="stats"><div class="stat"><b id="seasonApps">0</b><span>Jogos</span></div><div class="stat"><b id="seasonGoals">0</b><span>Gols</span></div><div class="stat"><b id="seasonAssists">0</b><span>Assistências</span></div><div class="stat"><b id="seasonRating">—</b><span>Nota média</span></div></div><div style="display:flex;justify-content:space-between;margin:18px 0 7px"><b class="small">Progresso da temporada</b><span class="small muted" id="progressText">0 / jogos do calendário</span></div><div class="progress"><i id="seasonProgress" style="width:0%"></i></div><div class="actions"><button id="simulateBtn" onclick="simulateSeason()">▶ Simular temporada completa</button><button class="secondary" id="playBtn" onclick="playMatch()">Jogar próxima partida</button><button class="secondary" id="endBtn" onclick="finishSeason()">Encerrar temporada</button></div><div style="margin-top:18px"><h3>Competições da temporada</h3><div id="competitionList"></div></div><div style="margin-top:18px"><h3>Últimas partidas</h3><div id="matchList"><p class="muted small">Nenhuma partida disputada ainda.</p></div></div><div style="margin-top:18px"><h3>Conquistas e prêmios da temporada</h3><div id="seasonHonors" class="honors-panel"><p class="muted small">As conquistas serão exibidas ao final da temporada.</p></div></div></div>
-   <div id="tab-attributes" style="display:none"><p class="muted small">Dez atributos compõem seu overall. O peso de cada um muda conforme sua posição. Especialidades escolhidas na peneira recebem destaque.</p><div id="attributeList"></div><div id="specialtySummary" class="notice"></div></div>
-   <div id="tab-history" style="display:none"><h3>Trajetória profissional</h3><div id="historyList"></div></div>
-   <div id="tab-market" style="display:none"><div class="notice warn">As negociações só podem ser concluídas na janela de transferências, aberta após o encerramento da temporada. Seu contrato continua válido até o prazo previsto.</div><div id="marketInfo"></div><div id="careerChoices" class="actions"></div></div>
+  <div class="card span8"><div class="kpi"><h2>Central da carreira</h2><span class="pill green" id="statusPill">EM ATIVIDADE</span></div><div class="overview-label">PAINEL COMPLETO DA CARREIRA</div>
+   <section id="tab-season" class="overview-panel"><h3>Temporada</h3><div class="notice" id="seasonNotice">Sua temporada está prestes a começar.</div><div id="seasonContinueWrap" style="display:none;margin:12px 0"><button class="primary" style="width:100%" onclick="continueSeasonToMarket()">Continuar para propostas</button></div><div id="decisionBox" class="decision-box" style="display:none"></div><div class="stats"><div class="stat"><b id="seasonApps">0</b><span>Jogos</span></div><div class="stat"><b id="seasonGoals">0</b><span>Gols</span></div><div class="stat"><b id="seasonAssists">0</b><span>Assistências</span></div><div class="stat"><b id="seasonRating">—</b><span>Nota média</span></div></div><div style="display:flex;justify-content:space-between;margin:18px 0 7px"><b class="small">Progresso da temporada</b><span class="small muted" id="progressText">0 / jogos do calendário</span></div><div class="progress"><i id="seasonProgress" style="width:0%"></i></div><div class="actions"><button id="simulateBtn" onclick="simulateSeason()">▶ Simular temporada completa</button><button class="secondary" id="endBtn" onclick="finishSeason()">Encerrar temporada</button></div><div style="margin-top:18px"><h3>Competições da temporada</h3><div id="competitionList"></div></div><div style="margin-top:18px"><h3>Conquistas e prêmios da temporada</h3><div id="seasonHonors" class="honors-panel"><p class="muted small">As conquistas serão exibidas ao final da temporada.</p></div></div></section>
+   <section id="tab-attributes" class="overview-panel"><h3>Atributos do jogador</h3><p class="muted small">Dez atributos compõem seu overall. O peso de cada um muda conforme sua posição. Especialidades escolhidas na peneira recebem destaque.</p><div id="attributeList"></div><div id="specialtySummary" class="notice"></div></section>
+   <section id="tab-history" class="overview-panel"><h3>Histórico da carreira</h3><div id="historyList"></div></section>
+   <section id="tab-market" class="overview-panel"><h3>Mercado e propostas</h3><div class="notice warn">As negociações só podem ser concluídas na janela de transferências, aberta após o encerramento da temporada. Seu contrato continua válido até o prazo previsto.</div><div id="marketInfo"></div><div id="careerChoices" class="actions"></div></section>
   </div>
   <div class="card span4"><h2>Clube atual</h2><div class="playerhead"><div><b id="clubName">Clube</b><div class="muted small" id="clubLeague">Competição</div></div></div><div class="clubrow"><span>Prestígio</span><b id="clubPrestige">—</b></div><div class="clubrow"><span>Duração do contrato</span><b id="contractDuration">—</b></div><div class="clubrow"><span>Contrato até</span><b id="contract">—</b></div><button class="danger retire-contract-btn" onclick="retire()">Aposentar-se</button><div id="contractAlert" class="notice warn" style="display:none;margin:10px 0"></div><div class="finance-overview">
 <div class="finance-tile"><span class="eyebrow">SALÁRIO MENSAL</span><strong id="contractSalary">—</strong><small>Remuneração fixa</small></div>
@@ -94,7 +99,7 @@
  </div>
 </section>
 <section id="retired" class="screen"><div class="hero"><div class="eyebrow">Fim de uma era</div><h1 id="retireTitle">Uma carreira inesquecível.</h1><p id="retireText"></p></div><div class="card"><h2>Resumo definitivo</h2><div class="stats"><div class="stat"><b id="retApps">0</b><span>Jogos</span></div><div class="stat"><b id="retGoals">0</b><span>Gols</span></div><div class="stat"><b id="retAssists">0</b><span>Assistências</span></div><div class="stat"><b id="retTrophies">0</b><span>Títulos</span></div></div><h3 style="margin-top:22px">Galeria de títulos e prêmios</h3><div id="retTrophyShelf" class="trophy-shelf"></div><h3 style="margin-top:22px">Resumo por clube na carreira</h3><div id="retHistory" style="margin-top:12px"></div><div class="actions"><button class="share-career-btn" onclick="shareCareerImage()">Compartilhar carreira como imagem</button><button onclick="newCareer()">Começar outra carreira</button></div></div></section>
-<footer>MEU CRAQUE · Projeto independente, sem afiliação com clubes ou ligas. Estatísticas e resultados são gerados pela simulação.</footer>
+<footer>MEU CRAQUE v1.47 · Projeto independente, sem afiliação com clubes ou ligas. Estatísticas e resultados são gerados pela simulação.</footer>
 </main>
 
 
@@ -108,5 +113,31 @@
   <div id="modalContent"></div>
  </div>
 </div>
-  <script src="script.js"></script>
+  
+<script>
+let deferredInstallPrompt=null;
+const installAppBtn=document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ if(installAppBtn){installAppBtn.hidden=false;installAppBtn.textContent='＋ Instalar app';}
+});
+if(installAppBtn){
+ installAppBtn.addEventListener('click',async()=>{
+  if(deferredInstallPrompt){
+   deferredInstallPrompt.prompt();
+   const choice=await deferredInstallPrompt.userChoice;
+   if(choice?.outcome==='accepted')installAppBtn.hidden=true;
+   deferredInstallPrompt=null;
+  }else{
+   alert('Para instalar no iPhone/iPad: toque em Compartilhar no Safari e escolha “Adicionar à Tela de Início”. No Android/Chrome, abra o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.');
+  }
+ });
+}
+window.addEventListener('appinstalled',()=>{if(installAppBtn)installAppBtn.hidden=true;});
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('PWA indisponível:',err)));
+}
+</script>
+
+<script src="script.js"></script>
 </body></html>

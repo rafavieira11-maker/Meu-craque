@@ -76,3 +76,21 @@ Versão 1.38: decisões de evolução concentradas no início da temporada, com 
 - Todas as compras concedem bônus diretamente no OVR; não há mais bônus isolados de atributo.
 - O sistema distribui automaticamente o ganho entre os atributos ponderados pela posição, de modo que o aumento fique refletido nos atributos e no cálculo do overall.
 - O OVR não depende de um modificador oculto para representar compras: o ganho fica registrado nos atributos do jogador.
+
+
+## Atualizações da v1.46 — painel da temporada
+- Removida a seção de últimas partidas do painel da temporada.
+- Removido o botão de jogar partida individualmente (Jogar próxima partida).
+- Mantida a simulação da temporada completa, o progresso do calendário e o encerramento da temporada.
+
+\n## Atualizações da v1.47 — painel clean e PWA
+- Painel da carreira reorganizado para exibir temporada, atributos, histórico e mercado na mesma página, sem navegação por abas.
+- Layout responsivo: grade compacta em telas largas e blocos empilhados em celulares.
+- Cabeçalho mais compacto e botão de instalação quando o navegador disponibiliza o evento de instalação.
+- Incluídos manifest.webmanifest, ícones 192x192 e 512x512 e service-worker.js.
+- O service worker armazena os arquivos principais em cache para abrir o app offline após a primeira visita online.
+- Instalação requer hospedagem HTTPS (ou localhost durante desenvolvimento). Em iPhone/iPad, usar Compartilhar > Adicionar à Tela de Início no Safari.
+- O salvamento da carreira continua usando o armazenamento local do navegador; a instalação PWA não sincroniza automaticamente entre dispositivos.
+\n## Validação
+- JavaScript validado com `node --check`.
+- Arquivos PWA e manifesto incluídos; teste de instalação e conferência visual devem ser feitos após publicar em HTTPS.

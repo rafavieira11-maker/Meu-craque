@@ -169,3 +169,80 @@ main{max-width:1160px;margin:18px auto;padding:0 16px 32px}
 .season-draw-card.green.active{background:linear-gradient(145deg,#14583f,#18392f);color:#79ffc0}
 .season-draw-card.red.active{background:linear-gradient(145deg,#682d35,#3b2028);color:#ff9da5}
 @media(max-width:520px){.season-draw{gap:8px}.season-draw-card{min-height:108px;padding:10px 6px}.season-draw-card strong{font-size:17px}}
+
+
+/* v1.47 — painel único, visual clean e adaptação responsiva */
+:root{--bg:#0c1118;--panel:#151d27;--panel2:#1b2633;--line:#2a3747;--muted:#9aa8b8;--green:#22bd83}
+body{background:#0b1016;color:#eef3f7}
+header{padding:0 clamp(14px,3vw,42px);height:62px}
+main{max-width:1500px;margin:18px auto;padding:0 clamp(10px,2vw,26px) 36px}
+.header-actions{display:flex;align-items:center;gap:12px}
+.install-app-btn{padding:8px 12px;font-size:12px;border-radius:9px;background:#1b6c51;color:#eafff5;border:1px solid #2b9873}
+.install-app-btn[hidden]{display:none}
+#career>.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;align-items:start}
+#career>.grid>.card{padding:15px;border-radius:14px;background:#141c26;border-color:#283545}
+#career>.grid>.card:nth-child(1){grid-column:span 4}
+#career>.grid>.timeline-card{grid-column:span 8}
+#career>.grid>.card:nth-child(3){grid-column:span 8}
+#career>.grid>.card:nth-child(4){grid-column:span 4}
+#career .span8{grid-column:span 8}
+#career .tabs{display:none}
+#career .overview-label{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#8193a8;margin:4px 0 12px}
+#career .overview-panel{display:block!important;visibility:visible!important;margin:0 0 12px;padding:13px;border:1px solid #283545;border-radius:12px;background:#101720}
+#career .overview-panel:last-child{margin-bottom:0}
+#career .overview-panel>h3{font-size:13px;letter-spacing:.2px;color:#dce7f2;margin-bottom:10px}
+#career .overview-panel#tab-season{background:#111a23}
+#career .overview-panel .stats{margin-top:10px}
+#career .overview-panel .actions{gap:8px}
+#career .overview-panel button{font-size:12px;padding:9px 12px}
+#career .overview-panel .notice{margin-bottom:10px}
+#career .playerhead{gap:12px}
+#career .avatar{width:58px;height:58px;border-radius:14px}
+#career .playername{font-size:20px}
+#career .rating{font-size:36px}
+#career .jersey-panel{margin-top:12px}
+#career .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#career .stat{padding:8px 5px}
+#career .stat b{font-size:17px}
+#career .stat span{font-size:9px}
+#career .finance-overview{gap:7px}
+#career .finance-tile{min-width:0}
+#career .timeline-card{max-height:430px;overflow:auto}
+#career .overview-panel #historyList{max-height:260px;overflow:auto}
+#career .overview-panel #marketInfo{max-height:300px;overflow:auto}
+#career .overview-panel #attributeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#career .overview-panel #attributeList>*{min-width:0}
+#career .overview-panel .decision-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1050px){
+ #career>.grid>.card:nth-child(1){grid-column:span 5}
+ #career>.grid>.timeline-card{grid-column:span 7}
+ #career>.grid>.card:nth-child(3){grid-column:span 12}
+ #career>.grid>.card:nth-child(4){grid-column:span 12}
+}
+@media(max-width:700px){
+ header{height:auto;min-height:58px;padding:8px 12px;gap:8px}
+ .brand{font-size:18px}
+ .topright{font-size:9px;text-align:right}
+ .header-actions{gap:7px}
+ .install-app-btn{font-size:10px;padding:7px 9px}
+ main{margin:10px auto;padding:0 9px 24px}
+ #career>.grid{display:flex;flex-direction:column;gap:9px}
+ #career>.grid>.card{width:100%;padding:12px}
+ #career .playerhead{gap:9px}
+ #career .avatar{width:48px;height:48px;font-size:20px}
+ #career .playername{font-size:18px}
+ #career .rating{font-size:31px}
+ #career .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #career .national-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #career .timeline-card{max-height:300px}
+ #career .timeline-head,#career .timeline-row{grid-template-columns:36px minmax(70px,1fr) 34px 35px 30px 30px;font-size:9px;gap:3px}
+ #career .overview-panel{padding:10px;margin-bottom:9px}
+ #career .overview-panel #attributeList{grid-template-columns:1fr}
+ #career .overview-panel .decision-options{grid-template-columns:1fr}
+ #career .finance-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{padding:20px}
+}
+@media(min-width:1450px){
+ #career>.grid{gap:14px}
+ #career>.grid>.card{padding:18px}
+}
