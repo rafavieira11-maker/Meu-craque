@@ -1,12 +1,8 @@
 # Meu Craque — Simulador de Carreira
+Versão 1.15 preparada para GitHub Pages.
 
-Jogo em HTML independente, pronto para GitHub Pages.
+Publique `index.html` na raiz do repositório e configure Settings → Pages → Deploy from a branch → main → /(root).
 
-## Publicar
-1. Envie `index.html` para a raiz do repositório.
-2. No GitHub, abra **Settings → Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**.
-4. Selecione a branch `main` e a pasta `/(root)`.
-5. Salve e aguarde a publicação.
+Novidades: calendário com dia/mês/ano da simulação; estado de jogador sem clube após não renovar; propostas mensais que podem ser recusadas até aceitar; contratação de jogador livre fora da janela normal.
 
-O jogo salva a carreira no armazenamento local do navegador (localStorage). Os dados não são sincronizados automaticamente entre dispositivos.
+O progresso é salvo no localStorage do navegador e não sincroniza automaticamente entre dispositivos.
